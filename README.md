@@ -250,6 +250,32 @@ Notes for services:
 - **Python.** The same in Python: `from ontoreview.build import check;
   onto, report = check("onto.ttl", evaluation={"cdi": "off"})`.
 
+## Adopters
+
+<table>
+  <tr>
+    <td align="center" width="240">
+      <a href="https://okat.at/">
+        <img src="https://okfn.org/assets/images/lg-okfn.svg"
+             height="70" alt="Open Knowledge Austria"/>
+        <br/>
+        <strong>Open Knowledge Austria (OKAT)</strong>
+      </a>
+    </td>
+    <td align="center" width="240">
+      <a href="https://cair-nepal.org/">
+        <img src="https://cair-nepal.org/website-new-main/staticfiles/images/logo-slogan.png"
+             height="70" alt="CAIR-Nepal"/>
+        <br/>
+        <strong>CAIR-Nepal</strong>
+      </a>
+    </td>
+  </tr>
+</table>
+
+Are you using OntoReview in your organization or project?
+[Join our community of adopters](https://github.com/sensein/ontoreview/discussions).
+
 ## Learn more
 
 - **[Guide](guide/GUIDE.md):** every feature, option, check and configuration key.
