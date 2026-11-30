@@ -5,7 +5,9 @@
   </picture>
 </p>
 
-[![Monthly Downloads](https://img.shields.io/pypi/dm/ontoreview?label=Monthly%20Downloads&color=blue)](https://pypistats.org/packages/ontoreview) | [![Weekly Downloads](https://img.shields.io/pypi/dw/ontoreview?label=Weekly%20Downloads&color=blue)](https://pypistats.org/packages/ontoreview)
+ 
+[![Monthly Downloads](https://img.shields.io/pypi/dm/ontoreview?label=Monthly%20Downloads&color=blue)](https://pypistats.org/packages/ontoreview) [![Weekly Downloads](https://img.shields.io/pypi/dw/ontoreview?label=Weekly%20Downloads&color=blue)](https://pypistats.org/packages/ontoreview)
+ 
 
 **Documentation, quality review and interoperability scores for OWL, RDFS, SKOS and LinkML ontologies.**
 Pure Python, no Java. One app or one command; the result is a self-contained website you can publish anywhere.
