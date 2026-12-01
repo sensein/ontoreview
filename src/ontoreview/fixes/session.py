@@ -226,6 +226,8 @@ class FixSession:
         if s.kind == "M":
             raise FixError("Manual issues have no automatic fix; edit the ontology yourself.")
         if s.fields:
+            if s.rule == "OR016":       # pre-filled distinguishing labels: accepting confirms them
+                values = {f.name: f.value for f in s.fields} | (values or {})
             missing = missing_values(s, values or {})
             if missing:
                 raise FixError(f"Fill in: {', '.join(missing)}.")

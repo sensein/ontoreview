@@ -14,7 +14,7 @@ Markdown and MyST exports, and **Compare versions**, don't run quality checks.
 ## Order
 
 1. **Parse and extract** the ontology. This is not a check itself; every rule works on its output.
-2. **Built-in rules** OR001 → OR028, in ID order, then any rules added by plugins.
+2. **Built-in rules** OR001 → OR029, in ID order, then any rules added by plugins.
 3. **ROBOT report**, using a local `robot` command or the `obolibrary/robot` Docker image.
 4. **Logical consistency**, an OWL reasoner (HermiT by default, or ELK) run with `robot reason` through the same local `robot` or Docker image. It needs ROBOT, so it is skipped when ROBOT is off or unavailable.
 5. **IRI checks**: IRI syntax, the ontology header and version IRI, whether the ontology IRI resolves to RDF describing this ontology, and whether reused external classes and properties exist in their vocabulary (see below). Terms are looked up in SQLite first; network lookups only send external term IRIs, never your ontology.
@@ -64,13 +64,13 @@ Results are not shown in run order. Built-in findings are sorted by severity (er
 | OR028 | warning | Multiple domains or ranges | properties don't have several `rdfs:domain`/`rdfs:range` axioms, which are read as their intersection (OOPS! P19) |
 | OR012 | info | Property without domain | properties declare `rdfs:domain`; ignored when the property is used in class axioms (OOPS! P11) |
 | OR013 | info | Property without range | properties declare `rdfs:range` (OOPS! P11) |
-| OR023 | info | Orphan class | no class lacks superclasses, subclasses and any use |
+| OR023 | info | Orphan class | no class lacks superclasses, subclasses and any use (deprecated classes are skipped) |
 
 ### Style
 
 | ID | Severity | Rule | What it checks |
 |---|---|---|---|
-| OR019 | info | Inconsistent naming convention | classes are UpperCamelCase and properties lowerCamelCase (OOPS! P22) |
+| OR019 | info | Inconsistent naming convention | classes are UpperCamelCase and properties lowerCamelCase (OOPS! P22); deprecated terms are skipped |
 | OR027 | info | Term outside the ontology namespace | lists declared terms in other namespaces (they are documented as external) |
 
 ## Competency questions

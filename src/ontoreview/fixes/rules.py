@@ -7,10 +7,11 @@ A fixer gets the finding, the graph and the extracted ontology, and returns a :c
 
 from __future__ import annotations
 
+import hashlib
 import re
 from collections import Counter
 
-from rdflib import Literal, Namespace, URIRef
+from rdflib import BNode, Literal, Namespace, URIRef
 from rdflib.namespace import DCTERMS, FOAF, OWL, RDF, RDFS, SKOS
 
 from ..model.licenses import _LICENSES
@@ -135,6 +136,17 @@ def resolve_fields(s: Suggestion, values: dict, g, onto) -> Option:
         add = [n3((URIRef(s.subject), RDFS.domain if key == "domain" else RDFS.range, URIRef(v[key])))]
     elif s.rule == "OR010":
         add = [n3((URIRef(s.subject), RDFS.label, Literal(v["label"], lang="en")))]
+    elif s.rule == "OR016":
+        add = []
+        shared = s.title.split("“", 1)[-1].rstrip("”")
+        rem = []
+        for fld in s.fields:
+            val = v.get(fld.name, "")
+            if val and val.strip().lower() != shared.strip().lower():
+                r_, a_ = _relabel(g, fld.name, shared, val)
+                rem += r_
+                add += a_
+        return Option("Use these labels", add=add, remove=rem, reason="Labels you confirmed.")
     elif s.rule == "OR004":
         add.append(n3((node, OWL.versionInfo, Literal(v["version"]))))
         if not onto.metadata.version_iri and v["version"]:
@@ -277,6 +289,138 @@ def several_labels(f, g, onto):
     return Suggestion(f.rule, f.subject, "D", "Several labels in one language",
                       f"Pick the label to keep{' (@' + lang + ')' if lang else ''}; nothing is lost.",
                       options=opts, made_by=made_by(f.rule))
+
+
+@fixer("OR016")
+def duplicate_labels(f, g, onto):
+    """Terms that share a label: one field per term, pre-filled with a label that tells them apart (the
+    readable local name, else the label with the parent or kind in brackets); the user confirms or edits."""
+    t = onto.terms.get(f.subject or "")
+    if t is None:
+        return None
+    own = [x for x in onto.terms.values() if not x.imported and not x.external and not x.undeclared]
+    shared, group = "", []
+    for lang, labs in t.labels.items():
+        for lab in labs:
+            key = (lab.strip().lower(), lang)
+            same = [x for x in own if any((m.strip().lower(), lg) == key for lg, ms in x.labels.items() for m in ms)]
+            if len({x.iri for x in same}) > 1:
+                shared, group = lab, sorted({x.iri: x for x in same}.values(), key=lambda x: x.iri)
+                break
+        if group:
+            break
+    if not group:
+        return None
+    taken = {shared.strip().lower()}
+    fields = []
+    for x in group:
+        guess = readable(x.local_name) or ""
+        if not guess or guess.lower() in taken:
+            extra = x.superclasses[0].label if x.superclasses else x.kind_label
+            guess = f"{shared} ({extra})"
+        if guess.lower() in taken:
+            guess = f"{shared} ({x.curie or x.local_name})"
+        taken.add(guess.lower())
+        fields.append(Field_(x.iri, f"Label for `{x.curie or x.local_name}`", value=guess,
+                             hint=f"Now “{shared}”; keep it for one term if you like"))
+    return Suggestion(f.rule, t.iri, "U", f"Duplicate label “{shared}”",
+                      f"{len(group)} terms share the label “{shared}”. Give each a label that tells them apart; "
+                      "a field left unchanged keeps its label.",
+                      fields=fields, flags=["guess"], made_by=made_by(f.rule))
+
+
+def _relabel(g, iri: str, old: str, new: str) -> tuple[list, list]:
+    """Replace a term's label ``old`` (case-insensitive) by ``new``, keeping its property and language."""
+    s_, rem, add = URIRef(iri), [], []
+    for p in LABEL_PROPS:
+        for o in g.objects(s_, p):
+            if isinstance(o, Literal) and str(o).strip().lower() == old.strip().lower():
+                rem.append(n3((s_, p, o)))
+                add.append(n3((s_, p, Literal(new, lang=o.language))))
+    return rem, add
+
+
+def _camel(local: str, upper: bool) -> str:
+    """``spicy_pizza`` / ``Spicy-Pizza`` / ``HasTopping`` → ``SpicyPizza`` (upper) or ``hasTopping``."""
+    words = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", re.sub(r"[^A-Za-z0-9]+", " ", local)).split()
+    if not words:
+        return local
+    out = "".join(w[:1].upper() + w[1:] for w in words)
+    return out if upper else out[:1].lower() + out[1:]
+
+
+@fixer("OR019")
+def naming(f, g, onto):
+    """Default: a readable label, so readers see a proper name. Opt-in: rename the IRI by deprecate-and-
+    replace (the old IRI stays, deprecated and pointing to the new one), flagged breaking."""
+    t = onto.terms.get(f.subject or "")
+    if t is None:
+        return None
+    old = URIRef(t.iri)
+    want = _camel(t.local_name, upper=t.kind == "class")
+    base = t.iri[: len(t.iri) - len(t.local_name)]
+    new = URIRef(base + want)
+    opts = []
+    lab = readable(t.local_name)
+    has_label = any(True for p in LABEL_PROPS for o in g.objects(old, p) if isinstance(o, Literal))
+    if lab and not has_label:
+        opts.append(Option(f"Add the label “{lab}”", add=[n3((old, RDFS.label, Literal(lab, lang="en")))],
+                           confidence="high", reason="Keeps the IRI; readers and documentation show the label."))
+    if want != t.local_name and (new, None, None) not in g and (None, None, new) not in g:
+        add, rem = [], []
+        keep = {RDF.type, *LABEL_PROPS}
+        for tr in set(g.triples((old, None, None))):
+            _, p_, o = tr
+            add.append(n3((new, p_, new if o == old else o)))
+            if p_ not in keep:
+                rem.append(n3(tr))          # the old IRI keeps only its type and label
+        for tr in (set(g.triples((None, None, old))) | set(g.triples((None, old, None)))) - {
+                tr for tr in g.triples((old, None, old))}:
+            rem.append(n3(tr))
+            add.append(n3(tuple(new if x == old else x for x in tr)))
+        add += [n3((old, OWL.deprecated, Literal(True))), n3((old, DCTERMS.isReplacedBy, new))]
+        opts.append(Option(f"Rename to `{want}` (deprecate `{t.local_name}`)", add=add, remove=rem,
+                           confidence="low",
+                           reason=f"Breaking: every statement in this ontology uses `{want}`; `{t.local_name}` stays, "
+                                  "marked deprecated and replaced by the new IRI, so existing links still resolve."))
+    if not opts:
+        return None
+    title = ("Class name not UpperCamelCase" if t.kind == "class" else "Property name not lowerCamelCase")
+    return Suggestion(f.rule, t.iri, "D", title, f.message, options=opts,
+                      flags=["breaking"] if len(opts) == 1 and not (lab and not has_label) else [],
+                      made_by=made_by(f.rule))
+
+
+@fixer("OR028")
+def multiple_domain_range(f, g, onto):
+    """Several rdfs:domain (or range) axioms mean their intersection. Rewrite them as one owl:unionOf
+    (changes the meaning: intersection → union), or keep only one of them."""
+    t = onto.terms.get(f.subject or "")
+    if t is None:
+        return None
+    which = "range" if " ranges " in f" {f.message} " else "domain"
+    pred = RDFS.range if which == "range" else RDFS.domain
+    p_ = URIRef(t.iri)
+    targets = sorted((o for o in g.objects(p_, pred) if isinstance(o, URIRef)), key=str)
+    if len(targets) < 2:
+        return None              # blank-node (already complex) domains or ranges: leave them to the author
+    rem = [n3((p_, pred, c)) for c in targets]
+    key = hashlib.sha256(f"{t.iri}|{which}".encode()).hexdigest()[:10]
+    u, cells = BNode(f"u{key}"), [BNode(f"l{key}{i}") for i in range(len(targets))]
+    add = [n3((p_, pred, u)), n3((u, RDF.type, OWL.Class)), n3((u, OWL.unionOf, cells[0]))]
+    for i, c in enumerate(targets):
+        add += [n3((cells[i], RDF.first, c)), n3((cells[i], RDF.rest, cells[i + 1] if i + 1 < len(cells) else RDF.nil))]
+    name = lambda c: onto.terms[str(c)].label if str(c) in onto.terms else str(c).rsplit("/", 1)[-1].rsplit("#", 1)[-1]  # noqa: E731
+    opts = [Option(f"Any of: {', '.join(name(c) for c in targets)} (owl:unionOf)", add=add, remove=rem,
+                   confidence="medium",
+                   reason=f"Changes the meaning: the {which} becomes the union of these classes, not their "
+                          "intersection. Usually what several separate axioms were meant to say.")]
+    for c in targets:
+        opts.append(Option(f"Keep only {name(c)}", remove=[n3((p_, pred, x)) for x in targets if x != c],
+                           confidence="low", reason=f"Removes the other {which} axioms."))
+    return Suggestion(f.rule, t.iri, "D", f"Several {which}s: intersection or union?",
+                      f"{f.message} Several {which} axioms are read together: something must be in all of the "
+                      f"classes. If one of them is enough, use the union.", options=opts, made_by=made_by(f.rule))
 
 
 @fixer("OR022")

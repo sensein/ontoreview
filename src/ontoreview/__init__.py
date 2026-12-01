@@ -6,7 +6,7 @@ Quick start::
     ontoreview.build("ontology.ttl", out="docs/")
 """
 
-__version__ = "1.0.7"
+__version__ = "1.0.8"
 
 from .build import BuildResult, build, build_single_file, check, export_docs  # noqa: E402
 from .config import Config, load_config  # noqa: E402
