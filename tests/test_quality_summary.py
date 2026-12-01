@@ -12,9 +12,9 @@ A, B, C = "https://ex.org/A", "https://ex.org/B", "https://ex.org/hasX"
 
 def report() -> Report:
     return Report(
-        findings=[Finding("OB011", "Term without a definition", "warning", "…", A),
-                  Finding("OB012", "Property without domain", "info", "…", C),
-                  Finding("OB016", "Duplicate labels", "warning", "…", A)],
+        findings=[Finding("OR011", "Term without a definition", "warning", "…", A),
+                  Finding("OR012", "Property without domain", "info", "…", C),
+                  Finding("OR016", "Duplicate labels", "warning", "…", A)],
         external=[
             ExternalReport("ROBOT", "", items=[
                 ExternalItem("missing_definition", "Missing definition", "warning", affected=[A, B]),
@@ -30,11 +30,11 @@ def report() -> Report:
 
 def test_overlapping_checks_merge_into_one_issue():
     issues = {i["key"]: i for i in report().merged_issues()}
-    d = issues["OB011"]
+    d = issues["OR011"]
     assert d["found_by"] == ["OntoReview", "ROBOT", "OntoCheck"] and d["elements"] == [A, B]
-    assert issues["OB016"]["severity"] == "error"            # worst severity wins
+    assert issues["OR016"]["severity"] == "error"            # worst severity wins
     # "domain or range" goes to the issue the element already has, not to both
-    assert C in issues["OB012"]["elements"] and "OB013" not in issues
+    assert C in issues["OR012"]["elements"] and "OR013" not in issues
     # interoperability is a score, not a defect
     assert not any(k.startswith("Cross-domain") for k in issues)
 

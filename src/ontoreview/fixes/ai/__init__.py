@@ -68,7 +68,7 @@ def draft_definition(session, iri: str, source) -> Suggestion:
     user = prompt("definition", context=_context(session.onto, t))
     ans, prov = _ask(source, user, DEF_SCHEMA, "definition")
     text = ans["definition"].strip()
-    return Suggestion("OB011", iri, "L", "Add a definition (AI draft)",
+    return Suggestion("OR011", iri, "L", "Add a definition (AI draft)",
                       f"Drafted from the label, parents and children of “{t.label}”. Check it before accepting.",
                       options=[Option("Use this definition", add=[n3((URIRef(iri), SKOS.definition, Literal(text, lang="en")))],
                                       confidence="medium", reason=ans.get("reason", ""))],
@@ -135,24 +135,24 @@ def suggest_domain_range(session, iri: str, which: str, source) -> Suggestion:
                            confidence=("high", "medium", "low")[i], reason=str(c.get("reason", ""))))
     if not opts:
         raise AIError("The model suggested no class of this ontology; pick one yourself.")
-    return Suggestion("OB012" if which == "domain" else "OB013", iri, "L", f"Add a {which} (AI suggestion)",
+    return Suggestion("OR012" if which == "domain" else "OR013", iri, "L", f"Add a {which} (AI suggestion)",
                       "Suggested from the property's name, definition and the ontology's classes. Check before accepting.",
                       options=opts, made_by=prov)
 
 
 def ai_suggestions(session, source, limit: int = 20) -> list[Suggestion]:
-    """AI drafts for terms without a definition (OB011), added to the session."""
+    """AI drafts for terms without a definition (OR011), added to the session."""
     out = []
     for f in session.report.findings:
         if len(out) >= limit or f.subject not in session.onto.terms:
             continue
-        if f.rule == "OB011":
+        if f.rule == "OR011":
             out.append(session.replace(draft_definition(session, f.subject, source)))
-        elif f.rule in ("OB012", "OB013") and any(x.rule == f.rule and x.subject == f.subject and x.kind == "U"
+        elif f.rule in ("OR012", "OR013") and any(x.rule == f.rule and x.subject == f.subject and x.kind == "U"
                                                  for x in session.suggestions):
             try:
                 out.append(session.replace(suggest_domain_range(
-                    session, f.subject, "domain" if f.rule == "OB012" else "range", source)))
+                    session, f.subject, "domain" if f.rule == "OR012" else "range", source)))
             except AIError:
                 pass        # keep the plain choice
     return out

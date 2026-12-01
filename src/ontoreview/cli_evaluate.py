@@ -274,7 +274,7 @@ def _list_options(fmt: str) -> None:
               "help": "Run only these evaluations (comma-separated or repeated).", "group": "Selection",
               "secret": False},
              {"name": "disable_rule", "flag": "--disable-rule", "kind": "list", "choices": [], "default": [],
-              "help": "Built-in rule id to skip, e.g. OB019. Repeatable.", "group": "Built-in rules",
+              "help": "Built-in rule id to skip, e.g. OR019. Repeatable.", "group": "Built-in rules",
               "secret": False},
              {"name": "severity", "flag": "--severity", "kind": "dict", "choices": ["error", "warning", "info"],
               "default": {}, "help": "Change a built-in rule's severity, as RULE=LEVEL. Repeatable.",
@@ -382,7 +382,7 @@ def register(app: typer.Typer, panel: str | None = None) -> None:
             None, "--only", help=f"Run only these evaluations: {', '.join(CHECKS)} (comma-separated or repeated). "
                                  "Default: all.", rich_help_panel="Selection and output")),
         inspect.Parameter("disable_rule", inspect.Parameter.KEYWORD_ONLY, annotation=Optional[list[str]],
-                          default=typer.Option(None, "--disable-rule", help="Built-in rule to skip, e.g. OB019. "
+                          default=typer.Option(None, "--disable-rule", help="Built-in rule to skip, e.g. OR019. "
                                                "Repeatable.", rich_help_panel="Built-in rules")),
         inspect.Parameter("severity", inspect.Parameter.KEYWORD_ONLY, annotation=Optional[list[str]],
                           default=typer.Option(None, "--severity", metavar="RULE=LEVEL", help="Change a built-in "

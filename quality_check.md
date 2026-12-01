@@ -14,7 +14,7 @@ Markdown and MyST exports, and **Compare versions**, don't run quality checks.
 ## Order
 
 1. **Parse and extract** the ontology. This is not a check itself; every rule works on its output.
-2. **Built-in rules** OB001 → OB028, in ID order, then any rules added by plugins.
+2. **Built-in rules** OR001 → OR028, in ID order, then any rules added by plugins.
 3. **ROBOT report**, using a local `robot` command or the `obolibrary/robot` Docker image.
 4. **Logical consistency**, an OWL reasoner (HermiT by default, or ELK) run with `robot reason` through the same local `robot` or Docker image. It needs ROBOT, so it is skipped when ROBOT is off or unavailable.
 5. **IRI checks**: IRI syntax, the ontology header and version IRI, whether the ontology IRI resolves to RDF describing this ontology, and whether reused external classes and properties exist in their vocabulary (see below). Terms are looked up in SQLite first; network lookups only send external term IRIs, never your ontology.
@@ -32,46 +32,46 @@ Results are not shown in run order. Built-in findings are sorted by severity (er
 
 | ID | Severity | Rule | What it checks |
 |---|---|---|---|
-| OB001 | warning | Ontology has no title | `dcterms:title` (or `rdfs:label`) on the `owl:Ontology` node |
-| OB002 | warning | Ontology has no description | `dcterms:description` or `dcterms:abstract` |
-| OB003 | warning | No license declared | `dcterms:license` |
-| OB004 | info | No version information | `owl:versionInfo` and `owl:versionIRI` |
-| OB005 | warning | No creators | `dcterms:creator` |
-| OB006 | info | No preferred prefix/namespace | `vann:preferredNamespacePrefix` and `vann:preferredNamespaceUri` |
+| OR001 | warning | Ontology has no title | `dcterms:title` (or `rdfs:label`) on the `owl:Ontology` node |
+| OR002 | warning | Ontology has no description | `dcterms:description` or `dcterms:abstract` |
+| OR003 | warning | No license declared | `dcterms:license` |
+| OR004 | info | No version information | `owl:versionInfo` and `owl:versionIRI` |
+| OR005 | warning | No creators | `dcterms:creator` |
+| OR006 | info | No preferred prefix/namespace | `vann:preferredNamespacePrefix` and `vann:preferredNamespaceUri` |
 
 ### Documentation of terms
 
 | ID | Severity | Rule | What it checks |
 |---|---|---|---|
-| OB010 | warning | Term without a label | every term has an `rdfs:label` or `skos:prefLabel` (OOPS! P08) |
-| OB011 | warning | Term without a definition | every term has `skos:definition`, IAO:0000115 or `rdfs:comment` (OOPS! P08) |
-| OB016 | warning | Duplicate labels | no two terms share a label |
-| OB017 | warning | Multiple labels in one language | no term has two labels in the same language |
-| OB026 | info | Missing language tags | if some labels have language tags, all of them do |
-| OB018 | info | Deprecated term without replacement | deprecated terms point to a replacement with `dcterms:isReplacedBy` |
+| OR010 | warning | Term without a label | every term has an `rdfs:label` or `skos:prefLabel` (OOPS! P08) |
+| OR011 | warning | Term without a definition | every term has `skos:definition`, IAO:0000115 or `rdfs:comment` (OOPS! P08) |
+| OR016 | warning | Duplicate labels | no two terms share a label |
+| OR017 | warning | Multiple labels in one language | no term has two labels in the same language |
+| OR026 | info | Missing language tags | if some labels have language tags, all of them do |
+| OR018 | info | Deprecated term without replacement | deprecated terms point to a replacement with `dcterms:isReplacedBy` |
 
 ### Structure and logic
 
 | ID | Severity | Rule | What it checks |
 |---|---|---|---|
-| OB014 | error | Cycle in class hierarchy | no class is (indirectly) a subclass of itself (OOPS! P06) |
-| OB015 | error | Undeclared term | every term used in the ontology namespace is declared with `rdf:type` (OOPS! P34/P35) |
-| OB020 | error | Class both subclass of and disjoint with another | no class is a *direct* asserted subclass of a class it is disjoint with |
-| OB021 | error | Transitive property used as functional | no property is both transitive and (inverse) functional (not allowed in OWL 2 DL) |
-| OB024 | error | Wrong kind of range | datatype properties have a datatype range; object properties have a class range |
-| OB022 | warning | Self-referencing definition | no class is equivalent to, or a subclass of, itself (OOPS! P24/P27) |
-| OB025 | warning | Inverse of itself but not symmetric | a property that is its own inverse is declared symmetric instead (OOPS! P25) |
-| OB028 | warning | Multiple domains or ranges | properties don't have several `rdfs:domain`/`rdfs:range` axioms, which are read as their intersection (OOPS! P19) |
-| OB012 | info | Property without domain | properties declare `rdfs:domain`; ignored when the property is used in class axioms (OOPS! P11) |
-| OB013 | info | Property without range | properties declare `rdfs:range` (OOPS! P11) |
-| OB023 | info | Orphan class | no class lacks superclasses, subclasses and any use |
+| OR014 | error | Cycle in class hierarchy | no class is (indirectly) a subclass of itself (OOPS! P06) |
+| OR015 | error | Undeclared term | every term used in the ontology namespace is declared with `rdf:type` (OOPS! P34/P35) |
+| OR020 | error | Class both subclass of and disjoint with another | no class is a *direct* asserted subclass of a class it is disjoint with |
+| OR021 | error | Transitive property used as functional | no property is both transitive and (inverse) functional (not allowed in OWL 2 DL) |
+| OR024 | error | Wrong kind of range | datatype properties have a datatype range; object properties have a class range |
+| OR022 | warning | Self-referencing definition | no class is equivalent to, or a subclass of, itself (OOPS! P24/P27) |
+| OR025 | warning | Inverse of itself but not symmetric | a property that is its own inverse is declared symmetric instead (OOPS! P25) |
+| OR028 | warning | Multiple domains or ranges | properties don't have several `rdfs:domain`/`rdfs:range` axioms, which are read as their intersection (OOPS! P19) |
+| OR012 | info | Property without domain | properties declare `rdfs:domain`; ignored when the property is used in class axioms (OOPS! P11) |
+| OR013 | info | Property without range | properties declare `rdfs:range` (OOPS! P11) |
+| OR023 | info | Orphan class | no class lacks superclasses, subclasses and any use |
 
 ### Style
 
 | ID | Severity | Rule | What it checks |
 |---|---|---|---|
-| OB019 | info | Inconsistent naming convention | classes are UpperCamelCase and properties lowerCamelCase (OOPS! P22) |
-| OB027 | info | Term outside the ontology namespace | lists declared terms in other namespaces (they are documented as external) |
+| OR019 | info | Inconsistent naming convention | classes are UpperCamelCase and properties lowerCamelCase (OOPS! P22) |
+| OR027 | info | Term outside the ontology namespace | lists declared terms in other namespaces (they are documented as external) |
 
 ## Competency questions
 
@@ -260,8 +260,8 @@ In `ontoreview.toml`:
 
 ```toml
 [checks]
-disable = ["OB019", "OB023"]            # turn rules off
-severity = { OB023 = "warning" }         # change a rule's severity
+disable = ["OR019", "OR023"]            # turn rules off
+severity = { OR023 = "warning" }         # change a rule's severity
 
 [evaluation]
 robot = "auto"     # "auto" (local robot, else Docker) | "on" (also report when unavailable) | "off"
@@ -298,7 +298,7 @@ ontoreview terms add https://www.w3.org/ns/dcat3.ttl       # add a vocabulary to
 
 ## What is not checked
 
-- **Logical consistency without ROBOT.** The reasoner runs through ROBOT, so when ROBOT is off or neither Docker nor a local `robot` is available, consistency is not checked. The built-in rule OB020 still catches the simplest case, a direct subclass of a disjoint class.
+- **Logical consistency without ROBOT.** The reasoner runs through ROBOT, so when ROBOT is off or neither Docker nor a local `robot` is available, consistency is not checked. The built-in rule OR020 still catches the simplest case, a direct subclass of a disjoint class.
 - **Explanations.** The reasoner reports *that* the ontology is inconsistent or *which* classes are unsatisfiable, not which axioms cause it.
 - **Inferred superclasses** (`--reason`, Settings › Documentation) use RDFS semantics through owlrl. They only add information to the documentation; they are not a check.
 
@@ -311,7 +311,7 @@ Checks and reports are kept apart. `ontoreview/quality_checks/` only evaluates t
 | Module | What it does |
 |---|---|
 | `__init__.py` | the rule framework (`Rule`, `rule`, `run_checks`) |
-| `rules.py` | built-in rules OB001–OB028 |
+| `rules.py` | built-in rules OR001–OR028 |
 | `robot.py` | finds ROBOT (local or Docker) and runs `robot report` |
 | `logical_consistency.py` | runs the reasoner (`robot reason`) |
 | `ontocheck.py` | runs the OntoCheck metrics |

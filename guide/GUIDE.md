@@ -317,8 +317,8 @@ graph = true
 quality = true
 
 [checks]
-disable = ["OB019"]
-severity = { OB011 = "error" }
+disable = ["OR019"]
+severity = { OR011 = "error" }
 
 [metadata]
 title = "My Ontology"

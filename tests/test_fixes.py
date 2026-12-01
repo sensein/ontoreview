@@ -30,9 +30,9 @@ B = """@prefix : <http://example.org/b#> .
 :PyramidalCell a owl:Class ; rdfs:subClassOf :Neuron .
 """
 NS = "http://example.org/b#"
-VALUES = {"OB001": {"title": "Soil sensing"}, "OB002": {"description": "Soil pH readings."},
-          "OB003": {"license": "https://creativecommons.org/licenses/by/4.0/"},
-          "OB005": {"creators": "Ada Lovelace https://orcid.org/0000-0002-1825-0097\nGrace Hopper"}}
+VALUES = {"OR001": {"title": "Soil sensing"}, "OR002": {"description": "Soil pH readings."},
+          "OR003": {"license": "https://creativecommons.org/licenses/by/4.0/"},
+          "OR005": {"creators": "Ada Lovelace https://orcid.org/0000-0002-1825-0097\nGrace Hopper"}}
 
 
 @pytest.fixture
@@ -49,20 +49,20 @@ def by_rule(s, rule):
 def test_suggestions_and_precheck(b):
     s = FixSession(b)
     rules = {x.rule for x in s.suggestions}
-    assert {"FX001", "FX002", "OB010", "OB014", "OB017", "OB022", "OB025"} <= rules
+    assert {"FX001", "FX002", "OR010", "OR014", "OR017", "OR022", "OR025"} <= rules
     s.precheck()
     for x in s.suggestions:
-        if x.options and x.rule != "OB025":
+        if x.options and x.rule != "OR025":
             assert all(not c["new_findings"] for c in x.checked["options"]), (x.rule, x.checked)
-    inv = by_rule(s, "OB025")      # removing owl:inverseOf exposes a missing domain and range: shown, not hidden
+    inv = by_rule(s, "OR025")      # removing owl:inverseOf exposes a missing domain and range: shown, not hidden
     assert not inv.checked["options"][0]["new_findings"] and inv.checked["options"][1]["new_findings"]
 
 
 def test_apply_writes_new_version_and_never_touches_source(b):
     original = b.read_bytes()
     s = FixSession(b)
-    assert s.accept_safe() == 4                       # FX001, FX002, OB010, OB022
-    s.accept(by_rule(s, "OB014").id, 0)               # keep the narrower class under the broader one
+    assert s.accept_safe() == 4                       # FX001, FX002, OR010, OR022
+    s.accept(by_rule(s, "OR014").id, 0)               # keep the narrower class under the broader one
     r = s.write()
     assert r.path.name == "b-v1.ttl" and b.read_bytes() == original
     g = Graph().parse(r.path)
@@ -73,7 +73,7 @@ def test_apply_writes_new_version_and_never_touches_source(b):
     assert (n("Glia"), RDFS.subClassOf, n("Glia")) not in g
     assert (n("Interneuron"), RDFS.subClassOf, n("GABAergicInterneuron")) not in g
     assert (n("GABAergicInterneuron"), RDFS.subClassOf, n("Interneuron")) in g
-    assert {"OB014", "OB022", "OB010"} <= {x.split()[0] for x in r.fixed} and not r.new_findings
+    assert {"OR014", "OR022", "OR010"} <= {x.split()[0] for x in r.fixed} and not r.new_findings
     rec = json.loads(r.record.read_text())
     assert rec["source"]["name"] == "b.ttl" and len(rec["applied"]) == 5 and rec["not_applied"]
     assert all(a["made_by"]["type"] == "rule" for a in rec["applied"])
@@ -83,7 +83,7 @@ def test_apply_writes_new_version_and_never_touches_source(b):
     assert isomorphic(g0, g)
     # applying more later writes another file, from the fixed version
     s2 = FixSession(r.path)
-    s2.accept(by_rule(s2, "OB025").id, 0)
+    s2.accept(by_rule(s2, "OR025").id, 0)
     assert s2.write().path.name == "b-v2.ttl"
 
 
@@ -94,9 +94,9 @@ def test_required_metadata(tmp_path):
     with pytest.raises(MissingMetadata, match="title, description, license, creators"):
         ontoreview.build(p, out=tmp_path / "docs", require_metadata=True, evaluation={"oops": "off"})
     s = FixSession(p)
-    assert [x.rule for x in s.required_open()] == ["OB001", "OB002", "OB003", "OB005"]
+    assert [x.rule for x in s.required_open()] == ["OR001", "OR002", "OR003", "OR005"]
     with pytest.raises(FixError, match="Fill in"):
-        s.accept(by_rule(s, "OB003").id, values={})
+        s.accept(by_rule(s, "OR003").id, values={})
     for x in s.required_open():
         s.accept(x.id, values=VALUES[x.rule])
     r = s.write()
@@ -135,7 +135,7 @@ def test_fixed_version_provenance(b, tmp_path):
 
 def test_stale_and_versions(b, tmp_path):
     s = FixSession(b)
-    s.accept(by_rule(s, "OB022").id)
+    s.accept(by_rule(s, "OR022").id)
     b.write_text(B.replace("rdfs:subClassOf :Glia", ""))         # the file changed after the check
     s.graph.remove((URIRef(NS + "Glia"), RDFS.subClassOf, URIRef(NS + "Glia")))
     with pytest.raises(FixError, match="changed since the check"):
@@ -156,7 +156,7 @@ def test_manual_has_no_fix(tmp_path):
     p = tmp_path / "m.ttl"
     p.write_text(B + ":Glia owl:disjointWith :Neuron . :Glia rdfs:subClassOf :Neuron .\n")
     s = FixSession(p)
-    m = by_rule(s, "OB020")
+    m = by_rule(s, "OR020")
     assert m.kind == "M" and not m.options
     with pytest.raises(FixError, match="Manual"):
         s.accept(m.id)
@@ -279,10 +279,10 @@ def test_several_creators_with_orcid_and_email(tmp_path):
     p.write_text("@prefix : <http://example.org/a#> .\n@prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
                  ":X a owl:Class .\n")
     s = FixSession(p)
-    vals = dict(VALUES, OB005={"creators": "Ada Lovelace | 0000-0002-1825-0097 | ada@example.org\n"
+    vals = dict(VALUES, OR005={"creators": "Ada Lovelace | 0000-0002-1825-0097 | ada@example.org\n"
                                            "Grace Hopper |  | grace@example.org\nAlan Turing | |"})
     with pytest.raises(FixError, match="valid ORCID"):
-        s.accept(by_rule(s, "OB005").id, values={"creators": "Bob | not-an-orcid |"})
+        s.accept(by_rule(s, "OR005").id, values={"creators": "Bob | not-an-orcid |"})
     for x in s.required_open():
         s.accept(x.id, values=vals[x.rule])
     r = s.write()
@@ -299,9 +299,9 @@ def test_linkml_schema_fixed_into_yaml_copy(fixtures, tmp_path):
     src = tmp_path / "core.yaml"                     # no description, license or creators
     original = src.read_text()
     s = FixSession(src)
-    assert {x.rule for x in s.required_open()} == {"OB002", "OB003", "OB005"}
+    assert {x.rule for x in s.required_open()} == {"OR002", "OR003", "OR005"}
     from ontoreview.fixes.session import linkml_element
-    defs = [x for x in s.suggestions if x.rule == "OB011" and x.fields]
+    defs = [x for x in s.suggestions if x.rule == "OR011" and x.fields]
     mine = [x for x in defs if s.supported(x)]
     # a definition is written as `description:` of a class/slot/enum of this file; imported terms are not
     assert all(linkml_element(s._linkml_data(), x.subject) for x in mine)
@@ -309,7 +309,7 @@ def test_linkml_schema_fixed_into_yaml_copy(fixtures, tmp_path):
     if mine:
         s.accept(mine[0].id, values={mine[0].fields[0].name: "A thing for testing."})
     for x in s.required_open():
-        s.accept(x.id, values=dict(VALUES, OB005={"creators": "Ada Lovelace | 0000-0002-1825-0097 | ada@example.org"})[x.rule])
+        s.accept(x.id, values=dict(VALUES, OR005={"creators": "Ada Lovelace | 0000-0002-1825-0097 | ada@example.org"})[x.rule])
     r = s.write()
     assert r.path.name == "core-v1.yaml" and src.read_text() == original and r.patch.suffix == ".yaml"
     if mine:
@@ -332,7 +332,7 @@ def test_ai_assisted_in_docs_and_provenance(b, stub, tmp_path):
     ai = AIConfig(enabled=True, priority=["api"], api_provider="custom", api_model="m1", api_base_url=stub + "/v1")
     s = FixSession(b)
     d = next(x for x in ai_suggestions(s, pick_source(ai)) if x.subject == NS + "PyramidalCell")
-    assert not any(x.rule == "OB011" and x.subject == NS + "PyramidalCell" and x.kind == "U" for x in s.suggestions)
+    assert not any(x.rule == "OR011" and x.subject == NS + "PyramidalCell" and x.kind == "U" for x in s.suggestions)
     s.accept(d.id)
     r = s.write()
     assert json.loads(r.record.read_text())["applied"][0]["ai_assisted"] is True
@@ -361,9 +361,9 @@ def test_other_checks_become_fixes(b):
         ExternalReport("Cross-domain interoperability", "", items=[ExternalItem("CDI-A", "x", "info", affected=[pyr])]),
     ]
     added = external_suggestions(s, reports)
-    label = next(x for x in s.suggestions if x.rule == "OB010" and x.subject == pyr)
+    label = next(x for x in s.suggestions if x.rule == "OR010" and x.subject == pyr)
     assert label.reported_by == ["ROBOT · missing_label", "OntoCheck · checkLabel"]     # merged, once
-    defn = next(x for x in s.suggestions if x.rule == "OB011" and x.subject == NS + "Interneuron")
+    defn = next(x for x in s.suggestions if x.rule == "OR011" and x.subject == NS + "Interneuron")
     assert "ROBOT · missing_definition" in defn.reported_by
     manual = next(x for x in added if x.rule == "OOPS!:P07")
     assert manual.kind == "M" and "joins two concepts" in manual.explanation and manual.severity == "warning"
@@ -401,7 +401,7 @@ def test_linkml_attribute_definition_goes_into_the_yaml(tmp_path):
     src = tmp_path / "mini.yaml"
     src.write_text(LINKML_MINI)
     s = FixSession(src)
-    code = next(x for x in s.suggestions if x.rule == "OB011" and x.subject.endswith("sample_code"))
+    code = next(x for x in s.suggestions if x.rule == "OR011" and x.subject.endswith("sample_code"))
     assert linkml_element(s._linkml_data(), code.subject) == ("classes", "Sample", "attributes", "sample_code")
     assert s.yaml_writable(code)
     s.accept(code.id, values={code.fields[0].name: "The lab code of a sample."})
@@ -420,11 +420,11 @@ def test_linkml_fix_without_a_yaml_key_writes_owl(tmp_path):
     src.write_text(LINKML_MINI)
     s = FixSession(src)
     iri = next(t for t in s.onto.terms if t.endswith("collected_by"))
-    odd = s.add(Suggestion("OB099", iri, "D", "Mark as deprecated", options=[Option("Deprecate", add=[
+    odd = s.add(Suggestion("OR099", iri, "D", "Mark as deprecated", options=[Option("Deprecate", add=[
         (f"<{iri}>", "<http://www.w3.org/2002/07/owl#deprecated>",
          '"true"^^<http://www.w3.org/2001/XMLSchema#boolean>')])]))
     assert s.supported(odd) and not s.yaml_writable(odd)
-    d = next(x for x in s.suggestions if x.rule == "OB011" and x.subject == iri)
+    d = next(x for x in s.suggestions if x.rule == "OR011" and x.subject == iri)
     s.accept(odd.id)
     s.accept(d.id, values={d.fields[0].name: "Who collected it."})
     r = s.write()
@@ -494,7 +494,7 @@ def test_fix_attribution_is_the_same_in_every_format(tmp_path):
     ai.made_by = {"type": "llm", "provider": "Ollama", "model": "qwen3.5:4b", "revision": "abc123"}
     s.accept(ai.id)
     s.accepted[ai.id].edited = True                         # the person changed the AI draft before accepting
-    assert s.accept_safe() == 1                             # OB022 on Y, accepted in bulk
+    assert s.accept_safe() == 1                             # OR022 on Y, accepted in bulk
     r = s.write()
 
     ai_label = "AI draft (Ollama · qwen3.5:4b), revision abc123, edited by a person"

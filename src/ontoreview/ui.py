@@ -3873,12 +3873,12 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                     return resolve_fields(x, d["values"], session.graph, session.onto) if not missing_values(x, d["values"]) else None
                 except Exception:  # noqa: BLE001
                     return None
-            if d.get("custom") and x.rule in ("OB012", "OB013"):
+            if d.get("custom") and x.rule in ("OR012", "OR013"):
                 from rdflib.namespace import RDFS as _RDFS
 
                 from .fixes.model import Option as _Opt
                 from .fixes.model import n3 as _n3
-                pred = _RDFS.domain if x.rule == "OB012" else _RDFS.range
+                pred = _RDFS.domain if x.rule == "OR012" else _RDFS.range
                 return _Opt("Your choice", add=[_n3((URIRef(x.subject), pred, URIRef(d["custom"])))],
                             confidence="high", reason="Chosen by you.")
             return x.options[d["opt"]] if x.options and d["opt"] < len(x.options) else None
@@ -3940,8 +3940,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                             if text_draft:
                                 ui.textarea(value=d["text"], on_change=lambda e: d.__setitem__("text", e.value or "")) \
                                     .props("outlined autogrow").classes("w-full").mark("issue-text")
-                            elif x.rule in ("OB012", "OB013"):
-                                which = "domain" if x.rule == "OB012" else "range"
+                            elif x.rule in ("OR012", "OR013"):
+                                which = "domain" if x.rule == "OR012" else "range"
                                 t_ = session.onto.terms.get(x.subject or "")
                                 if which == "range" and t_ is not None and t_.kind == "datatype_property":
                                     pool = {f"http://www.w3.org/2001/XMLSchema#{k}": f"xsd:{k}" for k in (
@@ -4152,7 +4152,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
         def accept(x) -> None:
             d = dec(x)
             try:
-                if d.get("custom") and x.rule in ("OB012", "OB013"):
+                if d.get("custom") and x.rule in ("OR012", "OR013"):
                     from .fixes.model import Suggestion as _Sug
                     own = _Sug(x.rule, x.subject, "U", x.title.replace(" (AI suggestion)", ""),
                                "Chosen by you instead of the AI suggestions.", options=[chosen_option(x)],
@@ -4313,7 +4313,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             first use, with progress); each draft appears as it is ready, applied only when accepted."""
             from .fixes.ai import AIError as _AIError
             from .fixes.ai import draft_definition, suggest_domain_range
-            todo = [x for x in session.suggestions if x.rule in ("OB011", "OB012", "OB013") and x.kind == "U"]
+            todo = [x for x in session.suggestions if x.rule in ("OR011", "OR012", "OR013") and x.kind == "U"]
             if not prefs.ai_enabled or not todo or ai_lock["busy"]:
                 return
             ai_lock["busy"] = True
@@ -4334,11 +4334,11 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                     f"{i} of {len(todo)}")
                     ai_prog.set_value(i / len(todo))
                     try:
-                        if x.rule == "OB011":
+                        if x.rule == "OR011":
                             draft = await run.io_bound(draft_definition, session, x.subject, src)
                         else:
                             draft = await run.io_bound(suggest_domain_range, session, x.subject,
-                                                       "domain" if x.rule == "OB012" else "range", src)
+                                                       "domain" if x.rule == "OR012" else "range", src)
                     except _AIError as e:
                         failed.append(str(e))
                         continue            # keep the field to fill by hand

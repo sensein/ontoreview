@@ -11,10 +11,10 @@ def test_planted_defects_are_found(pizza):
     loaded, o = pizza
     report = run_checks(o, loaded.graph, Config())
     ids = _ids(report)
-    for expected in ("OB010", "OB011", "OB016", "OB018", "OB019", "OB023", "OB024"):
+    for expected in ("OR010", "OR011", "OR016", "OR018", "OR019", "OR023", "OR024"):
         assert expected in ids, expected
     # metadata is complete in the fixture
-    for absent in ("OB001", "OB002", "OB003", "OB005"):
+    for absent in ("OR001", "OR002", "OR003", "OR005"):
         assert absent not in ids
     assert report.failed("error")
     assert report.summary["error"] >= 1
@@ -23,16 +23,16 @@ def test_planted_defects_are_found(pizza):
 def test_inverse_property_not_flagged_for_domain(pizza):
     loaded, o = pizza
     report = run_checks(o, loaded.graph, Config())
-    flagged = {f.subject for f in report.findings if f.rule in ("OB012", "OB013")}
+    flagged = {f.subject for f in report.findings if f.rule in ("OR012", "OR013")}
     assert "https://example.org/pizza#isToppingOf" not in flagged
 
 
 def test_disable_and_severity_override(pizza):
     loaded, o = pizza
-    cfg = Config(checks={"disable": ["OB024"], "severity": {"OB016": "error"}})
+    cfg = Config(checks={"disable": ["OR024"], "severity": {"OR016": "error"}})
     report = run_checks(o, loaded.graph, cfg)
-    assert "OB024" not in _ids(report)
-    assert all(f.severity == "error" for f in report.findings if f.rule == "OB016")
+    assert "OR024" not in _ids(report)
+    assert all(f.severity == "error" for f in report.findings if f.rule == "OR016")
 
 
 def test_extra_rule(pizza):
@@ -45,7 +45,7 @@ def test_extra_rule(pizza):
 def test_linkml_has_no_naming_noise(personinfo):
     loaded, o = personinfo
     ids = _ids(run_checks(o, loaded.graph, Config()))
-    assert "OB019" not in ids and "OB027" not in ids
+    assert "OR019" not in ids and "OR027" not in ids
 
 
 def test_diff(fixtures):

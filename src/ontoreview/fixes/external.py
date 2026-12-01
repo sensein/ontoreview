@@ -17,37 +17,37 @@ INTEROP = ("Cross-domain interoperability", "Scientific interoperability")
 
 # (check, code) -> built-in rule(s) whose fixer handles each element the finding names
 MAP: dict[tuple[str, str], tuple[str, ...]] = {
-    ("ROBOT", "missing_label"): ("OB010",), ("ROBOT", "missing_definition"): ("OB011",),
-    ("ROBOT", "multiple_labels"): ("OB017",), ("ROBOT", "missing_superclass"): ("OB023",),
-    ("ROBOT", "missing_ontology_title"): ("OB001",), ("ROBOT", "missing_ontology_description"): ("OB002",),
-    ("ROBOT", "missing_ontology_license"): ("OB003",), ("ROBOT", "label_whitespace"): ("FX001",),
+    ("ROBOT", "missing_label"): ("OR010",), ("ROBOT", "missing_definition"): ("OR011",),
+    ("ROBOT", "multiple_labels"): ("OR017",), ("ROBOT", "missing_superclass"): ("OR023",),
+    ("ROBOT", "missing_ontology_title"): ("OR001",), ("ROBOT", "missing_ontology_description"): ("OR002",),
+    ("ROBOT", "missing_ontology_license"): ("OR003",), ("ROBOT", "label_whitespace"): ("FX001",),
     ("ROBOT", "annotation_whitespace"): ("FX001",), ("ROBOT", "lowercase_definition"): ("FX002",),
-    ("OntoCheck", "checkLabel"): ("OB010",), ("OntoCheck", "definitionCheck"): ("OB011",),
-    ("OntoCheck", "isolatedElements"): ("OB023",), ("OntoCheck", "missingDomainRange"): ("OB012", "OB013"),
-    ("OntoCheck", "humanLicense"): ("OB003",),
-    ("OOPS!", "P04"): ("OB023",), ("OOPS!", "P08"): ("OB010", "OB011"), ("OOPS!", "P11"): ("OB012", "OB013"),
-    ("OOPS!", "P34"): ("OB015",), ("OOPS!", "P35"): ("OB015",), ("OOPS!", "P41"): ("OB003",),
-    ("OOPS!", "P22"): ("OB019",), ("OOPS!", "P19"): ("OB028",), ("OOPS!", "P38"): ("OB001",),
-    ("IRI checks", "no_ontology_header"): ("OB001",),
+    ("OntoCheck", "checkLabel"): ("OR010",), ("OntoCheck", "definitionCheck"): ("OR011",),
+    ("OntoCheck", "isolatedElements"): ("OR023",), ("OntoCheck", "missingDomainRange"): ("OR012", "OR013"),
+    ("OntoCheck", "humanLicense"): ("OR003",),
+    ("OOPS!", "P04"): ("OR023",), ("OOPS!", "P08"): ("OR010", "OR011"), ("OOPS!", "P11"): ("OR012", "OR013"),
+    ("OOPS!", "P34"): ("OR015",), ("OOPS!", "P35"): ("OR015",), ("OOPS!", "P41"): ("OR003",),
+    ("OOPS!", "P22"): ("OR019",), ("OOPS!", "P19"): ("OR028",), ("OOPS!", "P38"): ("OR001",),
+    ("IRI checks", "no_ontology_header"): ("OR001",),
 }
 # the same problem as a built-in rule that has no automatic fix: merged in the quality report's
 # "Issues at a glance", but not turned into fix suggestions
 SAME_ISSUE: dict[tuple[str, str], tuple[str, ...]] = {
-    ("ROBOT", "duplicate_label"): ("OB016",), ("OntoCheck", "duplicateLabels"): ("OB016",),
-    ("OOPS!", "P32"): ("OB016",),
+    ("ROBOT", "duplicate_label"): ("OR016",), ("OntoCheck", "duplicateLabels"): ("OR016",),
+    ("OOPS!", "P32"): ("OR016",),
 }
-ONTOLOGY_LEVEL = ("OB001", "OB002", "OB003", "OB004", "OB005", "OB006")
+ONTOLOGY_LEVEL = ("OR001", "OR002", "OR003", "OR004", "OR005", "OR006")
 
 
 def _applies(rule: str, iri: str | None, session) -> bool:
     """Whether a built-in rule's fix makes sense for this element (P08 means label *or* definition)."""
     t = session.onto.terms.get(iri or "")
-    if rule == "OB010":
+    if rule == "OR010":
         return t is not None and not t.labels
-    if rule == "OB011":
+    if rule == "OR011":
         return t is not None and not t.definition
-    if rule in ("OB012", "OB013"):
-        return t is not None and not (t.domain if rule == "OB012" else t.range)
+    if rule in ("OR012", "OR013"):
+        return t is not None and not (t.domain if rule == "OR012" else t.range)
     return True
 
 
@@ -79,7 +79,7 @@ def external_suggestions(session, reports) -> list[Suggestion]:
                     fn = FIXERS.get(rule)
                     if fn is None or (rule not in ONTOLOGY_LEVEL and subject is None):
                         continue
-                    msg = f"`{subject}` is used but not declared." if rule == "OB015" else item.name
+                    msg = f"`{subject}` is used but not declared." if rule == "OR015" else item.name
                     s = fn(Finding(rule, item.name, item.severity, msg, subject=subject), session.graph, session.onto)
                     if s is None:
                         continue

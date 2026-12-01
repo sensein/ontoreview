@@ -1,4 +1,4 @@
-"""OB029: terms an ontology re-creates that a standard vocabulary already has (missed reuse)."""
+"""OR029: terms an ontology re-creates that a standard vocabulary already has (missed reuse)."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ HEAD = """@prefix : <http://example.org/farm#> .
 
 def ob029(path):
     _, r = check(str(path), evaluation=OFF)
-    return {f.subject: f.message for f in r.findings if f.rule == "OB029"}
+    return {f.subject: f.message for f in r.findings if f.rule == "OR029"}
 
 
 def test_norm():
@@ -43,7 +43,7 @@ def test_kind_mismatch_is_reported_not_suggested(tmp_path):
     msg = ob029(p)["http://example.org/farm#Observes"]
     assert "sosa:observes" in msg and "is a property" in msg
     s = FixSession(str(p))
-    x = next(x for x in s.suggestions if x.rule == "OB029")
+    x = next(x for x in s.suggestions if x.rule == "OR029")
     assert x.kind == "M" and not x.options
 
 
@@ -51,11 +51,11 @@ def test_fix_options_link_or_reuse(tmp_path):
     p = tmp_path / "farm.ttl"
     p.write_text(HEAD + ':Sensor a owl:Class ; rdfs:label "sensor"@en .\n:Probe rdfs:subClassOf :Sensor .\n')
     s = FixSession(str(p))
-    x = next(x for x in s.suggestions if x.rule == "OB029")
+    x = next(x for x in s.suggestions if x.rule == "OR029")
     link, reuse = x.options[0], x.options[-1]
     assert "owl#equivalentClass" in link.add[0][1] and "sosa/Sensor" in link.add[0][2]
     assert any("Probe" in a[0] and "sosa/Sensor" in a[2] for a in reuse.add)      # uses are rewritten
     assert not any("rdf-syntax-ns#type" in a[1] for a in reuse.add if "sosa/Sensor" in a[0])  # no redeclaration
     s.accept(x.id, option=0)
     r = s.write()
-    assert any(f.startswith("OB029") for f in r.fixed) and not r.new_findings
+    assert any(f.startswith("OR029") for f in r.fixed) and not r.new_findings

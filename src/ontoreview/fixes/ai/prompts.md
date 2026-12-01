@@ -27,7 +27,7 @@ You help ontology authors. You write precise, neutral English for ontology annot
 
 ## definition
 
-A definition for a term that has none (issue OB011). Answer: `{"definition": "...", "reason": "..."}`.
+A definition for a term that has none (issue OR011). Answer: `{"definition": "...", "reason": "..."}`.
 
 - `{context}`: the term context block (see "Term context" below)
 
@@ -62,7 +62,7 @@ clearer and more precise, in genus–differentia form, keeping its meaning
 
 ## description
 
-The ontology description (required metadata, issue OB002). Answer: `{"description": "..."}`.
+The ontology description (required metadata, issue OR002). Answer: `{"description": "..."}`.
 
 - `{title}`: the ontology title, or `(none)`
 - `{namespace}`: the ontology namespace
@@ -78,7 +78,7 @@ Write a 1–2 sentence description of what this ontology covers and who it is fo
 
 ## domain_range
 
-Up to three ranked domain (or range) candidates for a property (issues OB012, OB013). Answer:
+Up to three ranked domain (or range) candidates for a property (issues OR012, OR013). Answer:
 `{"choices": [{"iri": "...", "reason": "..."}]}`. Only IRIs from `{listing}` are kept.
 
 - `{context}`: the term context block
