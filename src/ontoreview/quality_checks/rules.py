@@ -185,7 +185,7 @@ def naming(ctx):
         return  # LinkML uses snake_case slots by convention
     for t in _own(ctx):
         ln = t.local_name
-        if not re.match(r"^[A-Za-z]", ln):
+        if t.deprecated or not re.match(r"^[A-Za-z]", ln):     # a deprecated IRI is kept only for old links
             continue
         if t.kind == "class" and not re.match(r"^[A-Z][A-Za-z0-9]*$", ln):
             yield t.iri, f"Class name `{ln}` is not UpperCamelCase."
@@ -233,6 +233,8 @@ def orphan(ctx):
     if len(classes) < 3:
         return
     for t in classes:
+        if t.deprecated:            # kept only so old links resolve; it is meant to be disconnected
+            continue
         if not (t.superclasses or t.subclasses or t.used_in or t.restrictions or t.equivalent
                 or t.instances):
             yield t.iri, f"“{t.label}” is not connected to any other term."
