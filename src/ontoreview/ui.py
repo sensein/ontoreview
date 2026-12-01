@@ -4230,7 +4230,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                     f"{got / 1e9:.1f}" + (f" of {total / 1e9:.1f} GB" if total else " GB"))
                     ai_prog.set_value(min(got / total, 1.0) if total else 0)
                 tick()
-                timer = ui.timer(1.0, tick)
+                with ai_bar:        # the clicked button may have been re-rendered away meanwhile
+                    timer = ui.timer(1.0, tick)
                 try:
                     await run.io_bound(src.prepare)
                 finally:
@@ -4306,7 +4307,10 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                     mark_btn(btn, "", label, "auto_awesome")
                     if ai_status["state"] == "ok":
                         set_ai("idle")
-                ui.timer(4.0, back, once=True)
+                # render_all() above replaced the button this task started from: attach the timer to the
+                # AI bar (still on the page) rather than to the deleted button's slot
+                with ai_bar:
+                    ui.timer(4.0, back, once=True)
 
         async def auto_drafts() -> None:
             """AI drafts for every term without a definition, automatically (the model is downloaded on
@@ -4356,7 +4360,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                        + (f" {len(failed)} could not be drafted ({failed[-1][:120]})." if failed else ""),
                        "positive" if not failed else "warning")
                 set_ai("ok", "AI suggestions ready for review")
-                ui.timer(4.0, lambda: ai_status["state"] == "ok" and set_ai("idle"), once=True)
+                if not ai_bar.is_deleted:
+                    with ai_bar:        # not the (re-rendered) button's slot
+                        ui.timer(4.0, lambda: ai_status["state"] == "ok" and set_ai("idle"), once=True)
             except Exception as e:  # noqa: BLE001
                 notify(f"AI: {e}", "warning")
                 set_ai("error", f"AI suggestions failed: {e}")
