@@ -89,11 +89,18 @@ def missing_definition(ctx):
             yield t.iri, f"{t.kind_label} “{t.label}” has no definition."
 
 
+def _other_inverse(t) -> bool:
+    """An inverse property other than ``t`` itself: P inverseOf P gives P no domain or range."""
+    def is_self(e) -> bool:     # an expression is a token list; a named property is [("ref", Ref)]
+        return isinstance(e, list) and len(e) == 1 and e[0][0] == "ref" and getattr(e[0][1], "iri", None) == t.iri
+    return any(not is_self(e) for e in t.inverse_of)
+
+
 @rule("OR012", "Property without domain", "info",
       "Consider declaring rdfs:domain (OOPS! P11). Ignored when the property is used in class axioms.")
 def missing_domain(ctx):
     for t in _own(ctx):
-        if t.kind in _PROPS and not t.domain and not t.super_properties and not t.inverse_of \
+        if t.kind in _PROPS and not t.domain and not t.super_properties and not _other_inverse(t) \
                 and not any(u.role == "used in axioms of" for u in t.used_in):
             yield t.iri, f"Property “{t.label}” has no domain."
 
@@ -101,7 +108,7 @@ def missing_domain(ctx):
 @rule("OR013", "Property without range", "info", "Consider declaring rdfs:range (OOPS! P11).")
 def missing_range(ctx):
     for t in _own(ctx):
-        if t.kind in _PROPS and not t.range and not t.super_properties and not t.inverse_of:
+        if t.kind in _PROPS and not t.range and not t.super_properties and not _other_inverse(t):
             yield t.iri, f"Property “{t.label}” has no range."
 
 
@@ -215,7 +222,8 @@ def transitive_functional(ctx):
 
 
 @rule("OR022", "Self-referencing definition", "warning",
-      "A class is declared equivalent to or a subclass of itself (OOPS! P24/P27).")
+      "A class is declared equivalent to or a subclass of itself, or a property a subproperty of itself "
+      "(cf. OOPS! P24, which also covers a term used inside its own definition).")
 def self_reference(ctx):
     g = ctx.graph
     for t in ctx.ontology.terms.values():
@@ -259,7 +267,8 @@ def wrong_range(ctx):
 
 
 @rule("OR025", "Inverse of itself but not symmetric", "warning",
-      "A property declared as inverse of itself should be declared symmetric instead (OOPS! P25).")
+      "A property declared as inverse of itself should be declared symmetric instead (OOPS! P25, which also "
+      "flags it when the property is already symmetric).")
 def inverse_self(ctx):
     g = ctx.graph
     for t in ctx.ontology.terms.values():

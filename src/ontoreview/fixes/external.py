@@ -25,7 +25,7 @@ MAP: dict[tuple[str, str], tuple[str, ...]] = {
     ("OntoCheck", "checkLabel"): ("OR010",), ("OntoCheck", "definitionCheck"): ("OR011",),
     ("OntoCheck", "isolatedElements"): ("OR023",), ("OntoCheck", "missingDomainRange"): ("OR012", "OR013"),
     ("OntoCheck", "humanLicense"): ("OR003",),
-    ("OOPS!", "P04"): ("OR023",), ("OOPS!", "P08"): ("OR010", "OR011"), ("OOPS!", "P11"): ("OR012", "OR013"),
+    ("OOPS!", "P04"): ("OR023",), ("OOPS!", "P06"): ("OR014",), ("OOPS!", "P25"): ("OR025",), ("OOPS!", "P08"): ("OR010", "OR011"), ("OOPS!", "P11"): ("OR012", "OR013"),
     ("OOPS!", "P34"): ("OR015",), ("OOPS!", "P35"): ("OR015",), ("OOPS!", "P41"): ("OR003",),
     ("OOPS!", "P22"): ("OR019",), ("OOPS!", "P19"): ("OR028",), ("OOPS!", "P38"): ("OR001",),
     ("IRI checks", "no_ontology_header"): ("OR001",),
