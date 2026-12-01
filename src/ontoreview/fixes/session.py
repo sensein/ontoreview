@@ -30,8 +30,8 @@ FORMATS = {".ttl": "turtle", ".owl": "xml", ".rdf": "xml", ".xml": "xml", ".json
            ".n3": "n3", ".trig": "trig"}
 VERSION_RE = re.compile(r"^(?P<stem>.+)-v(?P<n>\d+)$")
 LINKML = (".yaml", ".yml")
-LINKML_RULES = ("OB001", "OB002", "OB003", "OB004", "OB005")      # schema-level values a YAML copy can carry
-LINKML_TERM_RULES = ("OB010", "OB011", "OB012", "OB013", "FX010")  # per class/slot/enum: title, description, …
+LINKML_RULES = ("OR001", "OR002", "OR003", "OR004", "OR005")      # schema-level values a YAML copy can carry
+LINKML_TERM_RULES = ("OR010", "OR011", "OR012", "OR013", "FX010")  # per class/slot/enum: title, description, …
 
 
 class FixError(ValueError):
@@ -352,15 +352,15 @@ def linkml_values(accepted: list[Accepted]) -> dict:
     keys: dict = {}
     for a in accepted:
         v = a.values
-        if a.suggestion.rule == "OB001":
+        if a.suggestion.rule == "OR001":
             keys["title"] = v.get("title", "").strip()
-        elif a.suggestion.rule == "OB002":
+        elif a.suggestion.rule == "OR002":
             keys["description"] = v.get("description", "").strip()
-        elif a.suggestion.rule == "OB003":
+        elif a.suggestion.rule == "OR003":
             keys["license"] = v.get("license", "").strip()
-        elif a.suggestion.rule == "OB004":
+        elif a.suggestion.rule == "OR004":
             keys["version"] = v.get("version", "").strip()
-        elif a.suggestion.rule == "OB005":
+        elif a.suggestion.rule == "OR005":
             keys["created_by"] = [creator_text(c) for c in parse_creators(v.get("creators", ""))]
     return {k: x for k, x in keys.items() if x}
 

@@ -23,7 +23,7 @@ TEXT_PROPS = (RDFS.label, SKOS.prefLabel, SKOS.altLabel, SKOS.definition, IAO_DE
               DCTERMS.title, DCTERMS.description)
 DEF_PROPS = (SKOS.definition, IAO_DEF, RDFS.comment)
 OPAQUE = re.compile(r"^[A-Za-z]{1,10}[_:]?\d{3,}$|^\d+$")       # CL_0000540, GO0008150, 12345
-REQUIRED = ("OB001", "OB002", "OB003", "OB005")
+REQUIRED = ("OR001", "OR002", "OR003", "OR005")
 
 FIXERS: dict = {}
 
@@ -50,7 +50,7 @@ def made_by(code: str) -> dict:
 
 
 # ---------------------------------------------------------------- required metadata (U)
-@fixer("OB001")
+@fixer("OR001")
 def title(f, g, onto):
     node, _ = ontology_node(g, onto)
     tail = re.split(r"[/#]", str(node).rstrip("/#"))[-1]
@@ -61,7 +61,7 @@ def title(f, g, onto):
                       required=True, made_by=made_by(f.rule))
 
 
-@fixer("OB002")
+@fixer("OR002")
 def description(f, g, onto):
     return Suggestion(f.rule, onto.metadata.iri, "U", "Add a description",
                       "One or two sentences on what the ontology covers and who it is for. An AI draft can "
@@ -79,7 +79,7 @@ def license_choices() -> list[tuple[str, str]]:
     return out
 
 
-@fixer("OB003")
+@fixer("OR003")
 def license_(f, g, onto):
     return Suggestion(f.rule, onto.metadata.iri, "U", "Add a license",
                       "Without a license nobody knows how they may reuse the ontology.",
@@ -88,7 +88,7 @@ def license_(f, g, onto):
                       required=True, made_by=made_by(f.rule))
 
 
-@fixer("OB005")
+@fixer("OR005")
 def creators(f, g, onto):
     return Suggestion(f.rule, onto.metadata.iri, "U", "Add the creators",
                       "Credit the authors: one row per creator, with an ORCID and a contact email if you have them.",
@@ -97,7 +97,7 @@ def creators(f, g, onto):
                       required=True, made_by=made_by(f.rule))
 
 
-@fixer("OB004")
+@fixer("OR004")
 def version(f, g, onto):
     if "versionInfo" not in f.message:          # the versionIRI half follows from the version
         return None
@@ -113,13 +113,13 @@ def resolve_fields(s: Suggestion, values: dict, g, onto) -> Option:
     node, create = ontology_node(g, onto)
     add = list(create)
     v = {k: (values.get(k) or "").strip() for k in [x.name for x in s.fields]}
-    if s.rule == "OB001":
+    if s.rule == "OR001":
         add.append(n3((node, DCTERMS.title, Literal(v["title"], lang="en"))))
-    elif s.rule == "OB002":
+    elif s.rule == "OR002":
         add.append(n3((node, DCTERMS.description, Literal(v["description"], lang="en"))))
-    elif s.rule == "OB003":
+    elif s.rule == "OR003":
         add.append(n3((node, DCTERMS.license, URIRef(v["license"]))))
-    elif s.rule == "OB005":
+    elif s.rule == "OR005":
         for c in parse_creators(v["creators"]):
             if c["orcid"]:
                 orcid = URIRef(c["orcid"])
@@ -128,14 +128,14 @@ def resolve_fields(s: Suggestion, values: dict, g, onto) -> Option:
                     add.append(n3((orcid, FOAF.mbox, URIRef(f"mailto:{c['email']}"))))
             else:          # "Name <email>" is read back as a name with a contact address
                 add.append(n3((node, DCTERMS.creator, Literal(f"{c['name']} <{c['email']}>" if c["email"] else c["name"]))))
-    elif s.rule == "OB011":
+    elif s.rule == "OR011":
         add = [n3((URIRef(s.subject), SKOS.definition, Literal(v["definition"], lang="en")))]
-    elif s.rule in ("OB012", "OB013"):
-        key = "domain" if s.rule == "OB012" else "range"
+    elif s.rule in ("OR012", "OR013"):
+        key = "domain" if s.rule == "OR012" else "range"
         add = [n3((URIRef(s.subject), RDFS.domain if key == "domain" else RDFS.range, URIRef(v[key])))]
-    elif s.rule == "OB010":
+    elif s.rule == "OR010":
         add = [n3((URIRef(s.subject), RDFS.label, Literal(v["label"], lang="en")))]
-    elif s.rule == "OB004":
+    elif s.rule == "OR004":
         add.append(n3((node, OWL.versionInfo, Literal(v["version"]))))
         if not onto.metadata.version_iri and v["version"]:
             add.append(n3((node, OWL.versionIRI, URIRef(f"{str(node).rstrip('/#')}/{v['version']}/"))))
@@ -172,17 +172,17 @@ def creator_text(c: dict) -> str:
 
 def missing_values(s: Suggestion, values: dict) -> list[str]:
     out = [x.label for x in s.fields if not (values.get(x.name) or "").strip()]
-    if s.rule == "OB005" and "Creators" not in out and not parse_creators(values.get("creators", "")):
+    if s.rule == "OR005" and "Creators" not in out and not parse_creators(values.get("creators", "")):
         out.append("Creators (a name)")
     bad = [line for line in (values.get("creators") or "").splitlines()
            if "|" in line and line.split("|")[1].strip() and not ORCID_RE.search(line.split("|")[1])]
-    if s.rule == "OB005" and bad:
+    if s.rule == "OR005" and bad:
         out.append("a valid ORCID (0000-0000-0000-0000)")
     return out
 
 
 # ---------------------------------------------------------------- exact edits (D)
-@fixer("OB006")
+@fixer("OR006")
 def prefix(f, g, onto):
     node, create = ontology_node(g, onto)
     ns = onto.namespace
@@ -213,7 +213,7 @@ def readable(local: str) -> str | None:
     return " ".join(p if p.isupper() and len(p) > 1 else p.lower() for p in parts)
 
 
-@fixer("OB010")
+@fixer("OR010")
 def label(f, g, onto):
     t = onto.terms.get(f.subject)
     if t is None:
@@ -230,7 +230,7 @@ def label(f, g, onto):
                       flags=["safe"], made_by=made_by(f.rule))
 
 
-@fixer("OB014")
+@fixer("OR014")
 def cycle(f, g, onto):
     a = URIRef(f.subject)
     others = [o for o in g.objects(a, RDFS.subClassOf) if isinstance(o, URIRef) and (o, RDFS.subClassOf, a) in g]
@@ -258,7 +258,7 @@ def cycle(f, g, onto):
                       made_by=made_by(f.rule))
 
 
-@fixer("OB017")
+@fixer("OR017")
 def several_labels(f, g, onto):
     s = URIRef(f.subject)
     by_lang: dict = {}
@@ -279,7 +279,7 @@ def several_labels(f, g, onto):
                       options=opts, made_by=made_by(f.rule))
 
 
-@fixer("OB022")
+@fixer("OR022")
 def self_reference(f, g, onto):
     s = URIRef(f.subject)
     rem = [n3((s, p, s)) for p in (RDFS.subClassOf, OWL.equivalentClass, RDFS.subPropertyOf) if (s, p, s) in g]
@@ -291,7 +291,7 @@ def self_reference(f, g, onto):
                       flags=["safe"], made_by=made_by(f.rule))
 
 
-@fixer("OB025")
+@fixer("OR025")
 def inverse_self(f, g, onto):
     s = URIRef(f.subject)
     return Suggestion(f.rule, f.subject, "D", "Inverse of itself",
@@ -303,7 +303,7 @@ def inverse_self(f, g, onto):
                       made_by=made_by(f.rule))
 
 
-@fixer("OB026")
+@fixer("OR026")
 def language_tags(f, g, onto):
     s = URIRef(f.subject)
     langs = Counter(o.language for o in g.objects(None, RDFS.label) if isinstance(o, Literal) and o.language)
@@ -322,7 +322,7 @@ def language_tags(f, g, onto):
 
 
 # ---------------------------------------------------------------- definitions, domain/range (U, AI drafts)
-@fixer("OB011")
+@fixer("OR011")
 def definition(f, g, onto):
     t = onto.terms.get(f.subject)
     if t is None:
@@ -381,12 +381,12 @@ def _domain_range(f, g, onto, which: str):
                       fields=[Field_(which, which.title(), "choice", choices)], made_by=made_by(f.rule))
 
 
-FIXERS["OB012"] = lambda f, g, onto: _domain_range(f, g, onto, "domain")
-FIXERS["OB013"] = lambda f, g, onto: _domain_range(f, g, onto, "range")
+FIXERS["OR012"] = lambda f, g, onto: _domain_range(f, g, onto, "domain")
+FIXERS["OR013"] = lambda f, g, onto: _domain_range(f, g, onto, "range")
 
 
 # ---------------------------------------------------------------- undeclared terms, wrong range type
-@fixer("OB015")
+@fixer("OR015")
 def undeclared(f, g, onto):
     m = re.search(r"`([^`]+)`", f.message)
     if not m:
@@ -423,7 +423,7 @@ def undeclared(f, g, onto):
                       f"`{iri}` is used but never declared.", options=opts, flags=["guess"], made_by=made_by(f.rule))
 
 
-@fixer("OB024")
+@fixer("OR024")
 def wrong_range(f, g, onto):
     t = onto.terms.get(f.subject)
     if t is None:
@@ -458,7 +458,7 @@ def _rank(onto, t, pool) -> list[tuple[float, object]]:
     return sorted(scored, key=lambda x: -x[0])[:3]
 
 
-@fixer("OB023")
+@fixer("OR023")
 def orphan(f, g, onto):
     t = onto.terms.get(f.subject)
     if t is None:
@@ -475,7 +475,7 @@ def orphan(f, g, onto):
                                for sc, c in ranked], flags=["guess"], made_by=made_by(f.rule) | {"method": "lexical"})
 
 
-@fixer("OB018")
+@fixer("OR018")
 def successor(f, g, onto):
     t = onto.terms.get(f.subject)
     if t is None:
@@ -494,9 +494,9 @@ def successor(f, g, onto):
 
 # ---------------------------------------------------------------- manual (M): evidence, no edit
 MANUAL = {
-    "OB020": "Remove either the subClassOf or the disjointness axiom; which one depends on what you meant.",
-    "OB021": "Remove one characteristic: in OWL 2 DL a transitive property cannot be (inverse) functional.",
-    "OB027": "Informational: the term is documented as external. Nothing to edit.",
+    "OR020": "Remove either the subClassOf or the disjointness axiom; which one depends on what you meant.",
+    "OR021": "Remove one characteristic: in OWL 2 DL a transitive property cannot be (inverse) functional.",
+    "OR027": "Informational: the term is documented as external. Nothing to edit.",
 }
 for _code, _how in MANUAL.items():
     FIXERS[_code] = (lambda how: lambda f, g, onto: Suggestion(
@@ -531,7 +531,7 @@ def text_scans(g, onto) -> list[Suggestion]:
     return out
 
 
-@fixer("OB029")
+@fixer("OR029")
 def missed_reuse(f, g, onto):
     """A term re-created instead of reused: link it to the standard term, or reuse the standard IRI."""
     from ..quality_checks.reuse import candidates, term_index

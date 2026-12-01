@@ -27,7 +27,7 @@ def test_every_evaluation_setting_is_an_option():
 def test_evaluate_json_result(fixtures, tmp_path):
     out = tmp_path / "result.json"
     r = runner.invoke(app, ["evaluate", str(fixtures / "pizza.ttl"), "--only", "rules,iri", "--no-iri-network",
-                            "--iri-timeout", "5", "--disable-rule", "OB019", "--severity", "OB011=info",
+                            "--iri-timeout", "5", "--disable-rule", "OR019", "--severity", "OR011=info",
                             "-f", "json", "-o", str(out), "--fail-on", "never"])
     assert r.exit_code == 0, r.output
     d = json.loads(out.read_text())
@@ -35,9 +35,9 @@ def test_evaluate_json_result(fixtures, tmp_path):
     assert d["evaluations"]["rules"]["status"] == "ran"
     assert d["evaluations"]["robot"]["status"] == "off" and d["evaluations"]["cdi"]["status"] == "off"
     assert d["settings"]["evaluation"]["iri_network"] is False and d["settings"]["evaluation"]["iri_timeout"] == 5
-    assert "OB019" in d["settings"]["checks"]["disable"]
-    assert not any(f["rule"] == "OB019" for f in d["report"]["findings"])
-    assert all(f["severity"] == "info" for f in d["report"]["findings"] if f["rule"] == "OB011")
+    assert "OR019" in d["settings"]["checks"]["disable"]
+    assert not any(f["rule"] == "OR019" for f in d["report"]["findings"])
+    assert all(f["severity"] == "info" for f in d["report"]["findings"] if f["rule"] == "OR011")
     assert isinstance(d["issues"], list) and "distinct_issues" in d["summary"]
 
 

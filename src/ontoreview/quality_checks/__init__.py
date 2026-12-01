@@ -1,6 +1,6 @@
 """Quality checks: everything that evaluates an ontology.
 
-* :mod:`.rules`: built-in rules OB001–OB028 (registered with :func:`rule`, run by :func:`run_checks`).
+* :mod:`.rules`: built-in rules OR001–OR028 (registered with :func:`rule`, run by :func:`run_checks`).
 * :mod:`.robot`, :mod:`.logical_consistency`, :mod:`.oops`: run ROBOT report, the reasoner and the
   OOPS! service; :mod:`.evaluators` runs them in order.
 

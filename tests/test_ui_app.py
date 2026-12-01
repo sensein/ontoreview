@@ -588,7 +588,7 @@ def test_saved_review_is_restored_with_its_decisions(isolated, fixtures):
     job = ui_core.Settings(source=str(src), output=str(isolated / "docs"))
     sess = FixSession(str(src))
     sess.precheck()
-    title = next(x for x in sess.suggestions if x.rule == "OB001" or "title" in x.title.lower())
+    title = next(x for x in sess.suggestions if x.rule == "OR001" or "title" in x.title.lower())
     sess.accept(title.id, values={"title": "Soil sensing"})
     e = SESSION.add_review(sess, job)
     e["dec"][title.id] = {"opt": 0, "values": {"title": "Soil sensing"}, "text": "", "status": "accepted"}

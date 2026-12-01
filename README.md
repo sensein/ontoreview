@@ -131,7 +131,7 @@ Choices made in the app or on the command line override `ontoreview.toml`.
 
 | Check | Default | Leaves your machine? | Change it with |
 |---|---|---|---|
-| Built-in rules | on | no | `[checks] disable = ["OB019"]`, `--disable-rule` |
+| Built-in rules | on | no | `[checks] disable = ["OR019"]`, `--disable-rule` |
 | ROBOT report | `auto`: a local `robot`, else Docker | no | `robot = "auto" \| "on" \| "off"`, `robot_path = "/path/to/robot"` |
 | Reasoner (consistency) | `hermit` (via ROBOT) | no | `reasoner = "hermit" \| "elk" \| "off"` |
 | IRI checks | on, with OLS/BioPortal lookups | term lookups only | `iri_checks = "off"`, `iri_network = false` (offline: bundled and cached vocabularies) |
@@ -200,7 +200,7 @@ ontoreview evaluate onto.ttl --only rules,iri,ontocheck --no-iri-network -f json
 
 # any setting: every [evaluation] key is an option (or use --set KEY=VALUE, also on build and check)
 ontoreview evaluate onto.ttl --only cdi,si --cdi-references ols --cdi-tau 0.6 --si-theta-s 0.4 -f json
-ontoreview evaluate onto.ttl --disable-rule OB019 --severity OB011=info -f json
+ontoreview evaluate onto.ttl --disable-rule OR019 --severity OR011=info -f json
 
 # the options themselves, as JSON: build a form from it
 ontoreview evaluate --list-options -f json

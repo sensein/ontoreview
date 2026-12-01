@@ -13,6 +13,8 @@ from rdflib import Graph
 from rdflib.term import Node
 from rdflib.util import from_n3
 
+from .. import rule_codes
+
 Triple = tuple[str, str, str]          # N3: subject, predicate, object
 
 KINDS = {"D": "Rule", "A": "Aligner", "U": "Your input", "L": "AI draft", "M": "Manual"}
@@ -58,7 +60,7 @@ class Field_:
 
 @dataclass
 class Suggestion:
-    rule: str                       # finding code, e.g. OB003, FX001
+    rule: str                       # finding code, e.g. OR003, FX001
     subject: str | None             # term IRI, or the ontology IRI for header fixes
     kind: str                       # D | A | U | L | M
     title: str
@@ -74,8 +76,10 @@ class Suggestion:
     id: str = ""
 
     def __post_init__(self) -> None:
+        self.rule = rule_codes.canonical(self.rule)
         if not self.id:
-            basis = f"{self.rule}|{self.subject}|{self.title}"
+            # hashed with the pre-D-055 code (OB…), so saved reviews and ignored issues keep matching
+            basis = f"{rule_codes.legacy(self.rule)}|{self.subject}|{self.title}"
             self.id = hashlib.sha256(basis.encode()).hexdigest()[:12]
 
     @property

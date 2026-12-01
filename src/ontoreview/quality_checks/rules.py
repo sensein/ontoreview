@@ -25,14 +25,14 @@ def _own(ctx: CheckContext):
 
 
 # ------------------------------------------------------------------ metadata
-@rule("OB001", "Ontology has no title", "warning",
+@rule("OR001", "Ontology has no title", "warning",
       "Add dcterms:title (or rdfs:label) to the owl:Ontology node.")
 def no_title(ctx):
     if not ctx.ontology.metadata.title:
         yield None, "The ontology has no title."
 
 
-@rule("OB002", "Ontology has no description", "warning",
+@rule("OR002", "Ontology has no description", "warning",
       "Add dcterms:description or dcterms:abstract so readers know what the ontology is for.")
 def no_description(ctx):
     m = ctx.ontology.metadata
@@ -40,7 +40,7 @@ def no_description(ctx):
         yield None, "The ontology has neither a description nor an abstract."
 
 
-@rule("OB003", "No license declared", "warning",
+@rule("OR003", "No license declared", "warning",
       "Declare a license with dcterms:license so others know how they may reuse the ontology.",
       "https://w3id.org/widoco/bestPractices")
 def no_license(ctx):
@@ -48,7 +48,7 @@ def no_license(ctx):
         yield None, "No license is declared (dcterms:license)."
 
 
-@rule("OB004", "No version information", "info",
+@rule("OR004", "No version information", "info",
       "Add owl:versionInfo and owl:versionIRI to make releases citable and comparable.")
 def no_version(ctx):
     m = ctx.ontology.metadata
@@ -58,13 +58,13 @@ def no_version(ctx):
         yield None, "No owl:versionIRI."
 
 
-@rule("OB005", "No creators", "warning", "Credit the authors with dcterms:creator.")
+@rule("OR005", "No creators", "warning", "Credit the authors with dcterms:creator.")
 def no_creator(ctx):
     if not ctx.ontology.metadata.creators:
         yield None, "No creator is declared (dcterms:creator)."
 
 
-@rule("OB006", "No preferred prefix/namespace", "info",
+@rule("OR006", "No preferred prefix/namespace", "info",
       "Add vann:preferredNamespacePrefix and vann:preferredNamespaceUri.")
 def no_prefix(ctx):
     m = ctx.ontology.metadata
@@ -73,7 +73,7 @@ def no_prefix(ctx):
 
 
 # ------------------------------------------------------------------ terms
-@rule("OB010", "Term without a label", "warning",
+@rule("OR010", "Term without a label", "warning",
       "Every term should have a human-readable rdfs:label or skos:prefLabel (OOPS! P08).")
 def missing_label(ctx):
     for t in _own(ctx):
@@ -81,7 +81,7 @@ def missing_label(ctx):
             yield t.iri, f"{t.kind_label} `{t.curie or t.iri}` has no label."
 
 
-@rule("OB011", "Term without a definition", "warning",
+@rule("OR011", "Term without a definition", "warning",
       "Every term should have a definition (skos:definition, IAO:0000115 or rdfs:comment) (OOPS! P08).")
 def missing_definition(ctx):
     for t in _own(ctx):
@@ -89,7 +89,7 @@ def missing_definition(ctx):
             yield t.iri, f"{t.kind_label} “{t.label}” has no definition."
 
 
-@rule("OB012", "Property without domain", "info",
+@rule("OR012", "Property without domain", "info",
       "Consider declaring rdfs:domain (OOPS! P11). Ignored when the property is used in class axioms.")
 def missing_domain(ctx):
     for t in _own(ctx):
@@ -98,14 +98,14 @@ def missing_domain(ctx):
             yield t.iri, f"Property “{t.label}” has no domain."
 
 
-@rule("OB013", "Property without range", "info", "Consider declaring rdfs:range (OOPS! P11).")
+@rule("OR013", "Property without range", "info", "Consider declaring rdfs:range (OOPS! P11).")
 def missing_range(ctx):
     for t in _own(ctx):
         if t.kind in _PROPS and not t.range and not t.super_properties and not t.inverse_of:
             yield t.iri, f"Property “{t.label}” has no range."
 
 
-@rule("OB014", "Cycle in class hierarchy", "error",
+@rule("OR014", "Cycle in class hierarchy", "error",
       "A class is (indirectly) a subclass of itself, which makes the classes equivalent (OOPS! P06).")
 def subclass_cycle(ctx):
     supers = {t.iri: [r.iri for r in t.superclasses] for t in ctx.ontology.terms.values()
@@ -126,7 +126,7 @@ def subclass_cycle(ctx):
                     stack.append((nxt, path + [nxt]))
 
 
-@rule("OB015", "Undeclared term", "error",
+@rule("OR015", "Undeclared term", "error",
       "A term in the ontology namespace is used but never declared (no rdf:type) (OOPS! P34/P35).")
 def undeclared(ctx):
     ns = ctx.ontology.namespace
@@ -147,7 +147,7 @@ def undeclared(ctx):
         yield None, f"`{iri}` is used but not declared."
 
 
-@rule("OB016", "Duplicate labels", "warning",
+@rule("OR016", "Duplicate labels", "warning",
       "Two or more terms share the same label, which confuses readers and tools.")
 def duplicate_labels(ctx):
     by_label = defaultdict(list)
@@ -161,7 +161,7 @@ def duplicate_labels(ctx):
             yield terms[0].iri, f"Label “{lab}”{' @' + lang if lang else ''} is used by {names}."
 
 
-@rule("OB017", "Multiple labels in one language", "warning",
+@rule("OR017", "Multiple labels in one language", "warning",
       "A term has more than one rdfs:label/skos:prefLabel in the same language.")
 def multiple_labels(ctx):
     for t in _own(ctx):
@@ -170,7 +170,7 @@ def multiple_labels(ctx):
                 yield t.iri, f"“{t.label}” has {len(set(labels))} labels{' in @' + lang if lang else ' without language tag'}."
 
 
-@rule("OB018", "Deprecated term without replacement", "info",
+@rule("OR018", "Deprecated term without replacement", "info",
       "Deprecated terms should point to their replacement with dcterms:isReplacedBy.")
 def deprecated_no_replacement(ctx):
     for t in _own(ctx):
@@ -178,7 +178,7 @@ def deprecated_no_replacement(ctx):
             yield t.iri, f"“{t.label}” is deprecated but has no replacement."
 
 
-@rule("OB019", "Inconsistent naming convention", "info",
+@rule("OR019", "Inconsistent naming convention", "info",
       "Classes are usually UpperCamelCase and properties lowerCamelCase (OOPS! P22).")
 def naming(ctx):
     if ctx.ontology.source_kind == "linkml":
@@ -193,7 +193,7 @@ def naming(ctx):
             yield t.iri, f"Property name `{ln}` is not lowerCamelCase."
 
 
-@rule("OB020", "Class both subclass of and disjoint with another", "error",
+@rule("OR020", "Class both subclass of and disjoint with another", "error",
       "A class that is a subclass of a class it is disjoint with is unsatisfiable.")
 def subclass_and_disjoint(ctx):
     for t in ctx.ontology.terms.values():
@@ -205,7 +205,7 @@ def subclass_and_disjoint(ctx):
                 yield t.iri, f"“{t.label}” is a subclass of and disjoint with “{d.label}”."
 
 
-@rule("OB021", "Transitive property used as functional", "error",
+@rule("OR021", "Transitive property used as functional", "error",
       "In OWL 2 DL a transitive property cannot be functional or inverse functional.")
 def transitive_functional(ctx):
     for t in ctx.ontology.terms.values():
@@ -214,7 +214,7 @@ def transitive_functional(ctx):
             yield t.iri, f"“{t.label}” is transitive and (inverse) functional."
 
 
-@rule("OB022", "Self-referencing definition", "warning",
+@rule("OR022", "Self-referencing definition", "warning",
       "A class is declared equivalent to or a subclass of itself (OOPS! P24/P27).")
 def self_reference(ctx):
     g = ctx.graph
@@ -226,7 +226,7 @@ def self_reference(ctx):
             yield t.iri, f"“{t.label}” is a subproperty of itself."
 
 
-@rule("OB023", "Orphan class", "info",
+@rule("OR023", "Orphan class", "info",
       "A class with no superclass, no subclasses and no usage is disconnected from the model.")
 def orphan(ctx):
     classes = [t for t in _own(ctx) if t.kind == "class"]
@@ -238,7 +238,7 @@ def orphan(ctx):
             yield t.iri, f"“{t.label}” is not connected to any other term."
 
 
-@rule("OB024", "Wrong kind of range", "error",
+@rule("OR024", "Wrong kind of range", "error",
       "Datatype properties must have a datatype range and object properties a class range (OOPS! P31-like).")
 def wrong_range(ctx):
     terms = ctx.ontology.terms
@@ -256,7 +256,7 @@ def wrong_range(ctx):
                     yield t.iri, f"Object property “{t.label}” has datatype range “{r.label}”."
 
 
-@rule("OB025", "Inverse of itself but not symmetric", "warning",
+@rule("OR025", "Inverse of itself but not symmetric", "warning",
       "A property declared as inverse of itself should be declared symmetric instead (OOPS! P25).")
 def inverse_self(ctx):
     g = ctx.graph
@@ -266,7 +266,7 @@ def inverse_self(ctx):
             yield t.iri, f"“{t.label}” is declared inverse of itself."
 
 
-@rule("OB026", "Missing language tags", "info",
+@rule("OR026", "Missing language tags", "info",
       "When some labels carry language tags, all of them should (helps multilingual docs).")
 def missing_lang(ctx):
     g = ctx.graph
@@ -278,7 +278,7 @@ def missing_lang(ctx):
             yield t.iri, f"“{t.label}” has a label without a language tag."
 
 
-@rule("OB027", "Term outside the ontology namespace", "info",
+@rule("OR027", "Term outside the ontology namespace", "info",
       "Declared terms that live in other namespaces are documented as external.")
 def external(ctx):
     if ctx.ontology.source_kind == "linkml":
@@ -288,7 +288,7 @@ def external(ctx):
             yield t.iri, f"`{t.curie or t.iri}` is declared here but is outside the namespace."
 
 
-@rule("OB028", "Multiple domains or ranges", "warning",
+@rule("OR028", "Multiple domains or ranges", "warning",
       "Several rdfs:domain (or range) axioms are interpreted as their intersection, which is often not intended (OOPS! P19).")
 def multiple_domain_range(ctx):
     for t in _own(ctx):
@@ -300,7 +300,7 @@ def multiple_domain_range(ctx):
             yield t.iri, f"“{t.label}” has {len(t.range)} ranges (intersection semantics)."
 
 
-@rule("OB029", "Possible re-definition of a standard term", "info",
+@rule("OR029", "Possible re-definition of a standard term", "info",
       "A term defined here has the same label or name as a term of a widely reused vocabulary (from the "
       "term database). Reusing the standard IRI, or declaring the two equivalent, makes the ontology "
       "interoperable with data that already uses it.")

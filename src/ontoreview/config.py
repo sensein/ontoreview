@@ -6,12 +6,15 @@ defaults -> ``ontoreview.toml`` / ``[tool.ontoreview]`` in ``pyproject.toml`` ->
 
 from __future__ import annotations
 
+import logging
 import os
 import sys
 from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+from . import rule_codes
 
 if sys.version_info >= (3, 11):
     import tomllib
@@ -287,6 +290,36 @@ class ChecksConfig(BaseModel):
     disable: list[str] = Field(default_factory=list)
     severity: dict[str, Literal["error", "warning", "info"]] = Field(default_factory=dict)
 
+    @field_validator("disable", mode="before")
+    @classmethod
+    def _rule_codes(cls, v):
+        """Built-in rules are ORnnn; the old OBnnn codes still work (DECISIONS.md D-055)."""
+        if isinstance(v, (list, tuple)):
+            _note_legacy(v)
+            return [rule_codes.canonical(x) for x in v]
+        return v
+
+    @field_validator("severity", mode="before")
+    @classmethod
+    def _severity_codes(cls, v):
+        if isinstance(v, dict):
+            _note_legacy(v)
+            return {rule_codes.canonical(k): x for k, x in v.items()}
+        return v
+
+
+_LEGACY_NOTED: set[str] = set()
+
+
+def _note_legacy(codes) -> None:
+    """Log once per code that an old OBnnn code was used (the config is validated more than once)."""
+    old = sorted({c for c in codes if rule_codes.is_legacy(c)} - _LEGACY_NOTED)
+    _LEGACY_NOTED.update(old)
+    if old:
+        logging.getLogger("ontoreview").warning(
+            "Rule codes %s are now %s (OB → OR); the old codes still work.",
+            ", ".join(old), ", ".join(rule_codes.canonical(c) for c in old))
+
 
 class Config(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -430,7 +463,7 @@ quality = true
 changelog = true
 
 [checks]
-disable = []                # e.g. ["OB019"]
+disable = []                # e.g. ["OR019"]
 
 [evaluation]
 robot = "auto"              # ROBOT via a local robot or Docker: "auto" | "on" | "off"

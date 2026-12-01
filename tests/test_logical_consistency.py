@@ -165,7 +165,7 @@ def test_readable_robot_errors_and_outside_dl():
 def test_totals_include_external_checks():
     from ontoreview.report.models import ExternalItem, Finding, Report, new_report
 
-    rep = Report(findings=[Finding("OB001", "t", "warning", "m")],
+    rep = Report(findings=[Finding("OR001", "t", "warning", "m")],
                  external=[new_report("robot", [ExternalItem("duplicate_label", "Duplicate label", "error",
                                                               affected=["http://x/a", "http://x/b"])]),
                            new_report("reasoner", [ExternalItem("inconsistent_ontology", "Inc", "error")])])

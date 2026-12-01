@@ -1028,7 +1028,7 @@ def fix_list(source: str = typer.Argument(..., help="Ontology file."), config: P
                     continue
                 s.add(refine_definition(s, iri, src, refine_instruction or ""))
             if ai_description:
-                d = next((x for x in s.suggestions if x.rule == "OB002" and x.fields), None)
+                d = next((x for x in s.suggestions if x.rule == "OR002" and x.fields), None)
                 if d is not None:
                     text, prov = draft_description(s, src)
                     d.fields[0].value, d.made_by = text, prov | {"field": "description"}
