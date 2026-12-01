@@ -437,12 +437,25 @@ def self_reference(f, g, onto):
 
 @fixer("OR025")
 def inverse_self(f, g, onto):
+    """P owl:inverseOf P means exactly that P is symmetric. State it as owl:SymmetricProperty and drop the
+    self-inverse axiom (this also clears OOPS! P25, which flags the self-inverse whether or not P is
+    declared symmetric); if P is already symmetric, the self-inverse axiom is only redundant."""
     s = URIRef(f.subject)
+    inv = n3((s, OWL.inverseOf, s))
+    if (s, OWL.inverseOf, s) not in g:
+        return None
+    if (s, RDF.type, OWL.SymmetricProperty) in g:
+        return Suggestion(f.rule, f.subject, "D", "Redundant inverse of itself",
+                          "The property is already symmetric; declaring it its own inverse says the same again.",
+                          options=[Option("Remove owl:inverseOf", remove=[inv], confidence="high",
+                                          reason="Redundant: symmetry is already declared; changes nothing logically.")],
+                          flags=["safe"], made_by=made_by(f.rule))
     return Suggestion(f.rule, f.subject, "D", "Inverse of itself",
-                      "A property that is its own inverse is symmetric.",
-                      options=[Option("Declare it symmetric", add=[n3((s, RDF.type, OWL.SymmetricProperty))],
-                                      confidence="high", reason="Already implied; makes it explicit, changes nothing logically."),
-                               Option("Remove owl:inverseOf", remove=[n3((s, OWL.inverseOf, s))], confidence="medium",
+                      "A property that is its own inverse is symmetric; owl:SymmetricProperty says so directly.",
+                      options=[Option("Declare it symmetric and remove owl:inverseOf",
+                                      add=[n3((s, RDF.type, OWL.SymmetricProperty))], remove=[inv], confidence="high",
+                                      reason="Same meaning, stated the standard way; changes nothing logically."),
+                               Option("Remove owl:inverseOf only", remove=[inv], confidence="medium",
                                       reason="Changes the meaning: the property is no longer symmetric.")],
                       made_by=made_by(f.rule))
 

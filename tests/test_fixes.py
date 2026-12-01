@@ -52,10 +52,10 @@ def test_suggestions_and_precheck(b):
     assert {"FX001", "FX002", "OR010", "OR014", "OR017", "OR022", "OR025"} <= rules
     s.precheck()
     for x in s.suggestions:
-        if x.options and x.rule != "OR025":
+        if x.options:
             assert all(not c["new_findings"] for c in x.checked["options"]), (x.rule, x.checked)
-    inv = by_rule(s, "OR025")      # removing owl:inverseOf exposes a missing domain and range: shown, not hidden
-    assert not inv.checked["options"][0]["new_findings"] and inv.checked["options"][1]["new_findings"]
+    # a self-inverse no longer hides a missing domain and range: they are reported up front (D-057)
+    assert {x.rule for x in s.suggestions if x.subject == NS + "hasPart"} >= {"OR012", "OR013", "OR025"}
 
 
 def test_apply_writes_new_version_and_never_touches_source(b):
