@@ -356,15 +356,20 @@ HELP = [
     ("terms", "Term database and IRI checks", "", [
         "Every build checks IRIs: malformed IRIs, the ontology header and version IRI, whether the ontology IRI "
         "returns RDF, and whether reused classes and properties (e.g. prov:Entity) exist in their vocabulary.",
-        "Terms are looked up in a SQLite database first: 10 W3C vocabularies ship with OntoReview, and everything "
-        "found online (OLS, BioPortal, direct downloads) is saved, so the next run is fast and works offline.",
+        "Terms are looked up in a SQLite database first: 101 widely reused vocabularies ship with OntoReview "
+        "(metadata, Schema.org, upper-level, biomedical, neuroscience, privacy, cultural heritage; each with its "
+        "source, version and checksum), the large ones (NCBITaxon, PR, ChEBI, NCIT) are downloaded in the "
+        "background on first launch, and everything found online (OLS, BioPortal, direct downloads) is saved, so "
+        "the next run is fast and works offline.",
         "<b>Term database</b> shows it: <b>Search</b> by IRI or label, <b>Ontologies, vocabularies &amp; schemas</b> lists what is stored by name (click one for its IRI, release, source and checksums), "
-        "<b>Add ontology</b> indexes a vocabulary from a URL or a file (or drop files), and <b>Runs</b> lists every "
-        "IRI check with each term's result and where it was found.",
+        "<b>Add ontology</b> indexes a vocabulary from a URL or a file (or drop files), <b>Runs</b> lists every "
+        "IRI check with each term's result and where it was found, and <b>Updates</b> checks every vocabulary's "
+        "source for a newer release and fetches the changed ones.",
         "Terms nobody could confirm are <i>unverified</i>, not wrong. Add their vocabulary on the Term database page "
         "to verify them next time.",
         "Every result records the vocabulary release it was checked against. Stored vocabularies older than 30 days "
-        "are fetched again automatically when online; use <b>Refresh</b> on the Term database page to do it now.",
+        "are fetched again when a term is looked up online; <b>Updates › Check for updates</b> checks them all. A "
+        "source that cannot be reached keeps the snapshot it had.",
     ], "Only external term IRIs are sent to OLS or BioPortal, never your ontology. Turn network lookups off in "
        "Settings › Quality checks to use the SQLite database only.",
      [("Open Term database", "/terms"), ("IRI settings", "settings:checks")]),
@@ -393,7 +398,7 @@ HELP = [
         "map; then CDI is computed per domain, and a domain counts when it reaches θ_s (0.3). Upper-level ontologies "
         "(BFO, DOLCE, …) are ignored, so SI counts links to scientific fields. Gen caps every domain's CDI, so vague "
         "or missing definitions limit SI too. Set your own domain in Settings if the detected one is wrong.",
-        "<b>Term database first:</b> every vocabulary stored on the Term database page (the bundled W3C ones and "
+        "<b>Term database first:</b> every vocabulary stored on the Term database page (the bundled ones and "
         "everything you or the IRI checks added) is matched first, offline. Details of OLS and BioPortal ontologies "
         "(title, domain, release) are read from the database before asking the service, and saved when fetched. "
         "Reference ontologies you provide are added to the database, so it grows with every run.",
@@ -2824,7 +2829,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                             ui.label("IRI checks").classes("or-h2")
                             ui.label("IRI syntax, the ontology header and version IRI, whether the ontology IRI "
                                      "resolves, and whether reused classes and properties exist in their vocabulary. "
-                                     "Terms are looked up in SQLite first (bundled W3C vocabularies and your cache), "
+                                     "Terms are looked up in SQLite first (bundled vocabularies and your cache), "
                                      "then OLS, BioPortal and a direct download.").classes("or-hint")
                             setup_note("iri")
                             ui.checkbox("Run IRI checks").bind_value(work, "iri_checks").mark("iri-checks")
@@ -4752,7 +4757,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
         from .quality_checks import iri as iri_db
 
         set_active("terms")
-        page_head("Term database", "The SQLite database the IRI checks use: bundled W3C vocabularies, everything "
+        page_head("Term database", "The SQLite database the IRI checks and missed-reuse use: 101 bundled vocabularies, everything "
                                    "looked up or downloaded since, and every IRI-check run.")
         st = {"tab": "search", "query": "", "document": None, "document_title": ""}
         with ui.element("div").classes("or-body column gap-4"):
@@ -4762,6 +4767,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 t_docs = ui.tab("docs", "Ontologies, vocabularies & schemas", icon="library_books")
                 t_add = ui.tab("add", "Add ontology", icon="add_circle_outline")
                 t_runs = ui.tab("runs", "Runs", icon="history")
+                t_upd = ui.tab("updates", "Updates", icon="update")
             with ui.tab_panels(tabs, value=t_search).classes("w-full").style("background: transparent"):
                 with ui.tab_panel(t_search).classes("q-pa-none"):
                     with ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-3 w-full"):
@@ -4801,13 +4807,23 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                  "Adding the same document again replaces it.").classes("or-hint")
                 with ui.tab_panel(t_runs).classes("q-pa-none"):
                     runs_box = ui.column().classes("w-full gap-3")
+                with ui.tab_panel(t_upd).classes("q-pa-none"):
+                    upd_box = ui.column().classes("w-full gap-3")
+
+        def _maintenance_text() -> str:
+            from .quality_checks.iri.maintenance import STATUS
+            if STATUS["state"] == "running":
+                return f" · Updating in the background: {STATUS['current'] or 'checking'}…"
+            if STATUS["errors"]:
+                return f" · Last update: {len(STATUS['errors'])} source(s) failed; their stored snapshots are kept"
+            return ""
 
         def show_stats(groups) -> None:
             b = [g for g in groups if g["where"] == "bundled"]
             c = [g for g in groups if g["where"] == "cache"]
             stats.text = (f"Bundled: {len(b)} ontologies/vocabularies, {sum(g['terms'] for g in b):,} terms · "
                           f"Cache: {len(c)} ontologies/vocabularies, {sum(g['terms'] for g in c):,} terms · "
-                          f"{iri_db.default_cache_path()}")
+                          f"{iri_db.default_cache_path()}" + _maintenance_text())
 
         async def search() -> None:
             query = (q_in.value or "").strip()
@@ -4980,6 +4996,94 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 url_in.set_value("")
             await show_docs()
 
+        upd = {"results": None, "busy": False, "note": ""}
+
+        async def show_updates() -> None:  # noqa: C901
+            from .quality_checks.iri import maintenance as mt
+            db = iri_db.default_cache_path()
+            missing = await run.io_bound(mt.missing_large, db, iri_db.load_catalog())
+            last = mt._read_state(db).get("last_update_check")
+            if upd_box.is_deleted:
+                return
+            upd_box.clear()
+            res = upd["results"]
+            with upd_box, ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-3 w-full"):
+                ui.label("Check for updates").classes("or-h2")
+                ui.label("Asks each vocabulary's source whether it changed since the stored snapshot (ETag / "
+                         "Last-Modified; one small request each, nothing is downloaded). Update then fetches the "
+                         "changed ones into your cache, where they replace the bundled copy. A source that fails "
+                         "keeps the snapshot it had.").classes("or-hint")
+                ui.label("Last checked: " + (when_text(datetime.fromisoformat(last).timestamp()) if last else "never")
+                         + (f" · {upd['note']}" if upd["note"] else "")).classes("or-hint").props('aria-live="polite"')
+                with ui.row().classes("gap-2 items-center"):
+                    ui.button("Check for updates", icon="sync", on_click=lambda: background_tasks.create(check())) \
+                        .props("unelevated no-caps").mark("term-check-updates").set_enabled(not upd["busy"])
+                    if res:
+                        todo = [r["id"] for r in res if r["status"] == "changed"]
+                        unknown = [r["id"] for r in res if r["status"] == "unknown"]
+                        if todo:
+                            ui.button(f"Update {len(todo)} changed", icon="cloud_download",
+                                      on_click=lambda t=todo: background_tasks.create(update(t))) \
+                                .props("unelevated no-caps color=positive").mark("term-update") \
+                                .set_enabled(not upd["busy"])
+                        if unknown:
+                            ui.button(f"Download {len(unknown)} that cannot tell", icon="help_outline",
+                                      on_click=lambda t=unknown: background_tasks.create(update(t))) \
+                                .props("outline no-caps").mark("term-update-unknown").set_enabled(not upd["busy"])
+                    if upd["busy"]:
+                        ui.spinner(size="sm")
+                        ui.label(mt.STATUS.get("current") or "working…").classes("or-hint")
+                if res is not None:
+                    n = {k: sum(r["status"] == k for r in res) for k in ("changed", "unknown", "unchanged")}
+                    ui.label(f"{n['changed']} changed · {n['unknown']} cannot tell (no ETag / Last-Modified, or no "
+                             f"answer) · {n['unchanged']} up to date").classes("or-label")
+                    rows = [{"id": r["id"], "name": r["name"], "status": r["status"],
+                             "stored": ("cache" if r["where"] == "cache" else "bundled"),
+                             "version": r["version"] or "", "age": f"{r['age_days']:.0f} days" if r["age_days"] is not None
+                             else ""} for r in res]
+                    cols = [{"name": k, "label": lbl, "field": k, "align": "left", "sortable": True} for k, lbl in
+                            (("id", "id"), ("name", "Vocabulary"), ("status", "Status"), ("stored", "Stored"),
+                             ("version", "Version"), ("age", "Snapshot age"))]
+                    ui.table(rows=rows, columns=cols, row_key="id", pagination={"rowsPerPage": 25}) \
+                        .classes("or-table").props("flat dense wrap-cells").mark("term-updates")
+            with upd_box, ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-3 w-full"):
+                ui.label("Large vocabularies").classes("or-h2")
+                ui.label("NCBITaxon, PR, ChEBI and NCIT (about 1.2 GB on disk) are not bundled; the app downloads "
+                         "them in the background on first launch. Missing now: "
+                         + (", ".join(e["id"] for e in missing) or "none") + ".").classes("or-hint")
+                if missing:
+                    ui.button(f"Download {len(missing)} now", icon="cloud_download",
+                              on_click=lambda t=[e["id"] for e in missing]: background_tasks.create(update(t))) \
+                        .props("outline no-caps").mark("term-download-large").set_enabled(not upd["busy"])
+
+        async def check() -> None:
+            from .quality_checks.iri import maintenance as mt
+            upd.update(busy=True, note="")
+            await show_updates()
+            try:
+                upd["results"] = await run.io_bound(mt.check_updates, iri_db.default_cache_path())
+            finally:
+                upd["busy"] = False
+            await show_updates()
+
+        async def update(ids: list[str]) -> None:
+            from .quality_checks.iri import maintenance as mt
+            upd.update(busy=True, note="")
+            await show_updates()
+            try:
+                out = await run.io_bound(mt.update_vocabularies, iri_db.default_cache_path(), ids)
+            finally:
+                upd["busy"] = False
+            ok = [r for r in out if r["ok"]]
+            upd["note"] = (f"updated {sum(r['changed'] for r in ok)} of {len(ids)} (the rest were unchanged)"
+                           + (f"; {len(out) - len(ok)} failed and keep their snapshot" if len(ok) < len(out) else ""))
+            if upd["results"]:
+                done = {r["id"] for r in ok}
+                for r in upd["results"]:
+                    if r["id"] in done:
+                        r["status"], r["where"], r["age_days"] = "unchanged", "cache", 0.0
+            await show_updates()
+
         async def show_runs() -> None:
             runs = await run.io_bound(iri_db.recent_runs, None, 100)
             if runs_box.is_deleted:
@@ -5121,6 +5225,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 background_tasks.create(show_docs())
             elif e.value == "runs":
                 background_tasks.create(show_runs())
+            elif e.value == "updates":
+                background_tasks.create(show_updates())
         tabs.on_value_change(on_tab)
 
         drop_targets.clear()
@@ -5318,6 +5424,18 @@ def install_auto_exit(app, grace: float = AUTO_EXIT_GRACE, clients=None, busy=No
     app.on_disconnect(on_disconnect)
 
 
+
+def _start_term_db_maintenance() -> None:
+    """Download the large vocabularies on first launch and keep the term database current, in the
+    background (pip cannot run code at install time). Off when the network is off in the saved settings,
+    or with ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1."""
+    try:
+        from .config import Config
+        from .quality_checks.iri.maintenance import start_background
+        start_background(Config(evaluation=Settings.load().evaluation()).evaluation)
+    except Exception as e:  # noqa: BLE001 - never stop the app over the term database
+        logging.getLogger(__name__).debug("term database maintenance not started: %s", e)
+
 def main(argv: list[str] | None = None) -> None:
     from .quiet import quiet
 
@@ -5358,6 +5476,7 @@ def main(argv: list[str] | None = None) -> None:
     if not (args.keep_running or args.native or args.host not in LOCAL_HOSTS
             or os.environ.get("ONTOREVIEW_UI_KEEP_RUNNING") in ("1", "true")):
         install_auto_exit(app)
+    _start_term_db_maintenance()
     ui.run(build_page, host=args.host, port=port, title="OntoReview", reload=False,
            show=not args.no_browser, native=args.native, favicon=str(ASSETS / "favicon.svg"),
            show_welcome_message=True)

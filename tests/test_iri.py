@@ -96,7 +96,9 @@ def test_add_search_remove(tmp_path):
     assert {h["iri"] for h in hits} >= {"https://vocab.test/Entity", "http://www.w3.org/ns/prov#Entity"}
     assert [h["where"] for h in iri.search_terms("entity", document="https://vocab.test/")] == ["cache"]
     docs = iri.list_documents()
-    assert sum(d["where"] == "bundled" for d in docs) == 10 and any(d["key"] == "https://vocab.test/" for d in docs)
+    manifest = json.loads(iri.data_file("top_terms.manifest.json").read_text())
+    assert sum(d["where"] == "bundled" for d in docs) == sum(1 for m in manifest if m.get("terms"))
+    assert any(d["key"] == "https://vocab.test/" for d in docs)
     assert iri.remove_document("https://vocab.test/") and not iri.search_terms("vocab.test")
     with pytest.raises(ValueError):
         iri.add_document(url="not a url")
@@ -141,7 +143,7 @@ def test_remote_chain_caches_and_respects_limits(tmp_path, monkeypatch):
             return None, {"provider": "ols", "status": "not_found"}
 
     monkeypatch.setattr(iri_validate, "download_graph", lambda *a, **k: (_ for _ in ()).throw(ValueError("404")))
-    bundle = TermStore(iri.data_file("top_terms.sqlite3"), readonly=True)
+    bundle = TermStore(iri.bundled_db(), readonly=True)
     cache = TermStore(tmp_path / "c.sqlite3")
     try:
         v = Validator(bundle, cache, iri.load_catalog(), providers=[Fake()])
@@ -254,7 +256,7 @@ def _old(store, key, days):
 def test_expired_snapshot_refreshed_or_flagged(tmp_path, monkeypatch):
     f = tmp_path / "vocab.ttl"
     f.write_text(VOCAB)
-    bundle = TermStore(iri.data_file("top_terms.sqlite3"), readonly=True)
+    bundle = TermStore(iri.bundled_db(), readonly=True)
     cache = TermStore(tmp_path / "c.sqlite3")
     try:
         cache.save("https://vocab.test/", Graph().parse(f), f.as_uri(), f.read_bytes())
@@ -288,7 +290,7 @@ def test_expired_repository_record_is_asked_again(tmp_path):
             calls.append(iri_)
             return None, {"provider": "ols", "status": "unavailable"}
 
-    bundle = TermStore(iri.data_file("top_terms.sqlite3"), readonly=True)
+    bundle = TermStore(iri.bundled_db(), readonly=True)
     cache = TermStore(tmp_path / "c.sqlite3")
     try:
         old = (datetime.now(timezone.utc) - timedelta(days=60)).isoformat()
@@ -332,7 +334,7 @@ def test_schema_v2_database_is_migrated(tmp_path):
                              "stale": True}], {})
         [row] = st.run_results(run)
         assert row["release"] == {"version_iri": "v1"} and row["stale"] is True
-        assert st.db.execute("PRAGMA user_version").fetchone()[0] == 4
+        assert st.db.execute("PRAGMA user_version").fetchone()[0] == 5
         assert st.stats()["cdi_runs"] == 0          # v4: CDI tables added in place
     finally:
         st.close()
@@ -366,7 +368,7 @@ def test_groups_per_term_documents_and_names(tmp_path):
     crm = groups["http://crm.test/crm/"]
     assert len(crm["documents"]) == 2 and crm["terms"] == 2 and crm["title"] == "crm (crm.test)"
     bundled = {g["title"] for g in iri.list_groups() if g["where"] == "bundled"}
-    assert "PROV-O" in bundled and not any(t.startswith("http") for t in bundled)
+    assert any("PROV-O" in t for t in bundled) and not any(t.startswith("http") for t in bundled)
     hits = iri.search_terms("", document=crm["keys"])
     assert len(hits) == 2 and {h["vocabulary"] for h in hits} == {"crm (crm.test)"}
 

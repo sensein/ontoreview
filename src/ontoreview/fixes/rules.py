@@ -691,11 +691,15 @@ def text_scans(g, onto) -> list[Suggestion]:
 @fixer("OR029")
 def missed_reuse(f, g, onto):
     """A term re-created instead of reused: link it to the standard term, or reuse the standard IRI."""
-    from ..quality_checks.reuse import candidates, term_index
+    from ..config import Config
+    from ..quality_checks.reuse import OnlineSearch, find_reuse_candidates
     t = onto.terms.get(f.subject or "")
     if t is None:
         return None
-    found = candidates(t, g, [onto.namespace or ""], term_index())
+    # the same candidates the check reported: term database + the cached online searches (no network here)
+    found = find_reuse_candidates(t, g, onto, Config(), OnlineSearch(cache_only=True))
+    wikidata = [c for c in found if c.source.startswith("Wikidata")]
+    found = [c for c in found if not c.source.startswith("Wikidata")]
     same = [c for c in found if c.same_kind]
     s = URIRef(t.iri)
     if not same:
@@ -704,7 +708,7 @@ def missed_reuse(f, g, onto):
         c = found[0]
         return Suggestion(f.rule, t.iri, "M", f"Kind differs from {c.curie}",
                           f"“{t.label}” is defined here as a {'class' if t.kind == 'class' else 'property'}, but "
-                          f"{c.curie} ({c.label}) is a {c.kind}. If you meant the standard term, use it in place of "
+                          f"{c.curie} ({c.label}{'' if c.source == 'term database' else ', ' + c.source}) is a {c.kind}. If you meant the standard term, use it in place of "
                           f"yours; otherwise rename yours to avoid confusion.", made_by=made_by(f.rule))
     link = (OWL.equivalentClass if t.kind == "class" else
             RDFS.subPropertyOf if t.kind == "annotation_property" else OWL.equivalentProperty)
@@ -724,6 +728,11 @@ def missed_reuse(f, g, onto):
                        reason=f"Breaking: replaces {t.curie or t.iri} with {same[0].curie} everywhere in this "
                               f"ontology and drops your own declaration and labels. Data using your IRI must be "
                               f"updated."))
+    for c in wikidata:          # a cross-reference, not an OWL equivalence: Wikidata items are not OWL classes
+        opts.append(Option(f"Also link it to Wikidata {c.iri.rsplit('/', 1)[-1]} (skos:exactMatch)",
+                           add=[n3((s, SKOS.exactMatch, URIRef(c.iri)))], confidence="low",
+                           reason=f"{c.source}. A mapping for search and linked data; check the description "
+                                  f"first, Wikidata has many items with the same label."))
     return Suggestion(f.rule, t.iri, "A", f"Reuse a standard term? ({same[0].curie})",
                       f"“{t.label}” has the same name as {', '.join(c.curie for c in same)}. A shared name is not "
                       f"proof of the same meaning: check the standard term's definition before choosing.",

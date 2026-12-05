@@ -128,7 +128,8 @@ SPEC: tuple[Prop, ...] = (
     Prop("ci_workflow", "mandatory", "run", "ontoreview-init, custom",
          "Whether the CI workflow is the one `ontoreview init` writes"),
     Prop("is_docker", "mandatory", "all", "true / false", "Runs inside a container"),
-    Prop("surface", "mandatory", "run, ui", "ontoreview, ontoreview-ui, library", "Entry point"),
+    Prop("surface", "mandatory", "run, ui", "ontoreview, ontoreview-ui, library",
+         "Entry point (library = the Python API; its command is the first function called, e.g. build)"),
     Prop("api_calls", "mandatory", "run", "build: 3, check: 1",
          "Python API only: which functions were called in the process (counts)"),
     Prop("command", "mandatory", "run", "build, check, evaluate, diff, export, fix list, terms search",
@@ -145,7 +146,7 @@ SPEC: tuple[Prop, ...] = (
     Prop("session_duration_bucket", "mandatory", "ui", "<1m, 1-5m, 5-30m, 30m-2h, >2h",
          "How long people stay in the app"),
     Prop("tasks_run_count", "mandatory", "ui", "3", "Tasks run in an app session"),
-    Prop("version", "mandatory", "all", "1.0.9", "Version adoption"),
+    Prop("version", "mandatory", "all", "1.0.10", "Version adoption"),
     Prop("python", "mandatory", "all", "3.12", "Supported Python range"),
     Prop("os", "mandatory", "all", "darwin, linux, windows", "Platform support"),
     Prop("arch", "mandatory", "all", "arm64, x86_64", "Platform support"),
@@ -859,6 +860,8 @@ def _current() -> _Acc | None:
 # ------------------------------------------------------------------ the Python API (import ontoreview)
 _library: Run | None = None
 _api_calls: Counter = Counter()
+_api_first: str | None = None          # the first function called: the event's ``command``
+_api_atexit = False
 
 
 def _library_wanted() -> bool:
@@ -866,9 +869,15 @@ def _library_wanted() -> bool:
     return enabled() and not is_ci() and "pytest" not in sys.modules
 
 
+def _in_notebook() -> bool:
+    return "ipykernel" in sys.modules
+
+
 def api(name: str):
     """Decorator for the public functions (build, check, …): when they are called from Python, not from the
-    CLI or the app, the process sends one ``run_completed`` (surface "library") at exit."""
+    CLI or the app, the process sends one ``run_completed`` (surface "library") at exit, with the first function
+    called as ``command`` (e.g. ``build``) and all calls counted in ``api_calls``. In a notebook the kernel may run
+    for days or be killed without exit handlers, so there it is sent after each call."""
     def deco(fn):
         @functools.wraps(fn)
         def wrapper(*args, **kwargs):
@@ -892,34 +901,46 @@ def api(name: str):
                 _local.api_depth = depth
                 if depth == 0 and _library is not None:
                     _library.started -= time.perf_counter() - t0   # total time spent in API calls
+                    if _in_notebook():
+                        try:
+                            _api_end(wait=False)
+                        except Exception as e:  # noqa: BLE001
+                            log.debug("telemetry: %s", e)
         return wrapper
     return deco
 
 
 def _api_start(name: str) -> None:
-    global _library
+    global _library, _api_first, _api_atexit
     if not _library_wanted():
         return
     with _lock:
         if _library is None:
-            _library = Run(command="library", surface="library", started=0.0)
-            atexit.register(_api_end)
+            _library = Run(command=name, surface="library", started=0.0)
+            _api_first = name
+            if not _api_atexit:
+                atexit.register(_api_end)
+                _api_atexit = True
             notice = first_run_notice()
             if notice:
                 print(notice, file=sys.stderr)
         _api_calls[name] += 1
 
 
-def _api_end() -> None:
-    global _library
+def _api_end(wait: bool = True) -> None:
+    """Send the process's (or, in a notebook, the call's) ``run_completed``. ``command`` is the first API
+    function called, so API use shows up next to the same command from the CLI (``surface`` tells them apart)."""
+    global _library, _api_first
     r, _library = _library, None
     if r is None:
         return
-    track("run_completed", {"command": "library", "api_calls": dict(_api_calls), "outcome": r.outcome,
+    track("run_completed", {"command": _api_first or r.command, "api_calls": dict(_api_calls), "outcome": r.outcome,
                             "error_class": r.error_class, "duration_bucket": duration_bucket(-r.started),
                             **r.props()}, surface="library")
     _api_calls.clear()
-    flush()
+    _api_first = None
+    if wait:
+        flush()
 
 
 @contextmanager

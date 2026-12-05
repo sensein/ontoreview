@@ -72,6 +72,19 @@ Results are not shown in run order. Built-in findings are sorted by severity (er
 |---|---|---|---|
 | OR019 | info | Inconsistent naming convention | classes are UpperCamelCase and properties lowerCamelCase (OOPS! P22); deprecated terms are skipped |
 | OR027 | info | Term outside the ontology namespace | lists declared terms in other namespaces (they are documented as external) |
+| OR029 | info | Possible re-definition of a standard term | a class or property has the same label or name as a term of a widely reused vocabulary (see below) |
+
+### Missed reuse (OR029)
+
+Each class and property defined in the ontology is looked up by label and by local name:
+
+- in the **term database**: 101 bundled vocabularies (W3C/DCMI metadata, Schema.org, DBpedia, upper-level ontologies, units, biomedical, neuroscience, privacy and cultural-heritage vocabularies; the list, sources, versions and checksums are in [default_term_database.md](default_term_database.md)), plus everything in your cache (vocabularies you added, terms verified by the IRI checks, and the large OBO vocabularies NCBITaxon, PR, ChEBI and NCIT once downloaded);
+- when the network is allowed, in **OLS and BioPortal** (exact label search; BioPortal needs `BIOPORTAL_API_KEY`), so terms of any ontology they index are found too. Searches are cached for `iri_cache_days`, and a run spends at most `reuse_budget` seconds on them;
+- in **Wikidata**, only as an extra `skos:exactMatch` link offered when a vocabulary term was found. Almost every label has a Wikidata item, so a Wikidata match alone is never reported.
+
+Deprecated terms are never suggested, a term already linked to the candidate (equivalence, subclass/subproperty, SKOS mapping) is not reported, and a candidate of another kind (a class named like a standard property) is reported as a kind mismatch. With `reuse_online = false` or `--offline`, only the term database is used and the result is the same on every run.
+
+The suggested fix links your term to the standard one (equivalent class/property, or subproperty for annotation properties), or replaces your IRI with the standard one everywhere (breaking), and optionally adds the Wikidata link. It uses the candidates the check found, without searching again.
 
 ## Competency questions
 
@@ -278,6 +291,11 @@ iri_resolve = true        # check that the ontology IRI resolves
 iri_local_namespaces = [] # extra namespaces owned by this ontology
 iri_budget = 120          # seconds of network lookups per run
 iri_cache_days = 30       # refresh cached / bundled entries older than this (0 = never)
+reuse_online = true       # OR029: also search OLS / BioPortal by label (false = term database only)
+reuse_wikidata = true     # OR029: offer a Wikidata skos:exactMatch link next to a vocabulary match
+reuse_budget = 60         # seconds of OR029 online searches per run
+term_db_auto_update = false # app: also refresh outdated vocabularies in the background
+term_db_large = true        # app: download NCBITaxon, PR, ChEBI, NCIT (about 1.2 GB) in the background
 ```
 
 In the app, use **Settings › Quality checks** for ROBOT (Docker or a local `robot`), the reasoner (**Logical consistency** card), **IRI checks**, **OntoCheck**, the OOPS! service and when a check run fails.
@@ -292,7 +310,12 @@ ontoreview check my-ontology.ttl --reasoner elk            # faster consistency 
 ontoreview check my-ontology.ttl --no-ontocheck            # skip the OntoCheck metrics
 ontoreview check my-ontology.ttl --offline                 # IRI checks from SQLite only
 ontoreview terms add https://www.w3.org/ns/dcat3.ttl       # add a vocabulary to the term database
+ontoreview terms catalog                                   # catalogued vocabularies and their sources
+ontoreview terms download --large                          # NCBITaxon, PR, ChEBI, NCIT into the cache
+ontoreview terms refresh --stale                           # fetch vocabularies older than 30 days again
 ```
+
+The term database ships with the package (xz-compressed, unpacked once into the cache folder on first use). The app downloads the large vocabularies on its first launch, in the background. To get newer releases, open **Term database › Updates** and click **Check for updates**: each vocabulary's source is asked whether it changed (ETag / Last-Modified), and **Update** fetches the changed ones into the cache, where they take precedence over the bundled copy (`ontoreview terms update` does the same; `term_db_auto_update = true` also does it in the background). A source that cannot be reached keeps the snapshot it had, so a moved or unavailable server never removes a vocabulary. Set `ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1` to turn the background work off.
 
 `--fail-on` accepts `error`, `warning`, `info` or `never`.
 

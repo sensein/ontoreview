@@ -885,6 +885,80 @@ def terms_add(source: str = typer.Argument(..., help="An ontology URL or a local
     console.print(f"[green]✓[/] {_rich_escape(res['key'])}: {res['terms']:,} terms from {_rich_escape(res['source_url'])}")
 
 
+@terms_app.command("download")
+def terms_download(ids: list[str] = typer.Argument(None, help="Catalog ids (see `terms catalog`)."),
+                   large: bool = typer.Option(False, "--large", help="The large OBO vocabularies: NCBITaxon, PR, "
+                                                                     "ChEBI, NCIT (about 1.2 GB on disk)."),
+                   timeout: float = typer.Option(600, "--timeout", help="Seconds per download.")) -> None:
+    """Download catalogued vocabularies into the writable database (with provenance).
+
+    The app does this for --large by itself on first launch, in the background."""
+    from .quality_checks import iri
+
+    if not ids and not large:
+        console.print("Give catalog ids or --large.")
+        raise typer.Exit(2)
+    try:
+        res = iri.download_vocabularies(ids or None, large=large, timeout=timeout,
+                                        progress=lambda e: console.print(f"[dim]{_rich_escape(e['id'])}…[/]"))
+    except ValueError as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
+    for r in res:
+        if r["ok"]:
+            console.print(f"[green]✓[/] {r['id']}: {r['terms']:,} terms" + (f" ({_rich_escape(str(r['version']))})"
+                                                                           if r.get("version") else ""))
+        else:
+            err.print(f"[yellow]✗[/] {r['id']}: {_rich_escape(r['error'])}")
+    if not all(r["ok"] for r in res):
+        raise typer.Exit(1)
+
+
+@terms_app.command("update")
+def terms_update(check_only: bool = typer.Option(False, "--check", help="Only report which vocabularies changed."),
+                 include_unknown: bool = typer.Option(False, "--all", help="Also fetch vocabularies whose server "
+                                                                           "cannot tell whether they changed.")) -> None:
+    """Check every stored vocabulary's source for changes (ETag / Last-Modified) and fetch the changed ones.
+
+    A source that fails keeps the snapshot it had."""
+    from .quality_checks import iri
+    from .quality_checks.iri import maintenance as mt
+
+    db = iri.default_cache_path()
+    res = mt.check_updates(db)
+    table = Table("id", "status", "stored", "version")
+    for r in res:
+        table.add_row(r["id"], {"changed": "[yellow]changed[/]", "unknown": "[dim]cannot tell[/]"}.get(r["status"], "up to date"),
+                      r["where"], _rich_escape(r["version"] or ""))
+    console.print(table)
+    todo = [r["id"] for r in res if r["status"] == "changed" or (include_unknown and r["status"] == "unknown")]
+    if check_only or not todo:
+        console.print(f"{sum(r['status'] == 'changed' for r in res)} changed, "
+                      f"{sum(r['status'] == 'unknown' for r in res)} cannot tell."
+                      + ("" if check_only or todo else " Nothing to update."))
+        return
+    out = mt.update_vocabularies(db, todo, progress=lambda e: console.print(f"[dim]{_rich_escape(e['id'])}…[/]"))
+    for r in out:
+        if r["ok"]:
+            console.print(f"[green]✓[/] {r['id']}: {r['terms']:,} terms" + (" (changed)" if r["changed"] else " (unchanged)"))
+        else:
+            err.print(f"[yellow]✗[/] {r['id']}: {_rich_escape(r['error'])} (kept the stored snapshot)")
+    if not all(r["ok"] for r in out):
+        raise typer.Exit(1)
+
+
+@terms_app.command("catalog")
+def terms_catalog() -> None:
+    """Catalogued vocabularies: id, placement (core = bundled, large = optional download) and source."""
+    from .quality_checks import iri
+
+    table = Table("id", "name", "placement", "format", "download")
+    for e in sorted(iri.load_catalog(), key=lambda e: (e.get("placement", ""), e["id"])):
+        table.add_row(e["id"], _rich_escape(e.get("name", "")), e.get("placement", ""), e.get("format", "rdf"),
+                      _rich_escape(e.get("download_url") or (f"BioPortal {e['bioportal']}" if e.get("bioportal") else "")))
+    console.print(table)
+
+
 @terms_app.command("refresh")
 def terms_refresh(key: str | None = typer.Argument(None, help="Vocabulary key (see `terms list`)."),
                   stale: bool = typer.Option(False, "--stale", help="Refresh every vocabulary older than --days."),

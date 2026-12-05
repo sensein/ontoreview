@@ -55,7 +55,13 @@ def _no_external_evaluators(request, monkeypatch):
         monkeypatch.setattr(iri, "check_iris", lambda *a, **k: None)
     if "real_cdi" not in request.keywords:      # on by default: OLS queries and a language model
         monkeypatch.setattr(cdi, "check_cdi", lambda *a, **k: [])
-    import ontoreview.fixes.orcid as orcid      # the creator form looks names up in ORCID
+    from ontoreview.quality_checks import (
+        reuse,  # OR029's online label search (OLS / BioPortal / Wikidata)
+    )
+    for name in ("_ols", "_bioportal", "_wikidata"):
+        monkeypatch.setattr(reuse, name, lambda *a, **k: [])
+    monkeypatch.setenv("ONTOREVIEW_NO_TERM_DB_MAINTENANCE", "1")
+    import ontoreview.fixes.orcid as orcid  # the creator form looks names up in ORCID
     monkeypatch.setattr(orcid, "search_orcid", lambda *a, **k: [])
     if "real_evaluators" in request.keywords:
         return

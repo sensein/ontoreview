@@ -312,30 +312,27 @@ def multiple_domain_range(ctx):
 
 
 @rule("OR029", "Possible re-definition of a standard term", "info",
-      "A term defined here has the same label or name as a term of a widely reused vocabulary (from the "
-      "term database). Reusing the standard IRI, or declaring the two equivalent, makes the ontology "
-      "interoperable with data that already uses it.")
+      "A term defined here has the same label or name as a term of a widely reused vocabulary (the "
+      "term database and, when online, OLS and BioPortal). Reusing the standard IRI, or declaring the "
+      "two equivalent, makes the ontology interoperable with data that already uses it.")
 def missed_reuse(ctx):
-    from .iri import cache_path
-    from .reuse import candidates, term_index
-    try:
-        index = term_index(cache_path(ctx.config.evaluation))
-    except Exception:  # noqa: BLE001 - no term database: nothing to compare with
-        return
-    if not index:
-        return
-    own_ns = [ctx.ontology.namespace or "", *ctx.config.evaluation.iri_local_namespaces]
+    from .reuse import find_reuse_candidates, online_search
+    online = online_search(ctx.config.evaluation)
     for t in _own(ctx):
         if t.deprecated:
             continue
-        found = candidates(t, ctx.graph, own_ns, index)
+        found = [c for c in find_reuse_candidates(t, ctx.graph, ctx.ontology, ctx.config, online)
+                 if not c.source.startswith("Wikidata")]      # Wikidata: a link option, never a finding alone
         same = [c for c in found if c.same_kind]
+
+        def where(c):
+            return "" if c.source == "term database" else f" (found in {c.source})"
         if same:
             yield t.iri, (f"“{t.label}” has the same name as "
-                          + ", ".join(f"`{c.curie}`" for c in same)
+                          + ", ".join(f"`{c.curie}`{where(c)}" for c in same)
                           + "; if it means the same thing, consider reusing it.")
         elif found:
             c = found[0]
             mine = "class" if t.kind == "class" else "property"
-            yield t.iri, (f"“{t.label}” is defined as a {mine}, but `{c.curie}` with the same name is a "
+            yield t.iri, (f"“{t.label}” is defined as a {mine}, but `{c.curie}`{where(c)} with the same name is a "
                           f"{c.kind}; check which one is meant.")
