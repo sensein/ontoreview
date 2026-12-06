@@ -391,7 +391,7 @@ HELP = [
         "mappings; other services as <code>ols@https://…/api</code> or <code>ontoportal@https://…</code>. Drop "
         "several files on the drop area at once.",
         "<b>Own domain(s)</b> leave out discovered ontologies from your own field, so only cross-domain links count.",
-        "<b>Scientific interoperability (SI)</b> counts in how many scientific domains (the 41 OECD fields of science "
+        "<b>Scientific interoperability (SI)</b> counts in how many scientific domains (the 42 OECD fields of science "
         "besides the ontology's own) it is interoperable. It reuses this run: the same reference ontologies (uploaded, "
         "named on OLS/BioPortal, or found there) and correspondences. Each reference ontology gets a domain from "
         "repository metadata, else from the language model reading its title and description, or from your domain "
@@ -538,7 +538,7 @@ HELP = [
      [("Open Run history", "/history"), ("Publishing settings", "settings:general")]),
     ("si", "Scientific interoperability", ("si-settings.png", "si-results.png"), [
         "<b>What it measures:</b> in how many scientific domains, other than the ontology's own, it is interoperable. "
-        "Domains are the 41 OECD Fields of Science (Frascati Manual), e.g. 1.2 Computer and information sciences, "
+        "Domains are the 42 OECD Fields of Science (Frascati Manual), e.g. 1.2 Computer and information sciences, "
         "1.5 Earth and related environmental sciences, 3.2 Clinical medicine.",
         "<b>How:</b> each reference ontology gets a domain (your domain map, else repository metadata such as OLS "
         "domains, else the language model reading its title and description). For each domain, CDI is computed with "

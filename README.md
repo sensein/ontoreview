@@ -54,14 +54,16 @@ ontoreview check my-ontology.ttl --fail-on error  # quality checks only, CI exit
 
 - **Documentation website.** Every class, property, individual and SKOS concept with labels, definitions, axioms in Manchester syntax and back-links; an overview with statistics; an interactive diagram (VOWL or UML); search; downloads in Turtle, RDF/XML, JSON-LD and N-Triples; how to cite. Works offline, in dark mode, on phones and in print. Also as one `standalone.html`, Markdown or MyST.
 - **Fix first, then document.** Before the docs are built, review suggested fixes (exact rule fixes, your values, AI-drafted definitions) and required metadata; fixes go to a new file (`a-v1.ttl`), never the original, and are recorded in the provenance.
-- **Quality review.** 25 built-in rules plus ROBOT, a reasoner (HermiT/ELK), IRI checks, OntoCheck metrics and OOPS!, in one report with a summary per check.
+- **Quality review.** 26 built-in rules plus ROBOT, a reasoner (HermiT/ELK), IRI checks, OntoCheck metrics and OOPS!, run at the same time and merged into one report: a problem found by several checks is one issue that lists who found it.
+- **Reuse instead of re-creating.** A term database of 101 widely reused vocabularies (98 bundled, each with its source, version and checksum; see [default_term_database.md](default_term_database.md)) plus OLS, BioPortal and Wikidata online: reused IRIs are verified, and terms you re-created (a local `:Person` next to `prov:Person`) are found, with a fix to link or reuse them. Check for newer releases and update from the app.
 - **Cross-domain interoperability (CDI).** How well the ontology aligns with ontologies from other domains, and how general its definitions are.
-- **Scientific interoperability (SI).** In how many scientific fields (the 41 OECD fields of science) it is interoperable, ignoring upper-level ontologies.
+- **Scientific interoperability (SI).** In how many scientific fields (the 42 OECD fields of science) it is interoperable, ignoring upper-level ontologies.
 - **Reference ontologies your way.** Upload files or SSSOM mappings, find and add ontologies on OLS or BioPortal by name, or let OntoReview discover them.
 - **Provenance you can cite.** Each run records when it ran, the source file's SHA-256, and the exact release of every reference ontology it was checked against (once, with what used it), as JSON and PROV-O.
 - **Compare versions.** Added, removed and changed terms and axioms, as an HTML report or a changelog in the docs.
 - **Run history.** Every run with its configuration: re-run it as is, change it and run again, or export it as a .zip. Each run gets its own folder and is never overwritten.
 - **Deploy in one click.** Every website includes `DEPLOY.md`, a Dockerfile, an nginx config and a GitHub Pages workflow. The app can push a website to GitHub and publish it on GitHub Pages.
+- **Scriptable.** Everything the app does is also a command (`ontoreview …`, JSON output for other sites and CI) and a Python function (`import ontoreview`).
 - **Also:** LinkML schemas, folders of ontologies, multilingual sites, competency questions, files for LLMs and agents (`llms.txt`), themes and plugins.
 
 ## Fixes and AI suggestions

@@ -1,6 +1,6 @@
 # Quality checks in OntoReview
 
-This page lists every quality check OntoReview runs, the order they run in, and how to configure them.
+This page lists every quality check OntoReview runs, how they run, and how to configure them.
 
 ## When checks run
 
@@ -13,6 +13,8 @@ Markdown and MyST exports, and **Compare versions**, don't run quality checks.
 
 ## Order
 
+After parsing, the checks run **at the same time**: they only read the ontology, and most of them wait on Docker, a subprocess or the network. The built-in rules, ROBOT, the reasoner, the IRI checks and OntoCheck each run in their own thread, and the interoperability scores (which use a language model) run as one further task. Only OOPS! waits: in its default mode it needs ROBOT's result to skip what ROBOT covers. The reports are always put together in the order below, so running them together changes how long a check takes, not its result.
+
 1. **Parse and extract** the ontology. This is not a check itself; every rule works on its output.
 2. **Built-in rules** OR001 → OR029, in ID order, then any rules added by plugins.
 3. **ROBOT report**, using a local `robot` command or the `obolibrary/robot` Docker image.
@@ -24,7 +26,7 @@ Markdown and MyST exports, and **Compare versions**, don't run quality checks.
 
 Counts are per affected element: a ROBOT rule that flags two terms counts as two findings, like the built-in rules, which report one finding per term. Overall totals (the `ontoreview check` summary line, the app's tiles and the JSON `totals`) include every checker. The JSON `summary` field and the docs' "OntoReview checks" line count the built-in rules only.
 
-Results are not shown in run order. Built-in findings are sorted by severity (errors, then warnings, then info), then by rule ID and term. ROBOT, logical-consistency and OOPS! results appear as their own sections of the quality report. In the app's Issues table, all of them are merged and sorted by severity.
+Results are not shown in the order the checks finish. Built-in findings are sorted by severity (errors, then warnings, then info), then by rule ID and term. ROBOT, logical-consistency and OOPS! results appear as their own sections of the quality report. In the app's Issues table, all of them are merged and sorted by severity.
 
 ## Built-in rules
 
@@ -129,11 +131,11 @@ External terms are found in class and property positions: predicates, `rdf:type`
 
 Lookup order:
 
-1. **Local SQLite:** the read-only bundle (10 W3C vocabularies, 739 terms: PROV-O, SOSA, SSN, OWL-Time, SKOS, ORG, DCAT, DQV, ODRL, RDF Data Cube), then your writable cache.
+1. **Local SQLite:** the read-only bundle (98 of 101 catalogued vocabularies, about 290,000 terms: metadata and web vocabularies such as PROV-O, DCAT, Dublin Core, FOAF and Schema.org, upper-level ontologies, units, biomedical, neuroscience, privacy and cultural-heritage vocabularies; list and provenance in [default_term_database.md](default_term_database.md)) and your writable cache (vocabularies you added or updated, and the large OBO vocabularies once downloaded). Of a cached and a bundled copy of the same vocabulary, the newer one is used.
 2. **OLS**, then **BioPortal** (needs `BIOPORTAL_API_KEY`). Exact IRI matches only.
 3. **Direct RDF download.** Catalogued vocabularies use the catalog's download URL; other terms are dereferenced.
 
-The ontology is parsed, every IRI is validated against the RFC 3987 grammar, and the ontology's identity and resolvability are checked. External class and property references are then resolved in order: the read-only bundled snapshot and the user cache (refreshed when older than the expiry, otherwise used but flagged as stale), OLS/BioPortal, and finally a direct RDF download. Each verified term records the exact release it was checked against (version IRI or version, SHA-256, source and retrieval time), and a different imported release is reported. Results go to the report and the run log, and a frozen copy of the releases used is written into the documentation, so the published provenance does not change when the cache later expires or is refreshed.
+The ontology is parsed, every IRI is validated against the RFC 3987 grammar, and the ontology's identity and resolvability are checked. External class and property references are then resolved in order: the read-only bundled snapshot and the user cache, the newer copy first (refreshed when older than the expiry, otherwise used but flagged as stale), OLS/BioPortal, and finally a direct RDF download. Each verified term records the exact release it was checked against (version IRI or version, SHA-256, source and retrieval time), and a different imported release is reported. Results go to the report and the run log, and a frozen copy of the releases used is written into the documentation, so the published provenance does not change when the cache later expires or is refreshed.
 
 ```mermaid
 flowchart TD
@@ -141,7 +143,7 @@ flowchart TD
         direction LR
         F["Ontology file<br/>Turtle, RDF/XML, N-Triples,<br/>JSON-LD or LinkML"]
         CFG["Settings<br/>own namespaces, offline, time budget,<br/>timeouts, cache expiry (30 days)"]
-        BUN[("Bundled SQLite (read-only)<br/>10 W3C vocabularies, 739 terms<br/>+ catalog of 30 ontologies")]
+        BUN[("Bundled SQLite (read-only)<br/>98 of 101 catalogued vocabularies,<br/>about 290,000 terms")]
     end
 
     F --> IN["Ontology graph"]
