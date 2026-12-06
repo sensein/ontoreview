@@ -191,6 +191,7 @@ OntoReview sends anonymous usage statistics (country, commands and quality check
 | `ontoreview creators search NAME` | ORCID iDs for a creator |
 | `ontoreview cq-template FILE` | A starter competency-questions file |
 
+`terms`, `history`, `references` and `creators` print a table, or JSON with `--json` (for scripts and other sites).
 `SOURCE` is a file, a URL or a folder of ontologies. Settings can live in `ontoreview.toml` next to the
 ontology, so the app, the command line and CI build exactly the same docs.
 

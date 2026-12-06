@@ -486,3 +486,21 @@ def test_online_searches_are_planned_then_run_in_parallel(monkeypatch, tmp_path)
     _, r = check(str(p), evaluation=OFF)
     assert any("OLS (xyz)" in f.message for f in r.findings if f.rule == "OR029")
     assert len(seen) > 1                                                   # several worker threads
+
+
+def test_concurrent_opening_of_a_new_database_does_not_race(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    for n in range(5):
+        path = tmp_path / f"new{n}.sqlite3"
+
+        def open_close(_):
+            st = TermStore(path)
+            st.close()
+            return True
+        with ThreadPoolExecutor(8) as pool:
+            assert all(pool.map(open_close, range(8)))
+        st = TermStore(path)
+        try:
+            assert st.db.execute("PRAGMA user_version").fetchone()[0] == 5
+        finally:
+            st.close()

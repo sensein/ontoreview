@@ -400,6 +400,9 @@ def test_build_freezes_iri_provenance_in_the_docs(tmp_path):
     assert (URIRef("urn:ontoreview:build"), PROV.used, URIRef(rel["version_iri"])) in prov
     html = (out / "index.html").read_text()
     assert "Verified against" in html and "prov-o-20130430" in html
+    # long IRIs break only after "/", dates and counts never wrap (the table stays readable)
+    assert 'class="plain metrics releases"' in html and "ns/<wbr>prov-o-20130430" in html
+    assert '<td class="small nowrap">' in html
     before = (out / "iri-checks.json").read_text()
     iri.remove_document("http://www.w3.org/ns/prov-o#")      # cache changes later: the built docs do not
     assert (out / "iri-checks.json").read_text() == before

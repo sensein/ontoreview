@@ -836,6 +836,13 @@ if __name__ == "__main__":  # pragma: no cover
     app()
 
 
+def _print_json(data) -> None:
+    """JSON on stdout (dates and paths as strings), for scripts and other sites."""
+    import json
+    import sys
+    sys.stdout.write(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n")
+
+
 # ------------------------------------------------------------------ term database (IRI checks)
 terms_app = typer.Typer(help="The SQLite term database used by the IRI checks: list, search, add, runs.",
                         no_args_is_help=True)
@@ -843,10 +850,13 @@ app.add_typer(terms_app, name="terms", rich_help_panel=ADVANCED)
 
 
 @terms_app.command("list")
-def terms_list() -> None:
+def terms_list(as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """List stored ontologies, vocabularies and schemas (bundled and cached)."""
     from .quality_checks import iri
 
+    if as_json:
+        _print_json(iri.list_groups())
+        return
     table = Table("ontology / vocabulary / schema", "terms", "stored", "retrieved", "iri")
     for g in iri.list_groups():
         table.add_row(_rich_escape(g["title"]), f"{g['terms']:,}", g["where"], g["fetched_at"][:10],
@@ -857,11 +867,14 @@ def terms_list() -> None:
 
 @terms_app.command("search")
 def terms_search(query: str = typer.Argument(..., help="Part of an IRI or label."),
-                 limit: int = typer.Option(50, "--limit", "-n")) -> None:
+                 limit: int = typer.Option(50, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """Find terms by IRI or label."""
     from .quality_checks import iri
 
     rows = iri.search_terms(query, limit=limit)
+    if as_json:
+        _print_json(rows)
+        return
     table = Table("label", "iri", "type", "ontology / vocabulary")
     for r in rows:
         table.add_row(_rich_escape(", ".join(r["labels"][:1])), _rich_escape(r["iri"]),
@@ -917,7 +930,8 @@ def terms_download(ids: list[str] = typer.Argument(None, help="Catalog ids (see 
 @terms_app.command("update")
 def terms_update(check_only: bool = typer.Option(False, "--check", help="Only report which vocabularies changed."),
                  include_unknown: bool = typer.Option(False, "--all", help="Also fetch vocabularies whose server "
-                                                                           "cannot tell whether they changed.")) -> None:
+                                                                           "cannot tell whether they changed."),
+                 as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """Check every stored vocabulary's source for changes (ETag / Last-Modified) and fetch the changed ones.
 
     A source that fails keeps the snapshot it had."""
@@ -926,6 +940,11 @@ def terms_update(check_only: bool = typer.Option(False, "--check", help="Only re
 
     db = iri.default_cache_path()
     res = mt.check_updates(db)
+    if as_json:
+        todo = [r["id"] for r in res if r["status"] == "changed" or (include_unknown and r["status"] == "unknown")]
+        out = mt.update_vocabularies(db, todo) if todo and not check_only else []
+        _print_json({"checked": res, "updated": out})
+        return
     table = Table("id", "status", "stored", "version")
     for r in res:
         table.add_row(r["id"], {"changed": "[yellow]changed[/]", "unknown": "[dim]cannot tell[/]"}.get(r["status"], "up to date"),
@@ -948,10 +967,13 @@ def terms_update(check_only: bool = typer.Option(False, "--check", help="Only re
 
 
 @terms_app.command("catalog")
-def terms_catalog() -> None:
+def terms_catalog(as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """Catalogued vocabularies: id, placement (core = bundled, large = optional download) and source."""
     from .quality_checks import iri
 
+    if as_json:
+        _print_json(iri.load_catalog())
+        return
     table = Table("id", "name", "placement", "format", "download")
     for e in sorted(iri.load_catalog(), key=lambda e: (e.get("placement", ""), e["id"])):
         table.add_row(e["id"], _rich_escape(e.get("name", "")), e.get("placement", ""), e.get("format", "rdf"),
@@ -1044,10 +1066,13 @@ app.add_typer(refs_app, name="references", rich_help_panel=ADVANCED)
 def references_search(query: str = typer.Argument(..., help="Part of an ontology id, title or description."),
                       repository: str = typer.Option("ols", "--repository", "-r", help="ols or bioportal "
                                                      "(BioPortal needs BIOPORTAL_API_KEY)."),
-                      limit: int = typer.Option(15, "--limit", "-n")) -> None:
+                      limit: int = typer.Option(15, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """Reference ontologies matching QUERY; use the spec (e.g. ols:envo) with `check --cdi`."""
     from .api import find_references
 
+    if as_json:
+        _print_json(find_references(query, repository, limit=limit))
+        return
     table = Table("spec", "title", "description")
     for r in find_references(query, repository, limit=limit):
         table.add_row(r["spec"], _rich_escape(r["title"]), _rich_escape(r["description"][:90]))
@@ -1060,11 +1085,14 @@ app.add_typer(creators_app, name="creators", rich_help_panel=ADVANCED)
 
 @creators_app.command("search")
 def creators_search(name: str = typer.Argument(..., help="A person's name."),
-                    limit: int = typer.Option(5, "--limit", "-n")) -> None:
+                    limit: int = typer.Option(5, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """ORCID records for NAME: name, ORCID iD and institution."""
     from .api import find_creators
 
     hits = find_creators(name, limit=limit)
+    if as_json:
+        _print_json(hits)
+        return
     table = Table(*(hits[0].keys() if hits else ["name", "orcid"]))
     for h in hits:
         table.add_row(*(_rich_escape(str(v if not isinstance(v, list) else ", ".join(map(str, v)))) for v in h.values()))
@@ -1104,12 +1132,15 @@ app.add_typer(history_app, name="history", rich_help_panel=ADVANCED)
 def history_list(task: str = typer.Option("all", "--task", "-t", help="site, single, markdown, myst, check, "
                                                                       "interop, diff or all."),
                  text: str = typer.Option("", "--search", "-s", help="Part of the source or output."),
-                 limit: int = typer.Option(30, "--limit", "-n")) -> None:
+                 limit: int = typer.Option(30, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """Recorded runs, newest first."""
     from datetime import datetime
 
     from . import history
 
+    if as_json:
+        _print_json(history.runs(task, text, limit))
+        return
     table = Table("id", "when", "task", "source", "result", "output")
     for r in history.runs(task, text, limit):
         res = r["failed"] and "[red]failed[/]" or (f"{r['ok']}/{r['total']} ok, {r['errors']} errors" if r["total"]

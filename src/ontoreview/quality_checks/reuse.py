@@ -49,6 +49,13 @@ WIKIDATA = "Wikidata"
 BIOPORTAL_SEARCH = "https://data.bioontology.org/search"
 ONLINE_ROWS = 25
 PROGRESS: dict = {"done": 0, "total": 0, "what": ""}     # the running online search, for the app
+_MEMO: dict = {}        # (database, provider, kind, name) -> cached search: a fix pre-check re-runs the rules
+                        # hundreds of times, so the same searches must not hit SQLite each time
+
+
+def _now_iso() -> str:
+    from datetime import datetime, timezone
+    return datetime.now(timezone.utc).isoformat()
 
 
 @dataclass(frozen=True)
@@ -181,7 +188,12 @@ class OnlineSearch:
         if store is None:
             return []
         for provider in [p_ for p_ in self._providers() if providers is None or p_ in providers]:
-            cached = store.label_search(provider, kind, key)
+            mkey = (str(self.cache), provider, kind, key)
+            cached = _MEMO.get(mkey)
+            if cached is None:
+                cached = store.label_search(provider, kind, key)
+                if cached is not None:
+                    _MEMO[mkey] = cached
             fresh = cached is not None and (self.max_age is None or (age_days(cached["fetched_at"]) or 0) <= self.max_age)
             if cached is not None and (fresh or self.cache_only):
                 results = cached["results"]
@@ -208,6 +220,7 @@ class OnlineSearch:
                     results = cached["results"]
                 else:
                     store.save_label_search(provider, kind, key, results)
+                    _MEMO[mkey] = {"fetched_at": _now_iso(), "results": results}
             out += [(r["iri"], r["label"], kind, "label", r["source"]) for r in results
                     if norm(r["label"]) == key and not PLACEHOLDER.match(r["iri"])]
         return out
@@ -242,6 +255,8 @@ class OnlineSearch:
                     self.dead.add(provider)
                 else:
                     store.save_label_search(provider, kind, norm(name), results)    # one thread writes
+                    _MEMO[(str(self.cache), provider, kind, norm(name))] = {"fetched_at": _now_iso(),
+                                                                            "results": results}
                 done += 1
                 self.asked += 1
                 PROGRESS["done"] = done
@@ -452,6 +467,7 @@ _INDEXES: dict[str, TermIndex] = {}       # one per database for the process; re
 def reset_index() -> None:
     """Forget memoised lookups (after the database changed, e.g. a vocabulary was added)."""
     _INDEXES.clear()
+    _MEMO.clear()
 
 
 __all__ = ["Candidate", "PROGRESS", "find_reuse_candidates", "prefetch_online", "reset_index", "OnlineSearch", "TermIndex", "candidates", "curie", "norm", "online_search", "term_index"]

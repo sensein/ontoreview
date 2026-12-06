@@ -194,17 +194,39 @@ class TermStore:
         version = self.db.execute("PRAGMA user_version").fetchone()[0]
         if version > SCHEMA_VERSION or (readonly and version < 1):
             raise ValueError(f"Unsupported term database schema: {version}")
-        if not readonly:
+        if not readonly and version < SCHEMA_VERSION:
+            self._migrate()
+        elif not readonly:
             with suppress(sqlite3.Error):      # readers are never blocked by a writer (background downloads)
                 self.db.execute("PRAGMA journal_mode=WAL")
-            self.db.executescript(SCHEMA)
-            for table, column, kind in MIGRATIONS:
-                cols = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
-                if column not in cols:
-                    self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
-            if version < 5:
-                self.backfill_names()
-            self.db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+
+    def _migrate(self) -> None:
+        """Create / upgrade the schema in one write transaction: checks running at the same time (e.g. the
+        IRI checks and OR029 on a new database) wait for each other instead of both altering the tables."""
+        with suppress(sqlite3.Error):
+            self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.isolation_level = None                     # explicit transaction below
+        try:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                version = self.db.execute("PRAGMA user_version").fetchone()[0]     # again, under the lock
+                if version < SCHEMA_VERSION:
+                    for stmt in (x.strip() for x in SCHEMA.split(";")):
+                        if stmt:
+                            self.db.execute(stmt)
+                    for table, column, kind in MIGRATIONS:
+                        cols = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
+                        if column not in cols:
+                            self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
+                    if version < 5:
+                        self._backfill_names_rows()
+                    self.db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+                self.db.execute("COMMIT")
+            except BaseException:
+                self.db.execute("ROLLBACK")
+                raise
+        finally:
+            self.db.isolation_level = ""
 
     def close(self) -> None:
         self.db.close()
@@ -312,14 +334,17 @@ class TermStore:
 
     def backfill_names(self) -> None:
         """Fill ``names`` for documents stored before schema version 5."""
+        with self.db:
+            self._backfill_names_rows()
+
+    def _backfill_names_rows(self) -> None:
         done = {r[0] for r in self.db.execute("SELECT DISTINCT document_key FROM names")}
         rows = []
         for key, iri, types, labels, deprecated in self.db.execute(
                 "SELECT document_key, iri, types, labels, deprecated FROM terms"):
             if key not in done:
                 rows += name_rows(key, iri, json.loads(types or "[]"), json.loads(labels or "[]"), deprecated)
-        with self.db:
-            self.db.executemany("INSERT INTO names VALUES (?,?,?,?,?,?)", rows)
+        self.db.executemany("INSERT INTO names VALUES (?,?,?,?,?,?)", rows)
 
     # ------------------------------------------------------------ missed reuse: name lookups
     def has_names(self) -> bool:
