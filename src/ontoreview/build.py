@@ -134,9 +134,7 @@ def _analyze(cfg: Config, started, lang: str | None = None) -> _Analysis:
     onto = extract(loaded, cfg, lang or (cfg.languages or ["en"])[0])
     check_required(onto, cfg, loaded.source)    # fix first, then document
     log.info("Parsed %d terms; running quality checks", len(onto.terms))
-    report = run_checks(onto, loaded.graph, cfg, plugins.rules()) if cfg.sections.quality else None
-    if report is not None:
-        report.external = run_evaluations(loaded.graph, cfg, loaded.source, onto.namespace)
+    report = assess(onto, loaded, cfg, plugins.rules()) if cfg.sections.quality else None
     cqset = load_competency_questions(cfg, loaded, onto, report)
     _note_telemetry(cfg, loaded, onto, report, docs=True)
     prov = provenance_record(onto, _source_path(cfg), __version__, started, report)
@@ -431,6 +429,17 @@ def check_records(out_dir: Path, source: str | Path, onto: Ontology, report: Rep
     return write_records(out_dir, onto, report, prov, Path(str(source)).name)
 
 
+def assess(onto, loaded, cfg, extra_rules=None) -> Report:
+    """The built-in rules and the other checks (ROBOT, reasoner, IRI, OntoCheck, interoperability, OOPS!) at
+    the same time: they only read the ontology, and the others mostly wait on Docker or the network."""
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=1, thread_name_prefix="ontoreview-evaluations") as pool:
+        external = pool.submit(run_evaluations, loaded.graph, cfg, loaded.source, onto.namespace)
+        report = run_checks(onto, loaded.graph, cfg, extra_rules)
+        report.external = external.result()
+    return report
+
+
 @_api("check")
 def check(source: str | Path | None = None, config: Config | str | Path | None = None,
           **overrides: Any) -> tuple[Ontology, Report]:
@@ -438,8 +447,7 @@ def check(source: str | Path | None = None, config: Config | str | Path | None =
     loaded = load(cfg)
     plugins = PluginManager(load_plugins(cfg.plugins))
     onto = extract(loaded, cfg)
-    report = run_checks(onto, loaded.graph, cfg, plugins.rules())
-    report.external = run_evaluations(loaded.graph, cfg, loaded.source, onto.namespace)
+    report = assess(onto, loaded, cfg, plugins.rules())
     load_competency_questions(cfg, loaded, onto, report)
     _note_telemetry(cfg, loaded, onto, report)
     return onto, report

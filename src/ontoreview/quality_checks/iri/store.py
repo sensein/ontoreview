@@ -11,6 +11,11 @@ Adapted from the ``ontology_quality`` reference implementation (``term_store.py`
   ontology metadata and releases are cached in ``reference_ontologies`` (asked before OLS /
   BioPortal), and every CDI run is recorded with the reference releases it was checked against and
   every correspondence (``cdi_runs`` / ``cdi_references`` / ``cdi_correspondences``).
+* Since schema version 5, ``names`` indexes every class and property by normalised label and local
+  name, so missed-reuse lookups query SQLite instead of loading millions of names into memory, and
+  ``label_searches`` caches the online (OLS / BioPortal) label searches of missed reuse. Each
+  document's ``metadata`` records its provenance: requested and final URL, ETag / Last-Modified,
+  format, version IRI / version info / OBO data-version, licences and the catalog entry.
 """
 
 from __future__ import annotations
@@ -18,15 +23,17 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import sys
+from contextlib import suppress
 from datetime import datetime, timezone
 from pathlib import Path
 
 from rdflib import URIRef
 from rdflib.namespace import OWL, RDF, RDFS, SKOS
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
  key TEXT PRIMARY KEY, source_url TEXT NOT NULL, fetched_at TEXT NOT NULL,
@@ -62,23 +69,84 @@ CREATE TABLE IF NOT EXISTS cdi_correspondences (
  target TEXT NOT NULL, relation TEXT NOT NULL, confidence REAL NOT NULL, depth INTEGER NOT NULL,
  method TEXT, target_ontology TEXT, via TEXT);
 CREATE INDEX IF NOT EXISTS cdi_correspondences_run ON cdi_correspondences(run_id);
+CREATE TABLE IF NOT EXISTS names (
+ document_key TEXT NOT NULL REFERENCES documents(key) ON DELETE CASCADE,
+ norm TEXT NOT NULL, iri TEXT NOT NULL, label TEXT NOT NULL, kind TEXT NOT NULL, via TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS names_norm ON names(norm);
+CREATE INDEX IF NOT EXISTS names_document ON names(document_key);
+CREATE TABLE IF NOT EXISTS label_searches (
+ provider TEXT NOT NULL, kind TEXT NOT NULL, query TEXT NOT NULL, fetched_at TEXT NOT NULL,
+ payload TEXT NOT NULL, PRIMARY KEY(provider, kind, query));
 """
 # columns added after the table first shipped: (table, column, type)
 MIGRATIONS = [("run_results", "release", "TEXT"), ("run_results", "stale", "INTEGER")]
 KEEP_RUNS = 500
+BATCH = 50_000         # rows per insert batch when storing a vocabulary
+
+CLASS_TYPES = {str(OWL.Class), str(RDFS.Class)}
+PROPERTY_TYPES = {str(RDF.Property), str(OWL.ObjectProperty), str(OWL.DatatypeProperty),
+                  str(OWL.AnnotationProperty)}
+# placeholder domains (RFC 2606) and test IRIs: never a vocabulary to reuse
+PLACEHOLDER = re.compile(r"^(https?://([^/]+\.)?example\.(org|com|net)/|urn:|file:)", re.I)
+MIN_LENGTH = 4          # shorter names ("id", "age") match too much to be useful
+
+
+def norm(name: str) -> str:
+    """``hasBusinessFunction``, ``has business function`` and ``has_business-function`` → ``hasbusinessfunction``."""
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", str(name))
+    return re.sub(r"[^0-9a-z]+", "", s.lower())
+
+
+def local_name(iri: str) -> str:
+    return re.split(r"[/#]", str(iri).rstrip("/#"))[-1]
+
+
+def kind_of(types) -> str | None:
+    t = set(types)
+    if t & CLASS_TYPES:
+        return "class"
+    if t & PROPERTY_TYPES:
+        return "property"
+    return None
+
+
+def name_rows(key: str, iri: str, types, labels, deprecated) -> list[tuple]:
+    """``names`` rows of one term: (document, norm, iri, label, kind, via); none for deprecated or untyped."""
+    kind = kind_of(types)
+    if deprecated or kind is None or PLACEHOLDER.match(iri):
+        return []
+    out, seen = [], set()
+    for name, via in [*((lab, "label") for lab in labels), (local_name(iri), "name")]:
+        n = norm(name)
+        if len(n) >= MIN_LENGTH and n not in seen:
+            seen.add(n)
+            out.append((key, n, iri, str(name), kind, via))
+    return out
 
 
 def default_cache_path() -> Path:
     """Writable database: the platform cache folder, or ``$ONTOREVIEW_IRI_DB``."""
     if os.environ.get("ONTOREVIEW_IRI_DB"):
         return Path(os.environ["ONTOREVIEW_IRI_DB"]).expanduser()
+    return platform_cache_dir() / "iri.sqlite3"
+
+
+def bundle_dir() -> Path:
+    """Where the bundled database is unpacked: one shared copy per machine (``$ONTOREVIEW_BUNDLE_DIR`` or the
+    platform cache folder), independent of ``$ONTOREVIEW_IRI_DB``, so separate caches never unpack it twice."""
+    if os.environ.get("ONTOREVIEW_BUNDLE_DIR"):
+        return Path(os.environ["ONTOREVIEW_BUNDLE_DIR"]).expanduser()
+    return platform_cache_dir()
+
+
+def platform_cache_dir() -> Path:
     if sys.platform == "win32":
         root = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData/Local"))
     elif sys.platform == "darwin":
         root = Path.home() / "Library/Caches"
     else:
         root = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
-    return root / "ontoreview" / "iri.sqlite3"
+    return root / "ontoreview"
 
 
 TITLE_PREDICATES = [URIRef("http://purl.org/dc/terms/title"), URIRef("http://purl.org/dc/elements/1.1/title"),
@@ -119,19 +187,46 @@ class TermStore:
             self.db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=30)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            self.db = sqlite3.connect(path, timeout=30)
+            # a background worker may hold the write lock while it merges a large vocabulary: wait for it
+            self.db = sqlite3.connect(path, timeout=180)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON")
         version = self.db.execute("PRAGMA user_version").fetchone()[0]
         if version > SCHEMA_VERSION or (readonly and version < 1):
             raise ValueError(f"Unsupported term database schema: {version}")
-        if not readonly:
-            self.db.executescript(SCHEMA)
-            for table, column, kind in MIGRATIONS:
-                cols = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
-                if column not in cols:
-                    self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
-            self.db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+        if not readonly and version < SCHEMA_VERSION:
+            self._migrate()
+        elif not readonly:
+            with suppress(sqlite3.Error):      # readers are never blocked by a writer (background downloads)
+                self.db.execute("PRAGMA journal_mode=WAL")
+
+    def _migrate(self) -> None:
+        """Create / upgrade the schema in one write transaction: checks running at the same time (e.g. the
+        IRI checks and OR029 on a new database) wait for each other instead of both altering the tables."""
+        with suppress(sqlite3.Error):
+            self.db.execute("PRAGMA journal_mode=WAL")
+        self.db.isolation_level = None                     # explicit transaction below
+        try:
+            self.db.execute("BEGIN IMMEDIATE")
+            try:
+                version = self.db.execute("PRAGMA user_version").fetchone()[0]     # again, under the lock
+                if version < SCHEMA_VERSION:
+                    for stmt in (x.strip() for x in SCHEMA.split(";")):
+                        if stmt:
+                            self.db.execute(stmt)
+                    for table, column, kind in MIGRATIONS:
+                        cols = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
+                        if column not in cols:
+                            self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
+                    if version < 5:
+                        self._backfill_names_rows()
+                    self.db.execute(f"PRAGMA user_version={SCHEMA_VERSION}")
+                self.db.execute("COMMIT")
+            except BaseException:
+                self.db.execute("ROLLBACK")
+                raise
+        finally:
+            self.db.isolation_level = ""
 
     def close(self) -> None:
         self.db.close()
@@ -164,12 +259,15 @@ class TermStore:
         result["deprecated"] = bool(result["deprecated"])
         return result
 
-    def save(self, key, graph, source_url, payload) -> int:
+    def save(self, key, graph, source_url, payload, provenance: dict | None = None, keep=None,
+             on_batch=None) -> int:
+        """Index the typed subjects of an RDF graph as document ``key``. Returns the number of terms."""
         headers = sorted(str(s) for s in graph.subjects(RDF.type, OWL.Ontology) if isinstance(s, URIRef))
         metadata = {
             "title": ontology_title(graph, headers),
             "ontology_iris": headers,
             "version_iris": sorted(str(o) for o in graph.objects(None, OWL.versionIRI)),
+            "version_info": sorted({str(o) for h in headers for o in graph.objects(URIRef(h), OWL.versionInfo)}),
             "imports_not_loaded": sorted(str(o) for o in graph.objects(None, OWL.imports)),
             "licenses": sorted({str(o) for p in ("http://purl.org/dc/terms/license", "http://creativecommons.org/ns#license")
                                 for o in graph.objects(None, URIRef(p))}),
@@ -184,13 +282,103 @@ class TermStore:
             types = sorted({str(t) for t in graph.objects(subject, RDF.type) if isinstance(t, URIRef)})
             labels = sorted({str(v) for p in (RDFS.label, SKOS.prefLabel) for v in graph.objects(subject, p)})
             deprecated = any(str(v).lower() in ("true", "1") for v in graph.objects(subject, OWL.deprecated))
-            rows.append((key, str(subject), json.dumps(types), json.dumps(labels), int(deprecated)))
+            rows.append((str(subject), types, labels, deprecated))
+        return self.save_rows(key, rows, source_url, hashlib.sha256(payload).hexdigest(),
+                              {**metadata, **(provenance or {})}, keep=keep, on_batch=on_batch)
+
+    def save_rows(self, key, rows, source_url: str, sha256: str, metadata: dict,
+                  keep=None, on_batch=None) -> int:
+        """Store ``rows`` = [(iri, types, labels, deprecated)] as document ``key`` (replacing it).
+
+        ``keep(iri)`` filters the rows (e.g. drop terms of another catalogued vocabulary); ``on_batch(count)``
+        is called after each written batch (progress)."""
+        # one transaction, written in batches: millions of rows (NCBITaxon) never sit in memory at once
+        count, terms, names = 0, [], []
         with self.db:
             self.db.execute("DELETE FROM documents WHERE key=?", (key,))
             self.db.execute("INSERT INTO documents VALUES (?,?,?,?,?)",
-                            (key, source_url, _now(), hashlib.sha256(payload).hexdigest(), json.dumps(metadata)))
-            self.db.executemany("INSERT INTO terms VALUES (?,?,?,?,?)", rows)
-        return len(rows)
+                            (key, source_url, _now(), sha256, json.dumps(metadata)))
+            for iri, types, labels, deprecated in rows:
+                if keep is not None and not keep(iri):
+                    continue
+                terms.append((key, iri, json.dumps(list(types)), json.dumps(list(labels)), int(bool(deprecated))))
+                names += name_rows(key, iri, types, labels, deprecated)
+                count += 1
+                if len(terms) >= BATCH:
+                    self._write_batch(terms, names)
+                    terms, names = [], []
+                    if on_batch:
+                        on_batch(count)
+            self._write_batch(terms, names)
+            if on_batch:
+                on_batch(count)
+        return count
+
+    def _write_batch(self, terms: list, names: list) -> None:
+        self.db.executemany("INSERT OR REPLACE INTO terms VALUES (?,?,?,?,?)", terms)
+        self.db.executemany("INSERT INTO names VALUES (?,?,?,?,?,?)", names)
+
+    def merge_from(self, staging: Path, key: str) -> None:
+        """Replace document ``key`` with the one stored in the database file ``staging``, in one short
+        transaction (a large vocabulary is parsed and indexed in the staging file first, so the shared
+        database is locked only while the rows are copied)."""
+        self.db.execute("ATTACH DATABASE ? AS staging", (str(staging),))
+        try:
+            with self.db:
+                self.db.execute("DELETE FROM documents WHERE key=?", (key,))
+                self.db.execute("INSERT INTO documents SELECT * FROM staging.documents WHERE key=?", (key,))
+                self.db.execute("INSERT OR REPLACE INTO terms SELECT * FROM staging.terms WHERE document_key=?", (key,))
+                self.db.execute("INSERT INTO names SELECT * FROM staging.names WHERE document_key=?", (key,))
+        finally:
+            self.db.execute("DETACH DATABASE staging")
+
+    def backfill_names(self) -> None:
+        """Fill ``names`` for documents stored before schema version 5."""
+        with self.db:
+            self._backfill_names_rows()
+
+    def _backfill_names_rows(self) -> None:
+        done = {r[0] for r in self.db.execute("SELECT DISTINCT document_key FROM names")}
+        rows = []
+        for key, iri, types, labels, deprecated in self.db.execute(
+                "SELECT document_key, iri, types, labels, deprecated FROM terms"):
+            if key not in done:
+                rows += name_rows(key, iri, json.loads(types or "[]"), json.loads(labels or "[]"), deprecated)
+        self.db.executemany("INSERT INTO names VALUES (?,?,?,?,?,?)", rows)
+
+    # ------------------------------------------------------------ missed reuse: name lookups
+    def has_names(self) -> bool:
+        return bool(self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='names'").fetchone())
+
+    def names_for(self, keys: list[str], skip_documents: set[str] = frozenset()) -> list[tuple]:
+        """(norm, iri, label, kind, via, document) of every name in ``keys`` (normalised names)."""
+        if not keys or not self.has_names():
+            return []
+        out = []
+        for i in range(0, len(keys), 500):
+            part = keys[i:i + 500]
+            for r in self.db.execute(f"SELECT norm, iri, label, kind, via, document_key FROM names "
+                                     f"WHERE norm IN ({','.join('?' * len(part))})", part):
+                if r[5] not in skip_documents:
+                    out.append(tuple(r))
+        return out
+
+    def document_keys(self) -> set[str]:
+        return {r[0] for r in self.db.execute("SELECT key FROM documents")}
+
+    def document_times(self) -> dict[str, str]:
+        """Document key → retrieval time (ISO), to tell which copy of a vocabulary is newer."""
+        return {r[0]: r[1] for r in self.db.execute("SELECT key, fetched_at FROM documents")}
+
+    def label_search(self, provider: str, kind: str, query: str) -> dict | None:
+        row = self.db.execute("SELECT fetched_at, payload FROM label_searches WHERE provider=? AND kind=? AND query=?",
+                              (provider, kind, query)).fetchone()
+        return {"fetched_at": row[0], "results": json.loads(row[1])} if row else None
+
+    def save_label_search(self, provider: str, kind: str, query: str, results: list) -> None:
+        with self.db:
+            self.db.execute("INSERT OR REPLACE INTO label_searches VALUES (?,?,?,?,?)",
+                            (provider, kind, query, _now(), json.dumps(results)))
 
     # ------------------------------------------------------------ CDI: reference ontology metadata
     def reference_ontology(self, ontology_id: str) -> dict | None:

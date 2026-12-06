@@ -412,6 +412,13 @@ input[type="search"]:focus-visible, .term-filter:focus-visible, .index-filter:fo
 
 /* OntoCheck metrics table */
 .metrics { margin: .4rem 0 1rem; }
+/* "Checked against" releases: dates, counts and check names stay on one line; IRIs break after a "/" */
+.table-scroll { max-width: 100%; overflow-x: auto; }
+.releases { width: 100%; }
+.releases td { vertical-align: top; }
+.releases td.nowrap, .releases th { white-space: nowrap; }
+.releases td:first-child { min-width: 16rem; width: 38%; }
+.releases code, .releases .rel-url { overflow-wrap: normal; word-break: normal; }
 .metrics .metric-group th { padding-top: .9rem; color: var(--ink, inherit); }
 .metrics .mstat { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .3rem; background: var(--rule-strong); vertical-align: middle; }
 .metrics .metric-ok .mstat { background: var(--add, #067647); }

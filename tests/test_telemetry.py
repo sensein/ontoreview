@@ -272,10 +272,26 @@ def test_python_api_sends_one_event_per_process(library, fixtures, tmp_path):
     telemetry._api_end()
     [ev] = runs(library)
     p = ev["properties"]
-    assert p["surface"] == "library" and p["mode"] == "script" and p["command"] == "library"
+    assert p["surface"] == "library" and p["mode"] == "script" and p["command"] == "check"   # first function
     assert p["api_calls"] == {"check": 2, "build_collection": 1}
     assert "rules" in p["checks_run"] and p["outcome"] == "ok"
     assert str(fixtures) not in json.dumps(p) and "pizza" not in json.dumps(p).lower()
+
+
+def test_python_api_in_a_notebook_sends_after_each_call(library, fixtures, monkeypatch):
+    import sys
+    import types
+
+    import ontoreview
+    monkeypatch.setitem(sys.modules, "ipykernel", types.ModuleType("ipykernel"))
+    ontoreview.check(fixtures / "pizza.ttl")
+    assert len(runs(library)) == 1                                     # not waiting for the kernel to exit
+    ontoreview.check(fixtures / "pizza.ttl")
+    evs = [e["properties"] for e in runs(library)]
+    assert len(evs) == 2 and all(e["mode"] == "notebook" and e["command"] == "check" for e in evs)
+    assert all(e["api_calls"] == {"check": 1} for e in evs)
+    telemetry._api_end()                                               # at exit: nothing left to send
+    assert len(runs(library)) == 2
 
 
 def test_python_api_failure_and_no_double_count_inside_cli(library, tmp_path):

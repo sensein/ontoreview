@@ -356,15 +356,20 @@ HELP = [
     ("terms", "Term database and IRI checks", "", [
         "Every build checks IRIs: malformed IRIs, the ontology header and version IRI, whether the ontology IRI "
         "returns RDF, and whether reused classes and properties (e.g. prov:Entity) exist in their vocabulary.",
-        "Terms are looked up in a SQLite database first: 10 W3C vocabularies ship with OntoReview, and everything "
-        "found online (OLS, BioPortal, direct downloads) is saved, so the next run is fast and works offline.",
+        "Terms are looked up in a SQLite database first: 101 widely reused vocabularies ship with OntoReview "
+        "(metadata, Schema.org, upper-level, biomedical, neuroscience, privacy, cultural heritage; each with its "
+        "source, version and checksum), the large ones (NCBITaxon, PR, ChEBI, NCIT, about 3 GB) can be "
+        "downloaded from <b>Updates</b>, and everything found online (OLS, BioPortal, direct downloads) is saved, so "
+        "the next run is fast and works offline.",
         "<b>Term database</b> shows it: <b>Search</b> by IRI or label, <b>Ontologies, vocabularies &amp; schemas</b> lists what is stored by name (click one for its IRI, release, source and checksums), "
-        "<b>Add ontology</b> indexes a vocabulary from a URL or a file (or drop files), and <b>Runs</b> lists every "
-        "IRI check with each term's result and where it was found.",
+        "<b>Add ontology</b> indexes a vocabulary from a URL or a file (or drop files), <b>Runs</b> lists every "
+        "IRI check with each term's result and where it was found, and <b>Updates</b> checks every vocabulary's "
+        "source for a newer release and fetches the changed ones.",
         "Terms nobody could confirm are <i>unverified</i>, not wrong. Add their vocabulary on the Term database page "
         "to verify them next time.",
         "Every result records the vocabulary release it was checked against. Stored vocabularies older than 30 days "
-        "are fetched again automatically when online; use <b>Refresh</b> on the Term database page to do it now.",
+        "are fetched again when a term is looked up online; <b>Updates › Check for updates</b> checks them all. A "
+        "source that cannot be reached keeps the snapshot it had.",
     ], "Only external term IRIs are sent to OLS or BioPortal, never your ontology. Turn network lookups off in "
        "Settings › Quality checks to use the SQLite database only.",
      [("Open Term database", "/terms"), ("IRI settings", "settings:checks")]),
@@ -386,14 +391,14 @@ HELP = [
         "mappings; other services as <code>ols@https://…/api</code> or <code>ontoportal@https://…</code>. Drop "
         "several files on the drop area at once.",
         "<b>Own domain(s)</b> leave out discovered ontologies from your own field, so only cross-domain links count.",
-        "<b>Scientific interoperability (SI)</b> counts in how many scientific domains (the 41 OECD fields of science "
+        "<b>Scientific interoperability (SI)</b> counts in how many scientific domains (the 42 OECD fields of science "
         "besides the ontology's own) it is interoperable. It reuses this run: the same reference ontologies (uploaded, "
         "named on OLS/BioPortal, or found there) and correspondences. Each reference ontology gets a domain from "
         "repository metadata, else from the language model reading its title and description, or from your domain "
         "map; then CDI is computed per domain, and a domain counts when it reaches θ_s (0.3). Upper-level ontologies "
         "(BFO, DOLCE, …) are ignored, so SI counts links to scientific fields. Gen caps every domain's CDI, so vague "
         "or missing definitions limit SI too. Set your own domain in Settings if the detected one is wrong.",
-        "<b>Term database first:</b> every vocabulary stored on the Term database page (the bundled W3C ones and "
+        "<b>Term database first:</b> every vocabulary stored on the Term database page (the bundled ones and "
         "everything you or the IRI checks added) is matched first, offline. Details of OLS and BioPortal ontologies "
         "(title, domain, release) are read from the database before asking the service, and saved when fetched. "
         "Reference ontologies you provide are added to the database, so it grows with every run.",
@@ -533,7 +538,7 @@ HELP = [
      [("Open Run history", "/history"), ("Publishing settings", "settings:general")]),
     ("si", "Scientific interoperability", ("si-settings.png", "si-results.png"), [
         "<b>What it measures:</b> in how many scientific domains, other than the ontology's own, it is interoperable. "
-        "Domains are the 41 OECD Fields of Science (Frascati Manual), e.g. 1.2 Computer and information sciences, "
+        "Domains are the 42 OECD Fields of Science (Frascati Manual), e.g. 1.2 Computer and information sciences, "
         "1.5 Earth and related environmental sciences, 3.2 Clinical medicine.",
         "<b>How:</b> each reference ontology gets a domain (your domain map, else repository metadata such as OLS "
         "domains, else the language model reading its title and description). For each domain, CDI is computed with "
@@ -1930,7 +1935,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 if state["running"]:
                     with ui.card().classes("or-card w-full").props("flat"):
                         with ui.column().classes("or-sec gap-3"):
-                            name = Path(s.source).name or s.source
+                            job_src = state.get("job_source") or s.source       # what is built, not the form
+                            name = Path(job_src).name or job_src
                             done_n, total = len(state["done"]), len(state["steps"])
                             with ui.row().classes("w-full items-center justify-between"):
                                 ui.label({"check": f"Checking {name}…", "interop": f"Checking {name}…",
@@ -2154,8 +2160,19 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             Quality issues page with this build waiting there. Returns the job to build right away, or None."""
             from .fixes import FixSession
 
+            from .quality_checks.reuse import PROGRESS as REUSE
+
             run_btn.disable()
             run_btn.text = "Checking…"
+
+            def show_progress() -> None:     # the online missed-reuse search can take a while: show it moving
+                if run_btn.is_deleted:
+                    return
+                if REUSE["total"]:
+                    run_btn.text = f"Checking… {REUSE['what'] or 'searching'}: {REUSE['done']} of {REUSE['total']}"
+                elif run_btn.text.startswith("Checking… searching"):
+                    run_btn.text = "Checking… suggesting fixes"
+            ticker = ui.timer(0.5, show_progress)
             try:
                 ov = {k: v for k, v in job.overrides().items() if k in ("evaluation", "load_imports", "include_individuals",
                                                                          "reason", "competency_questions")}
@@ -2165,14 +2182,19 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 logging.getLogger(__name__).debug("fix review skipped: %s", e)
                 return job
             finally:
-                run_btn.enable()
-                refresh()
+                ticker.cancel()
+                if not run_btn.is_deleted:
+                    run_btn.enable()
+                    refresh()
+            gone = run_btn.is_deleted          # the user left this page while the check ran
             required = session.required_open() if session.cfg.require_metadata else []
             ignored = ignored_ids()
             # anything the Quality issues page can show: fixes, values to type, manual issues
             actionable = [x for x in session.suggestions if not x.required and (x.options or x.fields or x.kind == "M")
                           and session.supported(x) and x.id not in ignored]
             if not required and (not (prefs.fix_review or force) or not actionable):
+                if gone:
+                    return job
                 if force:
                     notify("No fixes to suggest for this ontology.", "positive")
                     return None
@@ -2183,6 +2205,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                 f"imported files, or ignored); building the docs directly.", "info")
                 return job
             SESSION.add_review(session, job)
+            if gone:                           # no page to navigate from: the review waits on Quality issues
+                return None
             others = len(SESSION.reviews) - 1
             if others:
                 notify(f"{Path(job.source).name} added to Quality issues; {others} other ontolog"
@@ -2190,7 +2214,14 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             ui.navigate.to("/issues")
             return None
 
-        def launch(job: Settings) -> None:
+        def launch(job: Settings, origin: str | None = None) -> None:
+            """Start ``job``. ``origin``: the ontology a fixed version (a-v1) was made from; the form switches to
+            it, so the page shows the ontology being built rather than whatever was loaded before."""
+            if origin and s.source != origin:
+                s.source = origin
+                s.save()
+                render_source()
+            state["job_source"] = job.source
             state["shown_for"] = s.source        # the form's source (a fixed a-v1 file builds for it too)
             state.update(running=True, steps=_plan(job), active="parse", done=frozenset(), folder_pos="",
                          filter="all")
@@ -2224,6 +2255,11 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 lg.setLevel(logging.INFO)
                 SESSION.verbose = False
                 state["running"] = False
+                queue = state.get("queue") or []
+                if queue:                       # builds queued from the Quality issues page while this one ran
+                    nxt, key, final, result_src = queue.pop(0)
+                    SESSION.finish_review(key, final, result_src)
+                    launch(nxt, key)
     
         def save_toml() -> None:
             if not s.source.strip():
@@ -2334,8 +2370,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
         if state.pop("autostart", False):      # "Run again" from Run history
             ui.timer(0.2, start, once=True)
         pending = state.pop("pending_job", None)  # from the Quality issues page: build what was reviewed
+        origin = state.pop("pending_origin", None)
         if pending is not None:
-            ui.timer(0.1, lambda: launch(pending), once=True)
+            ui.timer(0.1, lambda: launch(pending, origin), once=True)
 
     # ------------------------------------------------------------------ Run history
     def history_view() -> None:
@@ -2824,7 +2861,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                             ui.label("IRI checks").classes("or-h2")
                             ui.label("IRI syntax, the ontology header and version IRI, whether the ontology IRI "
                                      "resolves, and whether reused classes and properties exist in their vocabulary. "
-                                     "Terms are looked up in SQLite first (bundled W3C vocabularies and your cache), "
+                                     "Terms are looked up in SQLite first (bundled vocabularies and your cache), "
                                      "then OLS, BioPortal and a direct download.").classes("or-hint")
                             setup_note("iri")
                             ui.checkbox("Run IRI checks").bind_value(work, "iri_checks").mark("iri-checks")
@@ -3660,8 +3697,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                     job = e["job"]
                     with ui.row().classes("w-full items-center no-wrap gap-3 q-py-sm").style(
                             "border-top:1px solid var(--or-line)").mark(f"review-row-{Path(e['key']).name}"):
-                        ui.icon({"open": "pending_actions", "built": "check_circle", "skipped": "task_alt"}[st]
-                                if st in ("open", "built", "skipped") else "help",
+                        ui.icon({"open": "pending_actions", "built": "check_circle", "skipped": "task_alt",
+                                 "queued": "schedule"}[st]
+                                if st in ("open", "built", "skipped", "queued") else "help",
                                 color={"open": "warning", "built": "positive"}.get(st, "grey")).style("font-size:22px")
                         with ui.column().classes("gap-0 grow min-w-0"):
                             ui.label(Path(e["key"]).name).classes("text-weight-medium")
@@ -3675,6 +3713,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                      color="orange-2", text_color="orange-10").props("rounded")
                             ui.button("Fix & build", icon="build", on_click=lambda k=e["key"]: open_(k)) \
                                 .props("unelevated dense no-caps").mark("review-open")
+                        elif st == "queued":
+                            ui.badge("Queued · builds when the current build finishes", color="blue-1",
+                                     text_color="blue-9").props("rounded")
                         else:
                             what = (f"Built from {Path(e['result']).name}" if st == "built" and e.get("result")
                                     else "Built from the original")
@@ -4149,7 +4190,19 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             render_side()
             sync_header()
 
+        def closed() -> bool:
+            """The review was finished (built, skipped or queued), e.g. from another tab: nothing more to decide."""
+            e = SESSION.reviews.get(fs.get("key", ""))
+            if e is not None and e.get("status", "open") != "open":
+                notify("This review is closed: its docs are " + ("queued to build" if e["status"] == "queued"
+                       else "built") + ". Start a new check to review again.", "warning")
+                ui.navigate.reload()
+                return True
+            return False
+
         def accept(x) -> None:
+            if closed():
+                return
             d = dec(x)
             try:
                 if d.get("custom") and x.rule in ("OR012", "OR013"):
@@ -4179,11 +4232,15 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             render_all()
 
         def undo(x) -> None:
+            if closed():
+                return
             session.reject(x.id)
             dec(x)["status"] = "open"
             render_all()
 
         def ignore(x) -> None:
+            if closed():
+                return
             ids = ignored_ids() | {x.id}
             prefs.fix_ignored = " ".join(sorted(ids))
             prefs.save()
@@ -4383,9 +4440,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             ui.navigate.reload()
 
         async def finish(skip: bool) -> None:
-            if state["running"]:
-                notify("Another build is running; apply or skip when it has finished (your choices are kept).",
-                       "warning")
+            if closed():
                 return
             # build exactly the ontology reviewed here, with the settings it was started with
             same = job is not None and Path(job.source).expanduser().resolve() == Path(session.source).resolve()
@@ -4398,8 +4453,16 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                     return
                 base = Settings(**{**asdict(base), "source": str(result.path)})
                 notify(f"{result.path.name} written ({result.applied} fixes). Building the docs from it.", "positive")
-            SESSION.finish_review(fs.get("key", ""), "skipped" if skip else "built", "" if skip else base.source)
-            state["pending_job"] = base
+            final, result_src = ("skipped" if skip else "built"), ("" if skip else base.source)
+            if state["running"]:            # another build runs: this one is queued, and the review is closed now
+                SESSION.finish_review(fs.get("key", ""), "queued", result_src)
+                state.setdefault("queue", []).append((base, fs.get("key", ""), final, result_src))
+                notify(f"Queued: the docs for {Path(base.source).name} are built when the current build finishes.",
+                       "info")
+            else:
+                SESSION.finish_review(fs.get("key", ""), final, result_src)
+                state["pending_job"] = base
+                state["pending_origin"] = str(session.source)
             ui.navigate.to("/")
 
         async def load_external() -> None:
@@ -4752,7 +4815,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
         from .quality_checks import iri as iri_db
 
         set_active("terms")
-        page_head("Term database", "The SQLite database the IRI checks use: bundled W3C vocabularies, everything "
+        page_head("Term database", "The SQLite database the IRI checks and missed-reuse use: the bundled vocabularies, everything "
                                    "looked up or downloaded since, and every IRI-check run.")
         st = {"tab": "search", "query": "", "document": None, "document_title": ""}
         with ui.element("div").classes("or-body column gap-4"):
@@ -4762,6 +4825,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 t_docs = ui.tab("docs", "Ontologies, vocabularies & schemas", icon="library_books")
                 t_add = ui.tab("add", "Add ontology", icon="add_circle_outline")
                 t_runs = ui.tab("runs", "Runs", icon="history")
+                t_upd = ui.tab("updates", "Updates", icon="update")
             with ui.tab_panels(tabs, value=t_search).classes("w-full").style("background: transparent"):
                 with ui.tab_panel(t_search).classes("q-pa-none"):
                     with ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-3 w-full"):
@@ -4801,13 +4865,25 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                  "Adding the same document again replaces it.").classes("or-hint")
                 with ui.tab_panel(t_runs).classes("q-pa-none"):
                     runs_box = ui.column().classes("w-full gap-3")
+                with ui.tab_panel(t_upd).classes("q-pa-none"):
+                    upd_box = ui.column().classes("w-full gap-3")
+
+        def _maintenance_text() -> str:
+            from .quality_checks.iri import maintenance as mt
+            now = mt.active()
+            return f" · Downloading in the background: {', '.join(now)} (Updates tab)" if now else ""
 
         def show_stats(groups) -> None:
             b = [g for g in groups if g["where"] == "bundled"]
             c = [g for g in groups if g["where"] == "cache"]
-            stats.text = (f"Bundled: {len(b)} ontologies/vocabularies, {sum(g['terms'] for g in b):,} terms · "
-                          f"Cache: {len(c)} ontologies/vocabularies, {sum(g['terms'] for g in c):,} terms · "
-                          f"{iri_db.default_cache_path()}")
+            core = sum(1 for e in iri_db.load_catalog() if e.get("placement") == "core")
+            newer_bundle = {g["group"]: g["fetched_at"] for g in b}
+            old = [g for g in c if g["group"] in newer_bundle and g["fetched_at"] < newer_bundle[g["group"]]]
+            stats.text = (f"Bundled: {len(b)} of {core} catalogued vocabularies, {sum(g['terms'] for g in b):,} terms"
+                          + (f" ({core - len(b)} need a BioPortal key to build)" if core > len(b) else "")
+                          + f" · Your cache: {len(c)} vocabularies, {sum(g['terms'] for g in c):,} terms"
+                          + (f" ({len(old)} older than their bundled copy, not used)" if old else "")
+                          + f" · {iri_db.default_cache_path()}" + _maintenance_text())
 
         async def search() -> None:
             query = (q_in.value or "").strip()
@@ -4842,6 +4918,12 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                     ui.table(rows=data, columns=cols, row_key="id", pagination={"rowsPerPage": 25}) \
                         .classes("or-table").props("flat dense wrap-cells").mark("term-results")
 
+        async def prune() -> None:
+            gone = await run.io_bound(iri_db.prune_superseded)
+            notify(f"Removed {len(gone)} outdated cop{'y' if len(gone) == 1 else 'ies'}." if gone else
+                   "Nothing to remove.", "positive" if gone else "info")
+            await show_docs()
+
         async def show_docs() -> None:
             from urllib.parse import urlsplit
 
@@ -4860,8 +4942,18 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                            ("bundled", "Bundled with OntoReview", "Read-only W3C vocabulary snapshots "
                                             "(see data/iri/THIRD_PARTY_NOTICES.txt). Click one for details.")):
                     section = [g for g in groups if g["where"] == where]
+                    bundled_at = {g["group"]: g["fetched_at"] for g in groups if g["where"] == "bundled"}
+                    outdated = {g["group"] for g in section if where == "cache" and g["group"] in bundled_at
+                                and (g["fetched_at"] or "") < bundled_at[g["group"]]}
                     with ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-2 w-full"):
-                        ui.label(f"{title} ({len(section)})").classes("or-h2")
+                        with ui.row().classes("w-full items-center justify-between"):
+                            ui.label(f"{title} ({len(section)})").classes("or-h2")
+                            if outdated:
+                                ui.button(f"Remove {len(outdated)} outdated cop{'y' if len(outdated) == 1 else 'ies'}",
+                                          icon="cleaning_services", on_click=lambda: background_tasks.create(prune())) \
+                                    .props("outline no-caps").mark("term-prune") \
+                                    .tooltip("Copies cached by earlier versions that the newer bundled copy replaces; "
+                                             "they are not used")
                         ui.label(hint).classes("or-hint")
                         if not section:
                             ui.label("Nothing here yet. Add an ontology, or run a build: external terms are cached "
@@ -4885,6 +4977,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                         .classes("or-hint ellipsis w-full").style(
                                             "color: var(--or-warn, #B54708)" if old else "")
                                     ui.label(g["group"]).classes("or-hint or-mono ellipsis w-full").style("font-size: 11px")
+                                    if g["group"] in outdated:
+                                        ui.label("Older than the bundled copy · not used").classes("or-hint") \
+                                            .style("color: var(--or-warn, #B54708)")
                                 ui.button("Browse", on_click=lambda g=g: browse_group(g)) \
                                     .props("flat dense no-caps").on("click.stop", lambda: None)
                                 ui.icon("chevron_right", size="20px").classes("or-muted")
@@ -4979,6 +5074,163 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             if url:
                 url_in.set_value("")
             await show_docs()
+
+        upd = {"results": None, "busy": False, "note": ""}
+
+        async def show_updates() -> None:  # noqa: C901
+            from .quality_checks.iri import maintenance as mt
+            db = iri_db.default_cache_path()
+            missing = await run.io_bound(mt.missing_large, db, iri_db.load_catalog())
+            last = mt._read_state(db).get("last_update_check")
+            if upd_box.is_deleted:
+                return
+            upd_box.clear()
+            res = upd["results"]
+            with upd_box:
+                prog_card = ui.card().classes("or-card w-full").props("flat")
+                upd["was_active"] = bool(mt.active())
+
+                def render_progress() -> None:
+                    if prog_card.is_deleted:
+                        return
+                    rows = sorted(mt.progress().items(), key=lambda kv: (
+                        {"downloading": 0, "storing": 0, "queued": 1, "failed": 2, "cancelled": 2, "skipped": 2, "done": 3}
+                        .get(kv[1].get("phase"), 4), kv[0]))
+                    prog_card.clear()
+                    prog_card.set_visibility(bool(rows))
+                    if not rows:
+                        return
+                    with prog_card, ui.column().classes("or-sec gap-2 w-full").props('aria-live="polite"'):
+                        n_active = sum(1 for _, v in rows if v.get("phase") in mt.ACTIVE_PHASES)
+                        with ui.row().classes("w-full items-center justify-between"):
+                            ui.label(f"Downloads ({n_active} in progress, in the background)" if n_active
+                                     else "Downloads").classes("or-h2")
+                            if n_active:
+                                ui.button("Cancel all", icon="close", on_click=lambda: background_tasks.create(cancel())) \
+                                    .props("flat no-caps color=negative").mark("term-cancel-all")
+                        for vid, pr in rows:
+                            phase = pr.get("phase", "")
+                            got, total, terms = pr.get("bytes") or 0, pr.get("total"), pr.get("terms")
+                            if phase == "downloading":
+                                text = (f"downloading {got / 1e6:,.0f} of {total / 1e6:,.0f} MB" if total
+                                        else f"downloading {got / 1e6:,.0f} MB")
+                            elif phase == "storing":
+                                text = (f"adding {terms or 0:,} terms to the database" if pr.get("merging")
+                                        else f"reading terms: {terms or 0:,}")
+                            elif phase == "cancelled":
+                                text = "cancelled; the stored snapshot (if any) is kept"
+                            elif phase == "done":
+                                text = (f"done: {terms:,} terms" if terms is not None else "done")
+                                text += {True: " (changed)", False: " (unchanged)"}.get(pr.get("changed"), "")
+                            elif phase == "failed":
+                                text = f"failed, the stored snapshot is kept: {pr.get('error', '')[:160]}"
+                            else:
+                                text = "waiting"
+                            with ui.row().classes("w-full items-center no-wrap gap-3"):
+                                ui.label(vid).classes("or-mono").style("min-width: 7rem")
+                                if phase in ("downloading", "storing"):
+                                    ui.linear_progress(value=(got / total) if (phase == "downloading" and total) else
+                                                       None, show_value=False, size="6px") \
+                                        .props("indeterminate" if not (phase == "downloading" and total) else "") \
+                                        .classes("grow")
+                                ui.label(text).classes("or-hint" + (" text-negative" if phase == "failed" else ""))
+                                if phase in mt.ACTIVE_PHASES:
+                                    ui.button(icon="close", on_click=lambda v=vid: background_tasks.create(cancel([v]))) \
+                                        .props("flat dense round size=sm").tooltip(f"Cancel {vid}") \
+                                        .mark(f"term-cancel-{vid}")
+
+                def tick() -> None:
+                    render_progress()
+                    now_active = bool(mt.active())
+                    if upd["was_active"] and not now_active and not upd["busy"]:
+                        upd["was_active"] = False
+                        background_tasks.create(show_updates())      # refresh "missing" and the counts
+                    upd["was_active"] = upd["was_active"] or now_active
+
+                render_progress()
+                ui.timer(1.0, tick)
+            with upd_box, ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-3 w-full"):
+                ui.label("Check for updates").classes("or-h2")
+                ui.label("Asks each vocabulary's source whether it changed since the stored snapshot (ETag / "
+                         "Last-Modified; one small request each, nothing is downloaded). Update then fetches the "
+                         "changed ones into your cache, where they replace the bundled copy. A source that fails "
+                         "keeps the snapshot it had.").classes("or-hint")
+                ui.label("Last checked: " + (when_text(datetime.fromisoformat(last).timestamp()) if last else "never")
+                         + (f" · {upd['note']}" if upd["note"] else "")).classes("or-hint").props('aria-live="polite"')
+                with ui.row().classes("gap-2 items-center"):
+                    ui.button("Check for updates", icon="sync", on_click=lambda: background_tasks.create(check())) \
+                        .props("unelevated no-caps").mark("term-check-updates").set_enabled(not upd["busy"])
+                    if res:
+                        todo = [r["id"] for r in res if r["status"] == "changed"]
+                        unknown = [r["id"] for r in res if r["status"] == "unknown"]
+                        if todo:
+                            ui.button(f"Update {len(todo)} changed", icon="cloud_download",
+                                      on_click=lambda t=todo: background_tasks.create(update(t))) \
+                                .props("unelevated no-caps color=positive").mark("term-update")
+                        if unknown:
+                            ui.button(f"Re-download {len(unknown)} to compare", icon="help_outline",
+                                      on_click=lambda t=unknown: background_tasks.create(update(t))) \
+                                .props("outline no-caps").mark("term-update-unknown")
+                    if upd["busy"]:
+                        ui.spinner(size="sm")
+                        ui.label(mt.STATUS.get("current") or "working…").classes("or-hint")
+                if res is not None:
+                    n = {k: sum(r["status"] == k for r in res) for k in ("changed", "unknown", "unchanged")}
+                    ui.label(f"{n['changed']} changed · {n['unknown']} cannot tell · {n['unchanged']} up to date") \
+                        .classes("or-label")
+                    if n["unknown"]:
+                        ui.label("“Cannot tell”: the server does not say whether the file changed (no ETag or "
+                                 "Last-Modified header, or the snapshot was stored by an older version without "
+                                 "them). Re-download fetches those files and compares their checksums; unchanged "
+                                 "ones are kept as they are.").classes("or-hint")
+                    rows = [{"id": r["id"], "name": r["name"], "status": r["status"],
+                             "stored": ("cache" if r["where"] == "cache" else "bundled"),
+                             "version": r["version"] or "", "age": f"{r['age_days']:.0f} days" if r["age_days"] is not None
+                             else ""} for r in res]
+                    cols = [{"name": k, "label": lbl, "field": k, "align": "left", "sortable": True} for k, lbl in
+                            (("id", "id"), ("name", "Vocabulary"), ("status", "Status"), ("stored", "Stored"),
+                             ("version", "Version"), ("age", "Snapshot age"))]
+                    ui.table(rows=rows, columns=cols, row_key="id", pagination={"rowsPerPage": 25}) \
+                        .classes("or-table").props("flat dense wrap-cells").mark("term-updates")
+            with upd_box, ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-3 w-full"):
+                ui.label("Large vocabularies").classes("or-h2")
+                ui.label("NCBITaxon, PR, ChEBI and NCIT (about 3 GB on disk; 3.7 million terms) are not bundled. Download them "
+                         "if you need these terms offline; it runs in the background and progress is shown above. "
+                         "Missing now: "
+                         + (", ".join(e["id"] for e in missing) or "none") + ".").classes("or-hint")
+                if missing and not all(e["id"] in mt.active() for e in missing):
+                    ui.button(f"Download {len(missing)} now", icon="cloud_download",
+                              on_click=lambda t=[e["id"] for e in missing]: background_tasks.create(update(t))) \
+                        .props("outline no-caps").mark("term-download-large")
+
+        async def check() -> None:
+            from .quality_checks.iri import maintenance as mt
+            upd.update(busy=True, note="")
+            await show_updates()
+            try:
+                upd["results"] = await run.io_bound(mt.check_updates, iri_db.default_cache_path())
+            finally:
+                upd["busy"] = False
+            await show_updates()
+
+        async def update(ids: list[str]) -> None:
+            """Start the downloads in a background process: the app stays usable, progress shows above."""
+            from .quality_checks.iri import maintenance as mt
+            db = iri_db.default_cache_path()
+            running = set(await run.io_bound(mt.active, db))
+            todo = [i for i in ids if i not in running]
+            if todo:
+                await run.io_bound(mt.start_worker, db, todo)
+            upd["note"] = (f"downloading {len(todo)} in the background; you can keep working"
+                           + (f" ({len(ids) - len(todo)} already downloading)" if len(todo) < len(ids) else ""))
+            upd["was_active"] = True
+            await show_updates()
+
+        async def cancel(ids: list[str] | None = None) -> None:
+            from .quality_checks.iri import maintenance as mt
+            stopped = await run.io_bound(mt.cancel, iri_db.default_cache_path(), ids)
+            notify(f"Cancelled: {', '.join(stopped)}" if stopped else "Nothing to cancel.", "info")
+            await show_updates()
 
         async def show_runs() -> None:
             runs = await run.io_bound(iri_db.recent_runs, None, 100)
@@ -5121,6 +5373,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 background_tasks.create(show_docs())
             elif e.value == "runs":
                 background_tasks.create(show_runs())
+            elif e.value == "updates":
+                background_tasks.create(show_updates())
         tabs.on_value_change(on_tab)
 
         drop_targets.clear()
@@ -5318,6 +5572,18 @@ def install_auto_exit(app, grace: float = AUTO_EXIT_GRACE, clients=None, busy=No
     app.on_disconnect(on_disconnect)
 
 
+
+def _start_term_db_maintenance() -> None:
+    """Opt-in background work on app start: the large vocabularies (``term_db_large``) and periodic updates
+    (``term_db_auto_update``); both off by default. Off when the network is off in the saved settings,
+    or with ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1."""
+    try:
+        from .config import Config
+        from .quality_checks.iri.maintenance import start_background
+        start_background(Config(evaluation=Settings.load().evaluation()).evaluation)
+    except Exception as e:  # noqa: BLE001 - never stop the app over the term database
+        logging.getLogger(__name__).debug("term database maintenance not started: %s", e)
+
 def main(argv: list[str] | None = None) -> None:
     from .quiet import quiet
 
@@ -5358,6 +5624,7 @@ def main(argv: list[str] | None = None) -> None:
     if not (args.keep_running or args.native or args.host not in LOCAL_HOSTS
             or os.environ.get("ONTOREVIEW_UI_KEEP_RUNNING") in ("1", "true")):
         install_auto_exit(app)
+    _start_term_db_maintenance()
     ui.run(build_page, host=args.host, port=port, title="OntoReview", reload=False,
            show=not args.no_browser, native=args.native, favicon=str(ASSETS / "favicon.svg"),
            show_welcome_message=True)

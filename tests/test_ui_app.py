@@ -744,3 +744,42 @@ async def test_auto_configure_dialog(isolated, monkeypatch):
         await user.should_see("Configured and saved.")
     assert ran == [{"pull_robot"}]                    # local OOPS! is offered but not pre-ticked
     assert ui_core.Prefs.load().robot_mode == "docker"
+
+
+@pytest.mark.anyio
+async def test_build_from_a_review_builds_and_shows_the_reviewed_ontology(isolated, fixtures, monkeypatch):
+    """Another ontology is loaded on Build; Skip and build on the review of toy_onto builds toy_onto, and the
+    Build page shows toy_onto (not the ontology that was loaded)."""
+    from ontoreview.fixes import FixSession
+    from ontoreview.ui import SESSION
+    _slow_run_task(monkeypatch, delay=1.5)
+    import ontoreview.ui as ui_mod
+    built = []
+    real = ui_mod.run_task
+    monkeypatch.setattr(ui_mod, "run_task", lambda job: built.append(job.source) or real(job))
+    loaded, reviewed = isolated / "pizza.ttl", isolated / "toy_onto.ttl"
+    shutil.copy(fixtures / "pizza.ttl", loaded)
+    shutil.copy(fixtures / "cdi" / "toy_onto.ttl", reviewed)
+    ui_core.Settings(source=str(loaded), output=str(isolated / "site"), oops="off", cdi=False, si=False).save()
+    job = ui_core.Settings(source=str(reviewed), output=str(isolated / "site2"), oops="off", cdi=False, si=False)
+    sess = FixSession(str(reviewed), evaluation={"robot": "off", "oops": "off", "ontocheck": "off",
+                                                  "iri_checks": "off", "cdi": "off", "si": "off"})
+    for x in sess.required_open():                               # the review may require metadata first
+        sess.accept(x.id, values={f.name: f.value or "x" for f in x.fields})
+    e = SESSION.add_review(sess, job)
+    for x in sess.required_open() or []:
+        e["dec"][x.id] = {"status": "accepted"}
+    sess.external = []                                           # no ROBOT/OOPS! run in the background
+    async with user_simulation(root=build_page) as user:
+        await user.open("/issues")
+        await user.should_see(marker="issues-skip", retries=30)
+        if not user.find(marker="issues-skip").elements.pop().enabled:
+            pytest.skip("this ontology needs required metadata accepted first")
+        user.find(marker="issues-skip").click()
+        await user.should_see("Building toy_onto.ttl", retries=40)
+        await user.should_not_see("Building pizza.ttl")
+        for _ in range(100):
+            if built:
+                break
+            await asyncio.sleep(0.1)
+    assert built and Path(built[0]).name == "toy_onto.ttl"

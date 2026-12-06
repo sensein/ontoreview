@@ -32,6 +32,11 @@ _md = MarkdownIt("commonmark", {"html": False, "linkify": False, "typographer": 
 LARGE_INDEX = 120  # kinds with more terms get a searchable list instead of columns
 
 
+def breakable(value):
+    """Escape ``value`` and allow line breaks after "/" (long IRIs and URLs wrap between segments)."""
+    from markupsafe import Markup, escape
+    return Markup(str(escape(value or "")).replace("/", "/<wbr>"))
+
 def markdown(text: str | None, inline: bool = False) -> Markup:
     if not text:
         return Markup("")
@@ -159,6 +164,7 @@ class SiteRenderer:
         env.filters["filesize"] = _filesize
         env.filters["badge"] = lambda k: KIND_BADGES.get(k, k)
         env.filters["tool_anchor"] = tool_anchor
+        env.filters["breakable"] = breakable
         env.filters["prov_when"] = _prov_when
         env.filters["fix_who"] = fix_attribution
         env.globals.update(

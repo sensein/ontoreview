@@ -4,6 +4,11 @@ interoperability (when turned on), then the OOPS! web service. With ``evaluation
 (default) OOPS! complements ROBOT: pitfalls the ROBOT report covers are left out, and the full
 catalogue runs when ROBOT did not. ``"on"`` always runs the full catalogue; ``"off"`` never uploads.
 
+The checkers are independent, so they run at the same time (each mostly waits on Docker, a subprocess or
+the network): ROBOT, the reasoner, IRI checks, OntoCheck and the interoperability run (one task: it runs a
+language model) each in its own thread; OOPS! in "auto" mode waits for ROBOT's result, otherwise it starts
+right away. The reports keep the order above.
+
 The checkers are looked up through their modules so tests can replace them.
 """
 
@@ -21,35 +26,45 @@ log = logging.getLogger(__name__)
 
 def run_evaluations(graph: Graph, config, source: str | None = None,
                     namespace: str | None = None) -> list[ExternalReport]:
+    from concurrent.futures import ThreadPoolExecutor
     ev = config.evaluation
-    out: list[ExternalReport] = []
-    robot_state = "off"
-    if ev.robot != "off":
+
+    def run_robot() -> tuple[list[ExternalReport], str]:
+        if ev.robot == "off":
+            return [], "off"
         r = robot.run_robot(graph, ev.robot_path, ev.robot_profile, image=ev.robot_image)
         if r is None:
-            robot_state = "unavailable"
-            if ev.robot == "on":
-                out.append(unavailable("robot", ev.robot_image))
-        else:
-            out.append(r)
-            robot_state = "ok" if r.error is None else "failed"
-        lc = logical_consistency.check_consistency(graph, ev)
-        if lc is not None:
-            out.append(lc)
-    ir = iri.check_iris(graph, ev, source, namespace)       # SQLite first; network per evaluation.iri_*
-    if ir is not None:
-        out.append(ir)
-    oc = ontocheck.check_ontocheck(graph, ev, source)       # local, in-process (network: declared endpoints)
-    if oc is not None:
-        out.append(oc)
-    # cross-domain and scientific interoperability: one run, on by default; references per cdi_references
-    out += cdi.check_cdi(graph, ev, source, namespace)
-    if ev.oops != "off":
+            return ([unavailable("robot", ev.robot_image)] if ev.robot == "on" else []), "unavailable"
+        return [r], ("ok" if r.error is None else "failed")
+
+    def run_oops(robot_future) -> list[ExternalReport]:
+        if ev.oops == "off":
+            return []
         # auto: complement ROBOT (skip what its report covers); full catalogue when ROBOT did not run
+        robot_state = robot_future.result()[1] if ev.oops == "auto" else "chosen"     # "on": full, no wait
         skip = oops.ROBOT_COVERED if ev.oops == "auto" and robot_state == "ok" else None
         log.info("OOPS! uploads the ontology to oops.linkeddata.es; set evaluation.oops = \"off\" to keep it local.")
-        out.append(oops.run_oops(graph, ev.oops_timeout, ev.oops_endpoint or oops.OOPS_ENDPOINT,
-                                 skip=skip, robot_state=robot_state))
+        return [oops.run_oops(graph, ev.oops_timeout, ev.oops_endpoint or oops.OOPS_ENDPOINT,
+                              skip=skip, robot_state=robot_state)]
+
+    def one(fn, *args) -> list[ExternalReport]:
+        r = fn(*args)
+        return [r] if r is not None else []
+
+    with ThreadPoolExecutor(max_workers=6, thread_name_prefix="ontoreview-check") as pool:
+        f_robot = pool.submit(run_robot)
+        f_lc = pool.submit(one, logical_consistency.check_consistency, graph, ev) if ev.robot != "off" else None
+        f_iri = pool.submit(one, iri.check_iris, graph, ev, source, namespace)   # SQLite first; network per iri_*
+        f_oc = pool.submit(one, ontocheck.check_ontocheck, graph, ev, source)   # in-process (declared endpoints)
+        f_cdi = pool.submit(cdi.check_cdi, graph, ev, source, namespace)       # interoperability: one task
+        f_oops = pool.submit(run_oops, f_robot)
+        out: list[ExternalReport] = []
+        out += f_robot.result()[0]
+        out += f_lc.result() if f_lc is not None else []
+        out += f_iri.result()
+        out += f_oc.result()
+        out += f_cdi.result()
+        out += f_oops.result()
     from .. import netstate, telemetry
 
     for r in out:

@@ -84,6 +84,41 @@ def _keyed(report) -> dict[tuple, str]:
     return {(f.rule, f.subject or f.message): f"{f.rule} {f.message}" for f in report.findings}
 
 
+def _apply_undoable(g: Graph, o: Option) -> tuple[list, list]:
+    """Apply ``o`` to ``g``; return what was really added and removed, so it can be undone exactly."""
+    added, removed = [], []
+    for s, p, x in o.remove:
+        t = (term(s), term(p), term(x))
+        if t in g:
+            g.remove(t)
+            removed.append(t)
+    for s, p, x in o.add:
+        t = (term(s), term(p), term(x))
+        if t not in g:
+            g.add(t)
+            added.append(t)
+    return added, removed
+
+
+def _undo(g: Graph, added: list, removed: list) -> None:
+    for t in added:
+        g.remove(t)
+    for t in removed:
+        g.add(t)
+
+
+def _checks_with(o: Option, g: Graph, full: Graph, loaded, cfg, extract, run_checks):
+    """The built-in findings with option ``o`` applied to ``g`` (and the full graph), then undone."""
+    ch = _apply_undoable(g, o)
+    chf = _apply_undoable(full, o) if full is not g else None
+    try:
+        return run_checks(extract(loaded, cfg), g, cfg)
+    finally:
+        if chf is not None:
+            _undo(full, *chf)
+        _undo(g, *ch)
+
+
 def _diff(before, after) -> tuple[list[str], list[str]]:
     """(fixed, new) finding messages between two reports."""
     b, a = _keyed(before), _keyed(after)
@@ -208,16 +243,27 @@ class FixSession:
         return self._baseline
 
     def precheck(self, suggestions: list[Suggestion] | None = None) -> None:
-        """Test each option on a copy: record findings it would add (shown as a warning)."""
-        before = self.baseline()
-        for s in suggestions or self.suggestions:
-            if not s.options:
-                continue
+        """Test each option on a copy: record findings it would add (shown as a warning).
+
+        One private copy for all options, each applied and then undone (instead of copying the whole graph
+        per option). Sequential on purpose: the result must be the same on every run."""
+        todo = [s for s in (suggestions or self.suggestions) if s.options]
+        before = _keyed(self.baseline())
+        afters = iter(self._precheck_sequential([o for s in todo for o in s.options]))
+        for s in todo:
             s.checked = {"options": []}
-            for o in s.options:
-                after, _ = self._findings_after([o])
-                fixed, new = _diff(before, after)
-                s.checked["options"].append({"fixed": fixed, "new_findings": new})
+            for _ in s.options:
+                a = next(afters)
+                s.checked["options"].append({"fixed": sorted(before[k] for k in before.keys() - a.keys()),
+                                             "new_findings": sorted(a[k] for k in a.keys() - before.keys())})
+
+    def _precheck_sequential(self, options: list[Option]) -> list[dict]:
+        g, full = self._copy()                      # one private copy: the review may read self.graph meanwhile
+        loaded = dataclasses.replace(self.loaded, graph=g, full_graph=full)
+        out = []
+        for o in options:
+            out.append(_keyed(_checks_with(o, g, full, loaded, self.cfg, self._extract, self._run_checks)))
+        return out
 
     # ------------------------------------------------------------ decisions
     def accept(self, sid: str, option: int = 0, values: dict | None = None, text: str | None = None,

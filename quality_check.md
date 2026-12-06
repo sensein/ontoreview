@@ -1,6 +1,6 @@
 # Quality checks in OntoReview
 
-This page lists every quality check OntoReview runs, the order they run in, and how to configure them.
+This page lists every quality check OntoReview runs, how they run, and how to configure them.
 
 ## When checks run
 
@@ -13,6 +13,8 @@ Markdown and MyST exports, and **Compare versions**, don't run quality checks.
 
 ## Order
 
+After parsing, the checks run **at the same time**: they only read the ontology, and most of them wait on Docker, a subprocess or the network. The built-in rules, ROBOT, the reasoner, the IRI checks and OntoCheck each run in their own thread, and the interoperability scores (which use a language model) run as one further task. Only OOPS! waits: in its default mode it needs ROBOT's result to skip what ROBOT covers. The reports are always put together in the order below, so running them together changes how long a check takes, not its result.
+
 1. **Parse and extract** the ontology. This is not a check itself; every rule works on its output.
 2. **Built-in rules** OR001 → OR029, in ID order, then any rules added by plugins.
 3. **ROBOT report**, using a local `robot` command or the `obolibrary/robot` Docker image.
@@ -24,7 +26,7 @@ Markdown and MyST exports, and **Compare versions**, don't run quality checks.
 
 Counts are per affected element: a ROBOT rule that flags two terms counts as two findings, like the built-in rules, which report one finding per term. Overall totals (the `ontoreview check` summary line, the app's tiles and the JSON `totals`) include every checker. The JSON `summary` field and the docs' "OntoReview checks" line count the built-in rules only.
 
-Results are not shown in run order. Built-in findings are sorted by severity (errors, then warnings, then info), then by rule ID and term. ROBOT, logical-consistency and OOPS! results appear as their own sections of the quality report. In the app's Issues table, all of them are merged and sorted by severity.
+Results are not shown in the order the checks finish. Built-in findings are sorted by severity (errors, then warnings, then info), then by rule ID and term. ROBOT, logical-consistency and OOPS! results appear as their own sections of the quality report. In the app's Issues table, all of them are merged and sorted by severity.
 
 ## Built-in rules
 
@@ -72,6 +74,19 @@ Results are not shown in run order. Built-in findings are sorted by severity (er
 |---|---|---|---|
 | OR019 | info | Inconsistent naming convention | classes are UpperCamelCase and properties lowerCamelCase (OOPS! P22); deprecated terms are skipped |
 | OR027 | info | Term outside the ontology namespace | lists declared terms in other namespaces (they are documented as external) |
+| OR029 | info | Possible re-definition of a standard term | a class or property has the same label or name as a term of a widely reused vocabulary (see below) |
+
+### Missed reuse (OR029)
+
+Each class and property defined in the ontology is looked up by label and by local name:
+
+- in the **term database**: 101 bundled vocabularies (W3C/DCMI metadata, Schema.org, DBpedia, upper-level ontologies, units, biomedical, neuroscience, privacy and cultural-heritage vocabularies; the list, sources, versions and checksums are in [default_term_database.md](default_term_database.md)), plus everything in your cache (vocabularies you added, terms verified by the IRI checks, and the large OBO vocabularies NCBITaxon, PR, ChEBI and NCIT once downloaded);
+- when the network is allowed, in **OLS and BioPortal** (exact label search; BioPortal needs `BIOPORTAL_API_KEY`), so terms of any ontology they index are found too. Searches run in parallel (8 at a time, with progress in the build log), are cached for `iri_cache_days`, and a run spends at most `reuse_budget` seconds on them;
+- in **Wikidata**, only as an extra `skos:exactMatch` link offered when a vocabulary term was found. Almost every label has a Wikidata item, so a Wikidata match alone is never reported.
+
+Deprecated terms are never suggested, a term already linked to the candidate (equivalence, subclass/subproperty, SKOS mapping) is not reported, and a candidate of another kind (a class named like a standard property) is reported as a kind mismatch. With `reuse_online = false` or `--offline`, only the term database is used and the result is the same on every run.
+
+The suggested fix links your term to the standard one (equivalent class/property, or subproperty for annotation properties), or replaces your IRI with the standard one everywhere (breaking), and optionally adds the Wikidata link. It uses the candidates the check found, without searching again.
 
 ## Competency questions
 
@@ -116,11 +131,11 @@ External terms are found in class and property positions: predicates, `rdf:type`
 
 Lookup order:
 
-1. **Local SQLite:** the read-only bundle (10 W3C vocabularies, 739 terms: PROV-O, SOSA, SSN, OWL-Time, SKOS, ORG, DCAT, DQV, ODRL, RDF Data Cube), then your writable cache.
+1. **Local SQLite:** the read-only bundle (98 of 101 catalogued vocabularies, about 290,000 terms: metadata and web vocabularies such as PROV-O, DCAT, Dublin Core, FOAF and Schema.org, upper-level ontologies, units, biomedical, neuroscience, privacy and cultural-heritage vocabularies; list and provenance in [default_term_database.md](default_term_database.md)) and your writable cache (vocabularies you added or updated, and the large OBO vocabularies once downloaded). Of a cached and a bundled copy of the same vocabulary, the newer one is used.
 2. **OLS**, then **BioPortal** (needs `BIOPORTAL_API_KEY`). Exact IRI matches only.
 3. **Direct RDF download.** Catalogued vocabularies use the catalog's download URL; other terms are dereferenced.
 
-The ontology is parsed, every IRI is validated against the RFC 3987 grammar, and the ontology's identity and resolvability are checked. External class and property references are then resolved in order: the read-only bundled snapshot and the user cache (refreshed when older than the expiry, otherwise used but flagged as stale), OLS/BioPortal, and finally a direct RDF download. Each verified term records the exact release it was checked against (version IRI or version, SHA-256, source and retrieval time), and a different imported release is reported. Results go to the report and the run log, and a frozen copy of the releases used is written into the documentation, so the published provenance does not change when the cache later expires or is refreshed.
+The ontology is parsed, every IRI is validated against the RFC 3987 grammar, and the ontology's identity and resolvability are checked. External class and property references are then resolved in order: the read-only bundled snapshot and the user cache, the newer copy first (refreshed when older than the expiry, otherwise used but flagged as stale), OLS/BioPortal, and finally a direct RDF download. Each verified term records the exact release it was checked against (version IRI or version, SHA-256, source and retrieval time), and a different imported release is reported. Results go to the report and the run log, and a frozen copy of the releases used is written into the documentation, so the published provenance does not change when the cache later expires or is refreshed.
 
 ```mermaid
 flowchart TD
@@ -128,7 +143,7 @@ flowchart TD
         direction LR
         F["Ontology file<br/>Turtle, RDF/XML, N-Triples,<br/>JSON-LD or LinkML"]
         CFG["Settings<br/>own namespaces, offline, time budget,<br/>timeouts, cache expiry (30 days)"]
-        BUN[("Bundled SQLite (read-only)<br/>10 W3C vocabularies, 739 terms<br/>+ catalog of 30 ontologies")]
+        BUN[("Bundled SQLite (read-only)<br/>98 of 101 catalogued vocabularies,<br/>about 290,000 terms")]
     end
 
     F --> IN["Ontology graph"]
@@ -278,6 +293,11 @@ iri_resolve = true        # check that the ontology IRI resolves
 iri_local_namespaces = [] # extra namespaces owned by this ontology
 iri_budget = 120          # seconds of network lookups per run
 iri_cache_days = 30       # refresh cached / bundled entries older than this (0 = never)
+reuse_online = true       # OR029: also search OLS / BioPortal by label (false = term database only)
+reuse_wikidata = true     # OR029: offer a Wikidata skos:exactMatch link next to a vocabulary match
+reuse_budget = 60         # seconds of OR029 online searches per run
+term_db_auto_update = false # app: also refresh outdated vocabularies in the background
+term_db_large = false       # opt-in: app downloads NCBITaxon, PR, ChEBI, NCIT (about 3 GB on disk) by itself
 ```
 
 In the app, use **Settings › Quality checks** for ROBOT (Docker or a local `robot`), the reasoner (**Logical consistency** card), **IRI checks**, **OntoCheck**, the OOPS! service and when a check run fails.
@@ -292,7 +312,13 @@ ontoreview check my-ontology.ttl --reasoner elk            # faster consistency 
 ontoreview check my-ontology.ttl --no-ontocheck            # skip the OntoCheck metrics
 ontoreview check my-ontology.ttl --offline                 # IRI checks from SQLite only
 ontoreview terms add https://www.w3.org/ns/dcat3.ttl       # add a vocabulary to the term database
+ontoreview terms catalog                                   # catalogued vocabularies and their sources
+ontoreview terms download --large                          # NCBITaxon, PR, ChEBI, NCIT into the cache
+ontoreview terms refresh --stale                           # fetch vocabularies older than 30 days again
+ontoreview terms prune                                     # remove cached copies the newer bundle replaces
 ```
+
+The term database ships with the package (xz-compressed, unpacked once into the cache folder on first use). The large vocabularies (about 3 GB) are downloaded only when you click **Download** on **Term database › Updates** (or run `ontoreview terms download --large`); set `term_db_large = true` to have the app fetch them by itself. To get newer releases, open **Term database › Updates** and click **Check for updates**: each vocabulary's source is asked whether it changed (ETag / Last-Modified), and **Update** fetches the changed ones into the cache, where they take precedence over the bundled copy (`ontoreview terms update` does the same; `term_db_auto_update = true` also does it in the background). A source that cannot be reached keeps the snapshot it had, so a moved or unavailable server never removes a vocabulary. Set `ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1` to turn the background work off.
 
 `--fail-on` accepts `error`, `warning`, `info` or `never`.
 

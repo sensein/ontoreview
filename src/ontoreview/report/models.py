@@ -197,7 +197,7 @@ class Report:
         from ..fixes.external import INTEROP, MAP, SAME_ISSUE
         same = {**SAME_ISSUE, **MAP}
         titles = {r.id: r.title for r in self.rules_run}
-        groups: dict[str, dict] = {}
+        groups: dict[str, dict] = {}  # the issues: key eta -> I_eta (elements Z, checkers K, severity v)
 
         def add(key: str, title: str, sev: str, elems, by: str, anchor: str) -> None:
             g = groups.setdefault(key, {"key": key, "title": title, "severity": sev, "elements": [],
@@ -211,21 +211,22 @@ class Report:
                 g["found_by"].append(by)
                 g["anchors"].append(anchor)
 
-        for f in self.findings:
+        for f in self.findings:  # built-in findings: key(f, z) = {b}, so each builds I_b (and Z(I_b))
             add(f.rule, f.title, f.severity, [f.subject], "OntoReview", "quality-builtin")
         for ext in self.external:
             if ext.tool in INTEROP or ext.error:
                 continue
             for it in ext.items:
-                targets = same.get((ext.tool, it.code)) or ()
-                if not targets:
+                targets = same.get((ext.tool, it.code)) or ()  # pi(chi, q): the built-in rules b it matches
+                if not targets:                        # pi(chi, q) is empty: the issue (chi, q)
                     add(f"{ext.tool}:{it.code}", it.name, it.severity, it.affected, ext.tool, tool_anchor(ext.tool))
                     continue
-                if len(targets) == 1:
+                if len(targets) == 1:                  # key(f, z) = {b}
                     add(targets[0], titles.get(targets[0], it.name), it.severity, it.affected, ext.tool,
                         tool_anchor(ext.tool))
                     continue
-                # "domain or range", "label or definition": each element goes to the issue it already has
+                # "domain or range", "label or definition": each element z goes to the issues b with z in Z(I_b),
+                # else to b_1 (the first target)
                 for e in it.affected or [None]:
                     hit = [k for k in targets if k in groups and e in groups[k]["elements"]] or list(targets[:1])
                     for key in hit:

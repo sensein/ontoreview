@@ -6,6 +6,7 @@ IRI syntax is validated against the full RFC 3987 grammar (:mod:`.rfc3987`).
 
 from __future__ import annotations
 
+import re
 from urllib.parse import urlsplit
 
 from rdflib import Graph, URIRef
@@ -42,6 +43,7 @@ def fetch(url: str, timeout: float, max_bytes: int) -> tuple[dict, bytes | None]
                           timeout=(min(timeout, 10), timeout), stream=True) as response:
             result.update(http_status=response.status_code, final_url=response.url,
                           content_type=response.headers.get("Content-Type", ""),
+                          etag=response.headers.get("ETag"), last_modified=response.headers.get("Last-Modified"),
                           redirects=[{"url": r.url, "status": r.status_code, "location": r.headers.get("Location")}
                                      for r in response.history])
             response.raise_for_status()
@@ -62,12 +64,35 @@ def fetch(url: str, timeout: float, max_bytes: int) -> tuple[dict, bytes | None]
                 "network_error": False}, None
 
 
+_DOCTYPE = re.compile(rb"<!DOCTYPE[^\[>]*(\[(?P<subset>.*?)\])?\s*>", re.S | re.I)
+_ENTITY = re.compile(rb'<!ENTITY\s+(?P<name>[A-Za-z_][\w.-]*)\s+(?P<q>["\'])(?P<value>.*?)(?P=q)\s*>', re.S)
+MAX_ENTITIES = 200
+
+
+def expand_internal_entities(data: bytes) -> bytes:
+    """Expand *internal* string entities (``<!ENTITY owl "http://…#">``, common in OWL RDF/XML) and drop
+    the DOCTYPE. External entities (SYSTEM / PUBLIC), parameter entities and nested references are
+    refused, so no file or URL is ever read and nothing can expand exponentially."""
+    m = _DOCTYPE.search(data)
+    if not m:
+        raise ValueError("XML DTD/entity declarations are not supported")
+    subset = m.group("subset") or b""
+    rest = _ENTITY.sub(b"", subset)
+    if re.search(rb"<!(ENTITY|ELEMENT|ATTLIST|NOTATION)|SYSTEM|PUBLIC|%", rest + m.group(0).split(b"[")[0]):
+        raise ValueError("XML DTD with external or parameter entities is not supported")
+    entities = {e.group("name"): e.group("value") for e in _ENTITY.finditer(subset)}
+    if len(entities) > MAX_ENTITIES or any(b"&" in v or b"%" in v for v in entities.values()):
+        raise ValueError("XML DTD entities are too many or nested")
+    body = data[:m.start()] + data[m.end():]
+    return re.sub(rb"&([A-Za-z_][\w.-]*);", lambda r: entities.get(r.group(1), r.group(0)), body)
+
+
 def parse_rdf(data: bytes, base: str, content_type: str) -> tuple[Graph, str]:
     """Parse Turtle, RDF/XML or N-Triples. Rejects HTML pages and XML DTD/entity declarations."""
     if b"<!DOCTYPE" in data.upper() or b"<!ENTITY" in data.upper():
         if data.lstrip().lower().startswith((b"<!doctype html", b"<html")):
             raise ValueError("HTML landing page returned instead of RDF")
-        raise ValueError("XML DTD/entity declarations are not supported")
+        data = expand_internal_entities(data)
     if "html" in content_type.lower() or data.lstrip().lower().startswith((b"<!doctype html", b"<html")):
         raise ValueError("HTML landing page returned instead of RDF")
     formats = ["xml", "turtle", "nt"] if ("xml" in content_type or data.lstrip().startswith(b"<")) else ["turtle", "xml", "nt"]

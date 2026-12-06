@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "ontoreview"
-version = "1.0.9"
+version = "1.0.10"
 description = "OntoReview is an ontology quality assessment, AI-assisted repair, and documentation tool for OWL, RDFS, SKOS, and LinkML, supporting cross-domain and scientific interoperability evaluation."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -30,7 +30,7 @@ dependencies = [
   "OntoCheck>=0.1.3,<0.2",
   "requests>=2.32,<3",   # quality metrics (CC BY 4.0, SDLE / CWRU); <0.2: its analysis helpers are used directly
   "tomli>=2.0; python_version < '3.11'",
-  "posthog>=8,<9",
+  "posthog>=8.13,<9",
 ]
 
 [project.optional-dependencies]

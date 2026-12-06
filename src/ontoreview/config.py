@@ -155,6 +155,17 @@ class EvaluationConfig(BaseModel):
     iri_budget: float = Field(120, description="Total seconds for network lookups per run")
     iri_cache_days: float = Field(30, description="Cached and bundled entries older than this are refreshed "
                                                   "when online (stale ones are flagged); 0 = never expire")
+    reuse_online: bool = Field(True, description="Missed reuse (OR029): also search OLS / BioPortal by label when "
+                                                 "the network is allowed; off = term database only (deterministic)")
+    reuse_wikidata: bool = Field(True, description="Missed reuse (OR029): also look the label up in Wikidata and offer "
+                                                   "a skos:exactMatch link (never a finding on its own)")
+    reuse_budget: float = Field(60, description="Total seconds for OR029's online label searches per run "
+                                                "(searches are cached for iri_cache_days)")
+    term_db_auto_update: bool = Field(False, description="In the app, also refresh outdated vocabularies in the "
+                                                         "background (otherwise: Term database › Check for updates)")
+    term_db_large: bool = Field(False, description="Opt-in: the app downloads the large OBO vocabularies (NCBITaxon, "
+                                                   "PR, ChEBI, NCIT; about 3 GB on disk) in the background when they "
+                                                   "are missing. Off: only Term database > Updates > Download")
 
     cdi: Literal["on", "off"] = Field("on", description="Cross-domain interoperability score: alignment with "
                                                          "reference ontologies from other domains and generality "

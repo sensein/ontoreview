@@ -836,6 +836,13 @@ if __name__ == "__main__":  # pragma: no cover
     app()
 
 
+def _print_json(data) -> None:
+    """JSON on stdout (dates and paths as strings), for scripts and other sites."""
+    import json
+    import sys
+    sys.stdout.write(json.dumps(data, indent=2, ensure_ascii=False, default=str) + "\n")
+
+
 # ------------------------------------------------------------------ term database (IRI checks)
 terms_app = typer.Typer(help="The SQLite term database used by the IRI checks: list, search, add, runs.",
                         no_args_is_help=True)
@@ -843,10 +850,13 @@ app.add_typer(terms_app, name="terms", rich_help_panel=ADVANCED)
 
 
 @terms_app.command("list")
-def terms_list() -> None:
+def terms_list(as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """List stored ontologies, vocabularies and schemas (bundled and cached)."""
     from .quality_checks import iri
 
+    if as_json:
+        _print_json(iri.list_groups())
+        return
     table = Table("ontology / vocabulary / schema", "terms", "stored", "retrieved", "iri")
     for g in iri.list_groups():
         table.add_row(_rich_escape(g["title"]), f"{g['terms']:,}", g["where"], g["fetched_at"][:10],
@@ -857,11 +867,14 @@ def terms_list() -> None:
 
 @terms_app.command("search")
 def terms_search(query: str = typer.Argument(..., help="Part of an IRI or label."),
-                 limit: int = typer.Option(50, "--limit", "-n")) -> None:
+                 limit: int = typer.Option(50, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
     """Find terms by IRI or label."""
     from .quality_checks import iri
 
     rows = iri.search_terms(query, limit=limit)
+    if as_json:
+        _print_json(rows)
+        return
     table = Table("label", "iri", "type", "ontology / vocabulary")
     for r in rows:
         table.add_row(_rich_escape(", ".join(r["labels"][:1])), _rich_escape(r["iri"]),
@@ -883,6 +896,89 @@ def terms_add(source: str = typer.Argument(..., help="An ontology URL or a local
         err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
         raise typer.Exit(1) from e
     console.print(f"[green]✓[/] {_rich_escape(res['key'])}: {res['terms']:,} terms from {_rich_escape(res['source_url'])}")
+
+
+@terms_app.command("download")
+def terms_download(ids: list[str] = typer.Argument(None, help="Catalog ids (see `terms catalog`)."),
+                   large: bool = typer.Option(False, "--large", help="The large OBO vocabularies: NCBITaxon, PR, "
+                                                                     "ChEBI, NCIT (about 3 GB on disk; 3.7 million terms)."),
+                   timeout: float = typer.Option(600, "--timeout", help="Seconds per download.")) -> None:
+    """Download catalogued vocabularies into the writable database (with provenance).
+
+    In the app: Term database > Updates > Download."""
+    from .quality_checks import iri
+
+    if not ids and not large:
+        console.print("Give catalog ids or --large.")
+        raise typer.Exit(2)
+    try:
+        res = iri.download_vocabularies(ids or None, large=large, timeout=timeout,
+                                        progress=lambda e: console.print(f"[dim]{_rich_escape(e['id'])}…[/]"))
+    except ValueError as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
+    for r in res:
+        if r["ok"]:
+            console.print(f"[green]✓[/] {r['id']}: {r['terms']:,} terms" + (f" ({_rich_escape(str(r['version']))})"
+                                                                           if r.get("version") else ""))
+        else:
+            err.print(f"[yellow]✗[/] {r['id']}: {_rich_escape(r['error'])}")
+    if not all(r["ok"] for r in res):
+        raise typer.Exit(1)
+
+
+@terms_app.command("update")
+def terms_update(check_only: bool = typer.Option(False, "--check", help="Only report which vocabularies changed."),
+                 include_unknown: bool = typer.Option(False, "--all", help="Also fetch vocabularies whose server "
+                                                                           "cannot tell whether they changed."),
+                 as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
+    """Check every stored vocabulary's source for changes (ETag / Last-Modified) and fetch the changed ones.
+
+    A source that fails keeps the snapshot it had."""
+    from .quality_checks import iri
+    from .quality_checks.iri import maintenance as mt
+
+    db = iri.default_cache_path()
+    res = mt.check_updates(db)
+    if as_json:
+        todo = [r["id"] for r in res if r["status"] == "changed" or (include_unknown and r["status"] == "unknown")]
+        out = mt.update_vocabularies(db, todo) if todo and not check_only else []
+        _print_json({"checked": res, "updated": out})
+        return
+    table = Table("id", "status", "stored", "version")
+    for r in res:
+        table.add_row(r["id"], {"changed": "[yellow]changed[/]", "unknown": "[dim]cannot tell[/]"}.get(r["status"], "up to date"),
+                      r["where"], _rich_escape(r["version"] or ""))
+    console.print(table)
+    todo = [r["id"] for r in res if r["status"] == "changed" or (include_unknown and r["status"] == "unknown")]
+    if check_only or not todo:
+        console.print(f"{sum(r['status'] == 'changed' for r in res)} changed, "
+                      f"{sum(r['status'] == 'unknown' for r in res)} cannot tell."
+                      + ("" if check_only or todo else " Nothing to update."))
+        return
+    out = mt.update_vocabularies(db, todo, progress=lambda e: console.print(f"[dim]{_rich_escape(e['id'])}…[/]"))
+    for r in out:
+        if r["ok"]:
+            console.print(f"[green]✓[/] {r['id']}: {r['terms']:,} terms" + (" (changed)" if r["changed"] else " (unchanged)"))
+        else:
+            err.print(f"[yellow]✗[/] {r['id']}: {_rich_escape(r['error'])} (kept the stored snapshot)")
+    if not all(r["ok"] for r in out):
+        raise typer.Exit(1)
+
+
+@terms_app.command("catalog")
+def terms_catalog(as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
+    """Catalogued vocabularies: id, placement (core = bundled, large = optional download) and source."""
+    from .quality_checks import iri
+
+    if as_json:
+        _print_json(iri.load_catalog())
+        return
+    table = Table("id", "name", "placement", "format", "download")
+    for e in sorted(iri.load_catalog(), key=lambda e: (e.get("placement", ""), e["id"])):
+        table.add_row(e["id"], _rich_escape(e.get("name", "")), e.get("placement", ""), e.get("format", "rdf"),
+                      _rich_escape(e.get("download_url") or (f"BioPortal {e['bioportal']}" if e.get("bioportal") else "")))
+    console.print(table)
 
 
 @terms_app.command("refresh")
@@ -910,11 +1006,46 @@ def terms_refresh(key: str | None = typer.Argument(None, help="Vocabulary key (s
         raise typer.Exit(1)
 
 
+@terms_app.command("remove")
+def terms_remove(key: str = typer.Argument(..., help="Vocabulary key (see `terms list`).")) -> None:
+    """Remove a vocabulary from the writable database (bundled snapshots cannot be removed)."""
+    from . import terms
+
+    if not terms.remove(key):
+        err.print(f"[yellow]Not in the writable database:[/] {_rich_escape(key)}")
+        raise typer.Exit(1)
+    console.print(f"[green]✓[/] removed {_rich_escape(key)}")
+
+
+@terms_app.command("prune")
+def terms_prune() -> None:
+    """Remove cached copies that a newer bundled copy replaces (left by earlier versions; never used)."""
+    from . import terms
+
+    gone = terms.prune()
+    console.print(f"[green]✓[/] removed {len(gone)} outdated cop{'y' if len(gone) == 1 else 'ies'}"
+                  + (f": {_rich_escape(', '.join(gone))}" if gone else ""))
+
+
 @terms_app.command("runs")
-def terms_runs(limit: int = typer.Option(20, "--limit", "-n")) -> None:
-    """Recent IRI-check runs recorded in the database."""
+def terms_runs(limit: int = typer.Option(20, "--limit", "-n"),
+               cdi: bool = typer.Option(False, "--cdi", help="Cross-domain interoperability runs instead.")) -> None:
+    """Recent IRI-check runs (or, with --cdi, interoperability runs) recorded in the database."""
     from .quality_checks import iri
 
+    if cdi:
+        table = Table("#", "started", "ontology", "scores", "references")
+        for r in iri.recent_cdi_runs(limit=limit):
+            sm = r.get("summary") or {}
+
+            def f(x):
+                return "–" if x is None else f"{x:.2f}"
+            table.add_row(str(r["id"]), (r["started_at"] or "")[:19].replace("T", " "),
+                          _rich_escape(Path(r.get("source") or "").name or (r.get("ontology_iri") or "")),
+                          f"CDI {f(sm.get('cdi'))} · Align {f(sm.get('align'))} · Gen {f(sm.get('gen'))}" if sm else
+                          "unfinished", str(len(sm.get("reference_ontologies") or [])))
+        console.print(table)
+        return
     table = Table("#", "started", "ontology", "external terms", "result")
     for r in iri.recent_runs(limit=limit):
         sm = r.get("summary") or {}
@@ -923,6 +1054,141 @@ def terms_runs(limit: int = typer.Option(20, "--limit", "-n")) -> None:
                       str(sm.get("external_terms", "")),
                       ", ".join(f"{v} {k}" for k, v in sorted((sm.get("statuses") or {}).items())))
     console.print(table)
+
+
+# ---------------------------------------------------------------- references, creators, deploy, history
+refs_app = typer.Typer(help="Find reference ontologies for the interoperability checks in OLS or BioPortal.",
+                       no_args_is_help=True)
+app.add_typer(refs_app, name="references", rich_help_panel=ADVANCED)
+
+
+@refs_app.command("search")
+def references_search(query: str = typer.Argument(..., help="Part of an ontology id, title or description."),
+                      repository: str = typer.Option("ols", "--repository", "-r", help="ols or bioportal "
+                                                     "(BioPortal needs BIOPORTAL_API_KEY)."),
+                      limit: int = typer.Option(15, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
+    """Reference ontologies matching QUERY; use the spec (e.g. ols:envo) with `check --cdi`."""
+    from .api import find_references
+
+    if as_json:
+        _print_json(find_references(query, repository, limit=limit))
+        return
+    table = Table("spec", "title", "description")
+    for r in find_references(query, repository, limit=limit):
+        table.add_row(r["spec"], _rich_escape(r["title"]), _rich_escape(r["description"][:90]))
+    console.print(table)
+
+
+creators_app = typer.Typer(help="Look up creators' ORCID iDs (as the app's creator form does).", no_args_is_help=True)
+app.add_typer(creators_app, name="creators", rich_help_panel=ADVANCED)
+
+
+@creators_app.command("search")
+def creators_search(name: str = typer.Argument(..., help="A person's name."),
+                    limit: int = typer.Option(5, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
+    """ORCID records for NAME: name, ORCID iD and institution."""
+    from .api import find_creators
+
+    hits = find_creators(name, limit=limit)
+    if as_json:
+        _print_json(hits)
+        return
+    table = Table(*(hits[0].keys() if hits else ["name", "orcid"]))
+    for h in hits:
+        table.add_row(*(_rich_escape(str(v if not isinstance(v, list) else ", ".join(map(str, v)))) for v in h.values()))
+    console.print(table if hits else "No ORCID records found.")
+
+
+@app.command(rich_help_panel=ADVANCED)
+def deploy(site: Path = typer.Argument(..., help="A website build (the folder with index.html)."),
+           remote: str = typer.Argument(..., help="GitHub repository, e.g. https://github.com/me/onto or me/onto."),
+           branch: str = typer.Option("main", "--branch", "-b"),
+           message: str | None = typer.Option(None, "--message", "-m", help="Commit message."),
+           create: bool = typer.Option(False, "--create", help="Create the repository if missing (needs a token)."),
+           private: bool = typer.Option(False, "--private", help="With --create: a private repository."),
+           no_pages: bool = typer.Option(False, "--no-pages", help="Do not switch on GitHub Pages.")) -> None:
+    """Publish a website with GitHub Pages (as the app's Deploy button). Uses your git login, or GITHUB_TOKEN."""
+    from .api import deploy as do_deploy
+    from .publish.github import DeployError
+
+    try:
+        res = do_deploy(site, remote, branch, message=message, create=create, private=private,
+                        enable_pages=not no_pages)
+    except (DeployError, ValueError) as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(1) from e
+    console.print(f"[green]✓[/] {'pushed' if res['changed'] else 'already up to date'}: {res['repo_url']} "
+                  f"({res['branch']}{', ' + res['commit'][:8] if res['commit'] else ''})")
+    console.print(f"Website: {res['pages_url']}")
+    for n in res["notes"]:
+        console.print(f"[dim]{_rich_escape(n)}[/]")
+
+
+history_app = typer.Typer(help="The app's run history: list, show, re-run and export runs.", no_args_is_help=True)
+app.add_typer(history_app, name="history", rich_help_panel=ADVANCED)
+
+
+@history_app.command("list")
+def history_list(task: str = typer.Option("all", "--task", "-t", help="site, single, markdown, myst, check, "
+                                                                      "interop, diff or all."),
+                 text: str = typer.Option("", "--search", "-s", help="Part of the source or output."),
+                 limit: int = typer.Option(30, "--limit", "-n"), as_json: bool = typer.Option(False, "--json", help="Machine-readable JSON (for scripts and other sites).")) -> None:
+    """Recorded runs, newest first."""
+    from datetime import datetime
+
+    from . import history
+
+    if as_json:
+        _print_json(history.runs(task, text, limit))
+        return
+    table = Table("id", "when", "task", "source", "result", "output")
+    for r in history.runs(task, text, limit):
+        res = r["failed"] and "[red]failed[/]" or (f"{r['ok']}/{r['total']} ok, {r['errors']} errors" if r["total"]
+                                                    else r["summary"] or "")
+        table.add_row(r["id"], datetime.fromtimestamp(r["when"]).strftime("%Y-%m-%d %H:%M"), r["task"],
+                      _rich_escape(Path(r["source"]).name or r["source"]), res, _rich_escape(r["output"]))
+    console.print(table)
+
+
+@history_app.command("show")
+def history_show(run_id: str = typer.Argument(..., help="Run id (or a unique prefix).")) -> None:
+    """One run with all its settings (JSON)."""
+    import json
+
+    from . import history
+
+    try:
+        console.print_json(json.dumps(history.get(run_id), default=str))
+    except KeyError as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
+
+
+@history_app.command("rerun")
+def history_rerun(run_id: str = typer.Argument(..., help="Run id (or a unique prefix)."),
+                  output: str | None = typer.Option(None, "--output", "-o", help="Write somewhere else.")) -> None:
+    """Run a recorded run again with the same settings, and record it."""
+    from . import history
+
+    try:
+        new = history.rerun(run_id, **({"output": output} if output else {}))
+    except KeyError as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
+    console.print(f"[green]✓[/] run {new['id']}: {new['ok']}/{new['total']} ok → {_rich_escape(new['output'])}")
+
+
+@history_app.command("export")
+def history_export(run_id: str = typer.Argument(..., help="Run id (or a unique prefix)."),
+                   dest: Path | None = typer.Option(None, "--to", help="Folder for the .zip.")) -> None:
+    """A run's output as one file (a folder output becomes a .zip)."""
+    from . import history
+
+    try:
+        console.print(str(history.export(run_id, dest)))
+    except (KeyError, FileNotFoundError) as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
 
 
 # ---------------------------------------------------------------- fixes
