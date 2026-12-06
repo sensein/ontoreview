@@ -442,3 +442,13 @@ def test_a_worker_does_not_skip_its_own_queued_items(monkeypatch, tmp_path):
     out = maintenance.update_vocabularies(db, ["v"])
     assert out[0]["ok"] and not out[0].get("skipped")
     maintenance.PROGRESS.clear()
+
+
+def test_large_vocabularies_are_opt_in(monkeypatch):
+    from ontoreview.config import Config
+    ev = Config().evaluation
+    assert ev.term_db_large is False and ev.term_db_auto_update is False
+    monkeypatch.delenv("ONTOREVIEW_NO_TERM_DB_MAINTENANCE", raising=False)
+    monkeypatch.setattr(maintenance, "_started", False)
+    monkeypatch.setattr(maintenance, "start_worker", lambda *a, **k: pytest.fail("downloaded without being asked"))
+    assert maintenance.start_background(ev) is None

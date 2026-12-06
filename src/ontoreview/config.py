@@ -163,8 +163,9 @@ class EvaluationConfig(BaseModel):
                                                 "(searches are cached for iri_cache_days)")
     term_db_auto_update: bool = Field(False, description="In the app, also refresh outdated vocabularies in the "
                                                          "background (otherwise: Term database › Check for updates)")
-    term_db_large: bool = Field(True, description="In the app, download the large OBO vocabularies (NCBITaxon, PR, "
-                                                  "ChEBI, NCIT; about 3 GB on disk) into the cache in the background")
+    term_db_large: bool = Field(False, description="Opt-in: the app downloads the large OBO vocabularies (NCBITaxon, "
+                                                   "PR, ChEBI, NCIT; about 3 GB on disk) in the background when they "
+                                                   "are missing. Off: only Term database > Updates > Download")
 
     cdi: Literal["on", "off"] = Field("on", description="Cross-domain interoperability score: alignment with "
                                                          "reference ontologies from other domains and generality "

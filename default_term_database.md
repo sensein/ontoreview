@@ -15,7 +15,7 @@ the cache folder). The catalog is `src/ontoreview/data/iri/ontologies.json`; `on
 | Placement | Meaning |
 |---|---|
 | **Core** (bundled) | Ships with the package; available offline on every install |
-| **Large** (download) | Not bundled (about 3 GB on disk; 3.7 million terms). The app downloads them into the user's cache in the background on first launch; `ontoreview terms download --large` does it on demand |
+| **Large** (download) | Not bundled (about 3 GB on disk; 3.7 million terms). Downloaded only when asked: **Download** on Term database › Updates (in the background, with progress and cancel), `ontoreview terms download --large`, or `ontoreview.terms.download(large=True)`. `term_db_large = true` makes the app fetch them automatically |
 | **Online** | Not stored; found by OR029's online label search (OLS; BioPortal with a key) |
 
 Only each vocabulary's own terms are stored (its namespace, plus listed extra namespaces): terms it

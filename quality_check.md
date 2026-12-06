@@ -295,7 +295,7 @@ reuse_online = true       # OR029: also search OLS / BioPortal by label (false =
 reuse_wikidata = true     # OR029: offer a Wikidata skos:exactMatch link next to a vocabulary match
 reuse_budget = 60         # seconds of OR029 online searches per run
 term_db_auto_update = false # app: also refresh outdated vocabularies in the background
-term_db_large = true        # app: download NCBITaxon, PR, ChEBI, NCIT (about 3 GB on disk) in the background
+term_db_large = false       # opt-in: app downloads NCBITaxon, PR, ChEBI, NCIT (about 3 GB on disk) by itself
 ```
 
 In the app, use **Settings › Quality checks** for ROBOT (Docker or a local `robot`), the reasoner (**Logical consistency** card), **IRI checks**, **OntoCheck**, the OOPS! service and when a check run fails.
@@ -315,7 +315,7 @@ ontoreview terms download --large                          # NCBITaxon, PR, ChEB
 ontoreview terms refresh --stale                           # fetch vocabularies older than 30 days again
 ```
 
-The term database ships with the package (xz-compressed, unpacked once into the cache folder on first use). The app downloads the large vocabularies on its first launch, in the background. To get newer releases, open **Term database › Updates** and click **Check for updates**: each vocabulary's source is asked whether it changed (ETag / Last-Modified), and **Update** fetches the changed ones into the cache, where they take precedence over the bundled copy (`ontoreview terms update` does the same; `term_db_auto_update = true` also does it in the background). A source that cannot be reached keeps the snapshot it had, so a moved or unavailable server never removes a vocabulary. Set `ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1` to turn the background work off.
+The term database ships with the package (xz-compressed, unpacked once into the cache folder on first use). The large vocabularies (about 3 GB) are downloaded only when you click **Download** on **Term database › Updates** (or run `ontoreview terms download --large`); set `term_db_large = true` to have the app fetch them by itself. To get newer releases, open **Term database › Updates** and click **Check for updates**: each vocabulary's source is asked whether it changed (ETag / Last-Modified), and **Update** fetches the changed ones into the cache, where they take precedence over the bundled copy (`ontoreview terms update` does the same; `term_db_auto_update = true` also does it in the background). A source that cannot be reached keeps the snapshot it had, so a moved or unavailable server never removes a vocabulary. Set `ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1` to turn the background work off.
 
 `--fail-on` accepts `error`, `warning`, `info` or `never`.
 

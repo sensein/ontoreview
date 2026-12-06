@@ -1,9 +1,9 @@
 """Keep the term database current: large downloads and periodic updates, in the background.
 
-pip cannot run code at install time, so the app does this on its first launch and afterwards:
-
 1. **Large vocabularies** (catalog ``placement = "large"``: NCBITaxon, PR, ChEBI, NCIT; about 3 GB on disk)
-   are downloaded into the user's cache when missing (``term_db_large``).
+   are downloaded into the user's cache only when asked: the Updates tab's *Download*,
+   ``ontoreview terms download --large`` or ``ontoreview.terms.download(large=True)``. With the opt-in
+   ``term_db_large`` the app also does it in the background when they are missing.
 2. **Updates**, on request: :func:`check_updates` asks every source whether it changed (ETag /
    Last-Modified, one HEAD request each) and :func:`update_vocabularies` fetches the ones that did
    (the Term database page's *Check for updates* / *Update*, ``ontoreview terms update``). With
@@ -397,7 +397,7 @@ def start_background(ev) -> int | None:
     global _started
     if not getattr(ev, "iri_network", True) or os.environ.get("ONTOREVIEW_NO_TERM_DB_MAINTENANCE"):
         return None
-    large, update = getattr(ev, "term_db_large", True), getattr(ev, "term_db_auto_update", False)
+    large, update = getattr(ev, "term_db_large", False), getattr(ev, "term_db_auto_update", False)
     if not (large or update) or _started:
         return None
     from . import cache_path, load_catalog

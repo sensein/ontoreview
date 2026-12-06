@@ -358,8 +358,8 @@ HELP = [
         "returns RDF, and whether reused classes and properties (e.g. prov:Entity) exist in their vocabulary.",
         "Terms are looked up in a SQLite database first: 101 widely reused vocabularies ship with OntoReview "
         "(metadata, Schema.org, upper-level, biomedical, neuroscience, privacy, cultural heritage; each with its "
-        "source, version and checksum), the large ones (NCBITaxon, PR, ChEBI, NCIT) are downloaded in the "
-        "background on first launch, and everything found online (OLS, BioPortal, direct downloads) is saved, so "
+        "source, version and checksum), the large ones (NCBITaxon, PR, ChEBI, NCIT, about 3 GB) can be "
+        "downloaded from <b>Updates</b>, and everything found online (OLS, BioPortal, direct downloads) is saved, so "
         "the next run is fast and works offline.",
         "<b>Term database</b> shows it: <b>Search</b> by IRI or label, <b>Ontologies, vocabularies &amp; schemas</b> lists what is stored by name (click one for its IRI, release, source and checksums), "
         "<b>Add ontology</b> indexes a vocabulary from a URL or a file (or drop files), <b>Runs</b> lists every "
@@ -5153,8 +5153,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                         .classes("or-table").props("flat dense wrap-cells").mark("term-updates")
             with upd_box, ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-3 w-full"):
                 ui.label("Large vocabularies").classes("or-h2")
-                ui.label("NCBITaxon, PR, ChEBI and NCIT (about 3 GB on disk; 3.7 million terms) are not bundled; the app downloads "
-                         "them in the background on first launch; progress is shown above. Missing now: "
+                ui.label("NCBITaxon, PR, ChEBI and NCIT (about 3 GB on disk; 3.7 million terms) are not bundled. Download them "
+                         "if you need these terms offline; it runs in the background and progress is shown above. "
+                         "Missing now: "
                          + (", ".join(e["id"] for e in missing) or "none") + ".").classes("or-hint")
                 if missing and not all(e["id"] in mt.active() for e in missing):
                     ui.button(f"Download {len(missing)} now", icon="cloud_download",
@@ -5532,8 +5533,8 @@ def install_auto_exit(app, grace: float = AUTO_EXIT_GRACE, clients=None, busy=No
 
 
 def _start_term_db_maintenance() -> None:
-    """Download the large vocabularies on first launch and keep the term database current, in the
-    background (pip cannot run code at install time). Off when the network is off in the saved settings,
+    """Opt-in background work on app start: the large vocabularies (``term_db_large``) and periodic updates
+    (``term_db_auto_update``); both off by default. Off when the network is off in the saved settings,
     or with ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1."""
     try:
         from .config import Config

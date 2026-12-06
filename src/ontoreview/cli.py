@@ -892,7 +892,7 @@ def terms_download(ids: list[str] = typer.Argument(None, help="Catalog ids (see 
                    timeout: float = typer.Option(600, "--timeout", help="Seconds per download.")) -> None:
     """Download catalogued vocabularies into the writable database (with provenance).
 
-    The app does this for --large by itself on first launch, in the background."""
+    In the app: Term database > Updates > Download."""
     from .quality_checks import iri
 
     if not ids and not large:
