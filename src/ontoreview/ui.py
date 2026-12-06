@@ -1935,7 +1935,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 if state["running"]:
                     with ui.card().classes("or-card w-full").props("flat"):
                         with ui.column().classes("or-sec gap-3"):
-                            name = Path(s.source).name or s.source
+                            job_src = state.get("job_source") or s.source       # what is built, not the form
+                            name = Path(job_src).name or job_src
                             done_n, total = len(state["done"]), len(state["steps"])
                             with ui.row().classes("w-full items-center justify-between"):
                                 ui.label({"check": f"Checking {name}…", "interop": f"Checking {name}…",
@@ -2213,7 +2214,14 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             ui.navigate.to("/issues")
             return None
 
-        def launch(job: Settings) -> None:
+        def launch(job: Settings, origin: str | None = None) -> None:
+            """Start ``job``. ``origin``: the ontology a fixed version (a-v1) was made from; the form switches to
+            it, so the page shows the ontology being built rather than whatever was loaded before."""
+            if origin and s.source != origin:
+                s.source = origin
+                s.save()
+                render_source()
+            state["job_source"] = job.source
             state["shown_for"] = s.source        # the form's source (a fixed a-v1 file builds for it too)
             state.update(running=True, steps=_plan(job), active="parse", done=frozenset(), folder_pos="",
                          filter="all")
@@ -2251,7 +2259,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 if queue:                       # builds queued from the Quality issues page while this one ran
                     nxt, key, final, result_src = queue.pop(0)
                     SESSION.finish_review(key, final, result_src)
-                    launch(nxt)
+                    launch(nxt, key)
     
         def save_toml() -> None:
             if not s.source.strip():
@@ -2362,8 +2370,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
         if state.pop("autostart", False):      # "Run again" from Run history
             ui.timer(0.2, start, once=True)
         pending = state.pop("pending_job", None)  # from the Quality issues page: build what was reviewed
+        origin = state.pop("pending_origin", None)
         if pending is not None:
-            ui.timer(0.1, lambda: launch(pending), once=True)
+            ui.timer(0.1, lambda: launch(pending, origin), once=True)
 
     # ------------------------------------------------------------------ Run history
     def history_view() -> None:
@@ -4453,6 +4462,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             else:
                 SESSION.finish_review(fs.get("key", ""), final, result_src)
                 state["pending_job"] = base
+                state["pending_origin"] = str(session.source)
             ui.navigate.to("/")
 
         async def load_external() -> None:
