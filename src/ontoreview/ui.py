@@ -370,8 +370,9 @@ HELP = [
         "Every result records the vocabulary release it was checked against. Stored vocabularies older than 30 days "
         "are fetched again when a term is looked up online; <b>Updates › Check for updates</b> checks them all. A "
         "source that cannot be reached keeps the snapshot it had.",
-    ], "Only external term IRIs are sent to OLS or BioPortal, never your ontology. Turn network lookups off in "
-       "Settings › Quality checks to use the SQLite database only.",
+    ], "Sent online: the IRIs of reused external terms, and (to find re-created terms) the labels and names of "
+       "your classes and properties, to OLS, BioPortal (with a key) and Wikidata. Never the ontology file itself. "
+       "Turn network lookups off in Settings › Quality checks to use the SQLite database only.",
      [("Open Term database", "/terms"), ("IRI settings", "settings:checks")]),
     ("cdi", "Cross-domain interoperability", ("cdi-settings.png", "cdi-results.png"), [
         "<b>What it measures:</b> whether the ontology can serve beyond its own domain. <b>Align</b> is how well its "
@@ -2867,7 +2868,8 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                             ui.checkbox("Run IRI checks").bind_value(work, "iri_checks").mark("iri-checks")
                             ui.checkbox("Allow network lookups").bind_value(work, "iri_network")
                             ui.label("Off: only the bundled and cached SQLite database is used; unknown terms are "
-                                     "reported as unverified. Only external term IRIs are sent, never your ontology.") \
+                                     "reported as unverified. On: reused term IRIs, and your terms' labels (missed-reuse "
+                                     "search), are sent to OLS, BioPortal (with a key) and Wikidata; never the ontology file.") \
                                 .classes("or-hint")
                             ui.checkbox("Ask OLS and BioPortal").bind_value(work, "iri_repositories")
                             ui.label("BioPortal needs the BIOPORTAL_API_KEY environment variable.").classes("or-hint")
