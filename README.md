@@ -110,6 +110,8 @@ Command line: `ontoreview fix list a.ttl --ai -o fixes.json`, then `ontoreview f
 
 Watch the OntoReview demo to explore ontology quality assessment, interoperability evaluation, AI-assisted fixes, automated documentation generation, and the built-in web interface.
 
+[![Watch the OntoReview walkthrough](https://img.youtube.com/vi/OSnNhX7G2kc/maxresdefault.jpg)](https://youtu.be/OSnNhX7G2kc)
+
 [![Watch OntoReview Demo](https://img.youtube.com/vi/WxV6-ko2W1E/maxresdefault.jpg)](https://youtu.be/WxV6-ko2W1E)
 
 ▶️ **[Watch on YouTube](https://youtu.be/WxV6-ko2W1E)**
