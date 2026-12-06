@@ -189,7 +189,7 @@ CORE = [
         "http://purl.org/adaptcentre/ontologies/GDPRtEXT#",
         "https://raw.githubusercontent.com/coolharsh55/GDPRtEXT/master/gdpr.ttl", "https://github.com/coolharsh55/GDPRtEXT"),
     # cultural heritage
-    rdf("crm", "CIDOC CRM 7.1.3", "Cultural heritage", "http://www.cidoc-crm.org/cidoc-crm/",
+    rdf("crm", "CIDOC Conceptual Reference Model (CIDOC CRM) 7.1.3", "Cultural heritage", "http://www.cidoc-crm.org/cidoc-crm/",
         "http://www.cidoc-crm.org/cidoc-crm/", "https://cidoc-crm.org/rdfs/7.1.3/CIDOC_CRM_v7.1.3.rdf",
         "https://cidoc-crm.org/"),
     rdf("crmdig", "CRMdig 5.0", "Digitisation provenance", "http://www.ics.forth.gr/isl/CRMdig/",
@@ -240,7 +240,10 @@ EXISTING_CORE = {
     "go": {"format": "obo", "download_url": f"{P}go/go-basic.obo"},
 }
 LARGE = {
-    "chebi": {"format": "obo", "download_url": f"{P}chebi.obo"},
+    # chebi_lite: id, name and obsolete flag only (what the term database stores), 55 MB instead of 274 MB;
+    # EBI serves both at about 80 KB/s
+    "chebi": {"format": "obo", "download_url": "https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo",
+              "mirror_urls": [f"{P}chebi.obo"]},
     "ncbitaxon": {"format": "obo", "download_url": f"{P}ncbitaxon.obo"},
     "ncit": dict(obo("ncit", "NCI Thesaurus OBO Edition", "Clinical and cancer research")),
     "pr": dict(obo("pr", "Protein Ontology", "Proteins")),

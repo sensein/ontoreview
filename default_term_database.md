@@ -15,7 +15,7 @@ the cache folder). The catalog is `src/ontoreview/data/iri/ontologies.json`; `on
 | Placement | Meaning |
 |---|---|
 | **Core** (bundled) | Ships with the package; available offline on every install |
-| **Large** (download) | Not bundled (about 1.2 GB on disk). The app downloads them into the user's cache in the background on first launch; `ontoreview terms download --large` does it on demand |
+| **Large** (download) | Not bundled (about 3 GB on disk; 3.7 million terms). The app downloads them into the user's cache in the background on first launch; `ontoreview terms download --large` does it on demand |
 | **Online** | Not stored; found by OR029's online label search (OLS; BioPortal with a key) |
 
 Only each vocabulary's own terms are stored (its namespace, plus listed extra namespaces): terms it
@@ -171,14 +171,14 @@ Term counts are from the build (see the provenance table at the end).
 | ore | OAI-ORE Terms | Aggregations | 12 | RDF |  |
 | arco | ArCo (Italian cultural heritage) | Cultural property | 273 | RDF |  |
 
-## Large: downloaded into the cache (4)
+## Large: downloaded into the cache (4; about 3 GB on disk, measured 2026-12-05: 13.5 minutes, 121 MB peak memory)
 
-| id | Vocabulary | Approx. terms | Source |
+| id | Vocabulary | Terms (2026-12-05) | Source |
 |---|---|---|---|
-| chebi | ChEBI | 200k | `https://purl.obolibrary.org/obo/chebi.obo` |
-| ncbitaxon | NCBI Taxonomy | 2.5M | `https://purl.obolibrary.org/obo/ncbitaxon.obo` |
-| ncit | NCI Thesaurus OBO Edition | 190k | `https://purl.obolibrary.org/obo/ncit.obo` |
-| pr | Protein Ontology | 300k | `https://purl.obolibrary.org/obo/pr.obo` |
+| chebi | ChEBI (lite: id, name, obsolete) | 219,229 | `https://ftp.ebi.ac.uk/pub/databases/chebi/ontology/chebi_lite.obo` (55 MB; full `chebi.obo` as fallback) |
+| ncbitaxon | NCBI Taxonomy | 3,024,980 | `https://purl.obolibrary.org/obo/ncbitaxon.obo` |
+| ncit | NCI Thesaurus OBO Edition | 210,007 | `https://purl.obolibrary.org/obo/ncit.obo` |
+| pr | Protein Ontology | 242,092 | `https://purl.obolibrary.org/obo/pr.obo` |
 
 ## Not included
 

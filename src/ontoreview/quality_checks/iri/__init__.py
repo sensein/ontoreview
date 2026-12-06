@@ -271,6 +271,9 @@ def _readable(iri: str) -> str:
 
 
 def _catalog_entry(iris: list[str], catalog: list[dict]) -> dict | None:
+    for e in catalog:                               # the document's own key first
+        if iris and e["ontology_iri"] == iris[0]:
+            return e
     for e in catalog:
         if e["ontology_iri"] in iris:
             return e
@@ -279,6 +282,8 @@ def _catalog_entry(iris: list[str], catalog: list[dict]) -> dict | None:
 
 
 def _group_key(key: str, meta: dict, entry: dict | None) -> str:
+    if entry and entry["ontology_iri"] == key:      # a catalogued vocabulary is its own entry (BFO 2020 declares
+        return key                                  # the BFO 2.0 IRI, but they are two vocabularies)
     if meta.get("ontology_iris"):
         return meta["ontology_iris"][0]
     if entry:
@@ -299,7 +304,7 @@ def list_documents(db: str | Path | None = None) -> list[dict]:
                 meta = json.loads(r["metadata"] or "{}")
                 onto = meta.get("ontology_iris", [])
                 entry = _catalog_entry([r["key"], *onto], catalog)
-                title = meta.get("title") or (entry["name"] if entry and entry["ontology_iri"] in [r["key"], *onto]
+                title = meta.get("title") or (entry.get("name") if entry and entry["ontology_iri"] in [r["key"], *onto]
                                               else None)
                 if not title and onto:
                     row = store.db.execute("SELECT labels FROM terms WHERE document_key=? AND iri=?",
@@ -307,7 +312,7 @@ def list_documents(db: str | Path | None = None) -> list[dict]:
                     labels = json.loads(row["labels"]) if row else []
                     title = labels[0] if labels else None
                 if not title and entry:
-                    title = entry["name"]
+                    title = entry.get("name")
                 out.append({"key": r["key"], "where": where, "source_url": r["source_url"],
                             "fetched_at": r["fetched_at"], "sha256": r["sha256"], "terms": r["terms"],
                             "age_days": age_days(r["fetched_at"]), "title": title,

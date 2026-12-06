@@ -217,10 +217,12 @@ class Validator:
         key = entry["ontology_iri"] if entry else urldefrag(iri)[0]
         store, origin = None, None
         if not self.refresh and not force_download:
-            for candidate, label in ((self.cache, "cache"), (self.bundle, "bundle")):
-                if candidate is not None and candidate.document(key) and candidate.lookup(key, iri):
-                    store, origin = candidate, label
-                    break
+            # the newest snapshot wins: a copy cached by an older version must not hide a newer bundled one
+            hits = [(candidate.document(key)["fetched_at"], label, candidate)
+                    for candidate, label in ((self.cache, "cache"), (self.bundle, "bundle"))
+                    if candidate is not None and candidate.document(key) and candidate.lookup(key, iri)]
+            if hits:
+                _, origin, store = max(hits, key=lambda h: h[0])
             if store is None:          # a document added by hand (URL/upload) under any key
                 hit = self._lookup_any(iri)
                 if hit:

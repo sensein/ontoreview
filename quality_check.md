@@ -295,7 +295,7 @@ reuse_online = true       # OR029: also search OLS / BioPortal by label (false =
 reuse_wikidata = true     # OR029: offer a Wikidata skos:exactMatch link next to a vocabulary match
 reuse_budget = 60         # seconds of OR029 online searches per run
 term_db_auto_update = false # app: also refresh outdated vocabularies in the background
-term_db_large = true        # app: download NCBITaxon, PR, ChEBI, NCIT (about 1.2 GB) in the background
+term_db_large = true        # app: download NCBITaxon, PR, ChEBI, NCIT (about 3 GB on disk) in the background
 ```
 
 In the app, use **Settings › Quality checks** for ROBOT (Docker or a local `robot`), the reasoner (**Logical consistency** card), **IRI checks**, **OntoCheck**, the OOPS! service and when a check run fails.

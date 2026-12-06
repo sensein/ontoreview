@@ -888,7 +888,7 @@ def terms_add(source: str = typer.Argument(..., help="An ontology URL or a local
 @terms_app.command("download")
 def terms_download(ids: list[str] = typer.Argument(None, help="Catalog ids (see `terms catalog`)."),
                    large: bool = typer.Option(False, "--large", help="The large OBO vocabularies: NCBITaxon, PR, "
-                                                                     "ChEBI, NCIT (about 1.2 GB on disk)."),
+                                                                     "ChEBI, NCIT (about 3 GB on disk; 3.7 million terms)."),
                    timeout: float = typer.Option(600, "--timeout", help="Seconds per download.")) -> None:
     """Download catalogued vocabularies into the writable database (with provenance).
 
@@ -984,11 +984,36 @@ def terms_refresh(key: str | None = typer.Argument(None, help="Vocabulary key (s
         raise typer.Exit(1)
 
 
+@terms_app.command("remove")
+def terms_remove(key: str = typer.Argument(..., help="Vocabulary key (see `terms list`).")) -> None:
+    """Remove a vocabulary from the writable database (bundled snapshots cannot be removed)."""
+    from . import terms
+
+    if not terms.remove(key):
+        err.print(f"[yellow]Not in the writable database:[/] {_rich_escape(key)}")
+        raise typer.Exit(1)
+    console.print(f"[green]✓[/] removed {_rich_escape(key)}")
+
+
 @terms_app.command("runs")
-def terms_runs(limit: int = typer.Option(20, "--limit", "-n")) -> None:
-    """Recent IRI-check runs recorded in the database."""
+def terms_runs(limit: int = typer.Option(20, "--limit", "-n"),
+               cdi: bool = typer.Option(False, "--cdi", help="Cross-domain interoperability runs instead.")) -> None:
+    """Recent IRI-check runs (or, with --cdi, interoperability runs) recorded in the database."""
     from .quality_checks import iri
 
+    if cdi:
+        table = Table("#", "started", "ontology", "scores", "references")
+        for r in iri.recent_cdi_runs(limit=limit):
+            sm = r.get("summary") or {}
+
+            def f(x):
+                return "–" if x is None else f"{x:.2f}"
+            table.add_row(str(r["id"]), (r["started_at"] or "")[:19].replace("T", " "),
+                          _rich_escape(Path(r.get("source") or "").name or (r.get("ontology_iri") or "")),
+                          f"CDI {f(sm.get('cdi'))} · Align {f(sm.get('align'))} · Gen {f(sm.get('gen'))}" if sm else
+                          "unfinished", str(len(sm.get("reference_ontologies") or [])))
+        console.print(table)
+        return
     table = Table("#", "started", "ontology", "external terms", "result")
     for r in iri.recent_runs(limit=limit):
         sm = r.get("summary") or {}
@@ -997,6 +1022,132 @@ def terms_runs(limit: int = typer.Option(20, "--limit", "-n")) -> None:
                       str(sm.get("external_terms", "")),
                       ", ".join(f"{v} {k}" for k, v in sorted((sm.get("statuses") or {}).items())))
     console.print(table)
+
+
+# ---------------------------------------------------------------- references, creators, deploy, history
+refs_app = typer.Typer(help="Find reference ontologies for the interoperability checks in OLS or BioPortal.",
+                       no_args_is_help=True)
+app.add_typer(refs_app, name="references", rich_help_panel=ADVANCED)
+
+
+@refs_app.command("search")
+def references_search(query: str = typer.Argument(..., help="Part of an ontology id, title or description."),
+                      repository: str = typer.Option("ols", "--repository", "-r", help="ols or bioportal "
+                                                     "(BioPortal needs BIOPORTAL_API_KEY)."),
+                      limit: int = typer.Option(15, "--limit", "-n")) -> None:
+    """Reference ontologies matching QUERY; use the spec (e.g. ols:envo) with `check --cdi`."""
+    from .api import find_references
+
+    table = Table("spec", "title", "description")
+    for r in find_references(query, repository, limit=limit):
+        table.add_row(r["spec"], _rich_escape(r["title"]), _rich_escape(r["description"][:90]))
+    console.print(table)
+
+
+creators_app = typer.Typer(help="Look up creators' ORCID iDs (as the app's creator form does).", no_args_is_help=True)
+app.add_typer(creators_app, name="creators", rich_help_panel=ADVANCED)
+
+
+@creators_app.command("search")
+def creators_search(name: str = typer.Argument(..., help="A person's name."),
+                    limit: int = typer.Option(5, "--limit", "-n")) -> None:
+    """ORCID records for NAME: name, ORCID iD and institution."""
+    from .api import find_creators
+
+    hits = find_creators(name, limit=limit)
+    table = Table(*(hits[0].keys() if hits else ["name", "orcid"]))
+    for h in hits:
+        table.add_row(*(_rich_escape(str(v if not isinstance(v, list) else ", ".join(map(str, v)))) for v in h.values()))
+    console.print(table if hits else "No ORCID records found.")
+
+
+@app.command(rich_help_panel=ADVANCED)
+def deploy(site: Path = typer.Argument(..., help="A website build (the folder with index.html)."),
+           remote: str = typer.Argument(..., help="GitHub repository, e.g. https://github.com/me/onto or me/onto."),
+           branch: str = typer.Option("main", "--branch", "-b"),
+           message: str | None = typer.Option(None, "--message", "-m", help="Commit message."),
+           create: bool = typer.Option(False, "--create", help="Create the repository if missing (needs a token)."),
+           private: bool = typer.Option(False, "--private", help="With --create: a private repository."),
+           no_pages: bool = typer.Option(False, "--no-pages", help="Do not switch on GitHub Pages.")) -> None:
+    """Publish a website with GitHub Pages (as the app's Deploy button). Uses your git login, or GITHUB_TOKEN."""
+    from .api import deploy as do_deploy
+    from .publish.github import DeployError
+
+    try:
+        res = do_deploy(site, remote, branch, message=message, create=create, private=private,
+                        enable_pages=not no_pages)
+    except (DeployError, ValueError) as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(1) from e
+    console.print(f"[green]✓[/] {'pushed' if res['changed'] else 'already up to date'}: {res['repo_url']} "
+                  f"({res['branch']}{', ' + res['commit'][:8] if res['commit'] else ''})")
+    console.print(f"Website: {res['pages_url']}")
+    for n in res["notes"]:
+        console.print(f"[dim]{_rich_escape(n)}[/]")
+
+
+history_app = typer.Typer(help="The app's run history: list, show, re-run and export runs.", no_args_is_help=True)
+app.add_typer(history_app, name="history", rich_help_panel=ADVANCED)
+
+
+@history_app.command("list")
+def history_list(task: str = typer.Option("all", "--task", "-t", help="site, single, markdown, myst, check, "
+                                                                      "interop, diff or all."),
+                 text: str = typer.Option("", "--search", "-s", help="Part of the source or output."),
+                 limit: int = typer.Option(30, "--limit", "-n")) -> None:
+    """Recorded runs, newest first."""
+    from datetime import datetime
+
+    from . import history
+
+    table = Table("id", "when", "task", "source", "result", "output")
+    for r in history.runs(task, text, limit):
+        res = r["failed"] and "[red]failed[/]" or (f"{r['ok']}/{r['total']} ok, {r['errors']} errors" if r["total"]
+                                                    else r["summary"] or "")
+        table.add_row(r["id"], datetime.fromtimestamp(r["when"]).strftime("%Y-%m-%d %H:%M"), r["task"],
+                      _rich_escape(Path(r["source"]).name or r["source"]), res, _rich_escape(r["output"]))
+    console.print(table)
+
+
+@history_app.command("show")
+def history_show(run_id: str = typer.Argument(..., help="Run id (or a unique prefix).")) -> None:
+    """One run with all its settings (JSON)."""
+    import json
+
+    from . import history
+
+    try:
+        console.print_json(json.dumps(history.get(run_id), default=str))
+    except KeyError as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
+
+
+@history_app.command("rerun")
+def history_rerun(run_id: str = typer.Argument(..., help="Run id (or a unique prefix)."),
+                  output: str | None = typer.Option(None, "--output", "-o", help="Write somewhere else.")) -> None:
+    """Run a recorded run again with the same settings, and record it."""
+    from . import history
+
+    try:
+        new = history.rerun(run_id, **({"output": output} if output else {}))
+    except KeyError as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
+    console.print(f"[green]✓[/] run {new['id']}: {new['ok']}/{new['total']} ok → {_rich_escape(new['output'])}")
+
+
+@history_app.command("export")
+def history_export(run_id: str = typer.Argument(..., help="Run id (or a unique prefix)."),
+                   dest: Path | None = typer.Option(None, "--to", help="Folder for the .zip.")) -> None:
+    """A run's output as one file (a folder output becomes a .zip)."""
+    from . import history
+
+    try:
+        console.print(str(history.export(run_id, dest)))
+    except (KeyError, FileNotFoundError) as e:
+        err.print(f"[bold red]Error:[/] {_rich_escape(str(e))}")
+        raise typer.Exit(2) from e
 
 
 # ---------------------------------------------------------------- fixes

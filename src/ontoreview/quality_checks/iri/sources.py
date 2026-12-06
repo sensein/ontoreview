@@ -56,7 +56,7 @@ def owner_filter(entry: dict, catalog: list[dict] | None = None):
     return keep
 
 
-def _stream(url: str, dest: Path, timeout: float, headers: dict | None = None) -> dict:
+def _stream(url: str, dest: Path, timeout: float, headers: dict | None = None, report=None) -> dict:
     """Download ``url`` to ``dest`` in chunks; returns HTTP provenance (status, final URL, ETag, …)."""
     import requests
 
@@ -64,11 +64,14 @@ def _stream(url: str, dest: Path, timeout: float, headers: dict | None = None) -
                       stream=True) as r:
         r.raise_for_status()
         sha, size = hashlib.sha256(), 0
+        total = int(r.headers.get("Content-Length") or 0) or None
         with dest.open("wb") as f:
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
                 sha.update(chunk)
                 size += len(chunk)
+                if report and size % (4 << 20) < len(chunk):        # about every 4 MB
+                    report(phase="downloading", bytes=size, total=total)
         return {"requested_url": _redact(url), "final_url": _redact(r.url), "http_status": r.status_code,
                 "content_type": r.headers.get("Content-Type", ""), "etag": r.headers.get("ETag"),
                 "last_modified": r.headers.get("Last-Modified"), "bytes": size, "sha256": sha.hexdigest(),
@@ -83,8 +86,14 @@ def _provenance(entry: dict, http: dict, fmt: str) -> dict:
 
 
 def fetch_into(store: TermStore, entry: dict, catalog: list[dict], *, timeout: float = 120,
-               max_mb: float | None = None, api_key: str | None = None) -> dict:
-    """Download ``entry`` and store it under its ``ontology_iri``. Returns a summary with provenance."""
+               max_mb: float | None = None, api_key: str | None = None, report=None) -> dict:
+    """Download ``entry`` and store it under its ``ontology_iri``. Returns a summary with provenance.
+
+    ``report(phase=..., bytes=..., total=..., terms=...)`` receives progress (downloading / storing)."""
+    def _report(**kw):
+        if report:
+            with suppress(Exception):
+                report(**kw)
     fmt = entry.get("format", "rdf")
     key = entry["ontology_iri"]
     keep = owner_filter(entry, catalog)
@@ -97,13 +106,14 @@ def fetch_into(store: TermStore, entry: dict, catalog: list[dict], *, timeout: f
         urls = [BIOPORTAL_DOWNLOAD.format(acronym=entry["bioportal"]) + f"?apikey={api_key}&download_format=rdf"]
     for url in urls:
         try:
+            _report(phase="downloading", bytes=0, total=None)
             if fmt == "obo":
-                n, meta = _fetch_obo(store, entry, url, key, keep, timeout)
+                n, meta = _fetch_obo(store, entry, url, key, keep, timeout, _report)
             elif fmt == "openminds":
                 n, meta = _fetch_openminds(store, entry, key, timeout)
             else:
                 n, meta = _fetch_rdf(store, entry, url, key, keep, timeout, max_mb or entry.get("max_mb") or DEFAULT_MAX_MB,
-                                     "bioportal" if fmt == "bioportal" else "rdf")
+                                     "bioportal" if fmt == "bioportal" else "rdf", _report)
             if not n:
                 raise ValueError("no typed terms in the downloaded document")
             return {"id": entry["id"], "key": key, "terms": n, **meta}
@@ -112,7 +122,7 @@ def fetch_into(store: TermStore, entry: dict, catalog: list[dict], *, timeout: f
     raise ValueError("; ".join(errors) or "no download URL")
 
 
-def _fetch_rdf(store, entry, url, key, keep, timeout, max_mb, fmt):
+def _fetch_rdf(store, entry, url, key, keep, timeout, max_mb, fmt, report=None):
     parts = [url, *entry.get("parts", [])]           # a vocabulary published as several files (e.g. NIF modules)
     graph, bodies, infos, syntaxes = None, [], [], []
     for part in parts:
@@ -131,19 +141,34 @@ def _fetch_rdf(store, entry, url, key, keep, timeout, max_mb, fmt):
         prov["parts"] = [{"url": _redact(i["final_url"]), "bytes": i.get("bytes"), "etag": i.get("etag"),
                           "last_modified": i.get("last_modified"),
                           "sha256": hashlib.sha256(b).hexdigest()} for i, b in zip(infos, bodies, strict=True)]
-    n = store.save(key, graph, _redact(info["final_url"]), b"".join(bodies), prov, keep=keep)
+    if report:
+        report(phase="storing", bytes=sum(len(b) for b in bodies), terms=0)
+    n = store.save(key, graph, _redact(info["final_url"]), b"".join(bodies), prov, keep=keep,
+                   on_batch=(lambda c: report(phase="storing", terms=c)) if report else None)
     meta = json.loads(store.document(key)["metadata"])
     return n, {"sha256": store.document(key)["sha256"], "metadata": meta}
 
 
-def _fetch_obo(store, entry, url, key, keep, timeout):
+def _fetch_obo(store, entry, url, key, keep, timeout, report=None):
     with tempfile.TemporaryDirectory(prefix="ontoreview-obo-") as tmp:
         dest = Path(tmp) / "download.obo"
-        http = _stream(url, dest, max(timeout, 600))
-        with dest.open(encoding="utf-8", errors="replace") as f:
-            header, rows = read_obo(f, entry.get("obo_idspaces"))
-            meta = {**header_metadata(header), **_provenance(entry, http, "obo")}
-            n = store.save_rows(key, rows, http["final_url"], http["sha256"], meta, keep=keep)
+        http = _stream(url, dest, max(timeout, 600), report=report)
+        if report:
+            report(phase="storing", bytes=http["bytes"], total=http["bytes"], terms=0)
+        staging_path = Path(tmp) / "staging.sqlite3"
+        staging = TermStore(staging_path)
+        try:
+            with dest.open(encoding="utf-8", errors="replace") as f:
+                header, rows = read_obo(f, entry.get("obo_idspaces"))
+                meta = {**header_metadata(header), **_provenance(entry, http, "obo")}
+                n = staging.save_rows(key, rows, http["final_url"], http["sha256"], meta, keep=keep,
+                                      on_batch=(lambda c: report(phase="storing", terms=c)) if report else None)
+        finally:
+            staging.close()
+        dest.unlink(missing_ok=True)
+        if report:
+            report(phase="storing", terms=n, merging=True)
+        store.merge_from(staging_path, key)      # the shared database is locked only for the copy
     return n, {"sha256": http["sha256"], "metadata": meta}
 
 
@@ -186,7 +211,7 @@ def check_update(store: TermStore, entry: dict, timeout: float = 30) -> bool | N
         return True
     meta = json.loads(doc["metadata"] or "{}")
     url = entry.get("download_url")
-    if not url or entry.get("format") in ("bioportal", "openminds"):
+    if not url or entry.get("format") == "bioportal":
         return None
     with suppress(requests.RequestException):
         r = requests.head(url, headers={"Accept": ACCEPT, "User-Agent": USER_AGENT}, timeout=timeout,

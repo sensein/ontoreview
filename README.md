@@ -184,6 +184,12 @@ OntoReview sends anonymous usage statistics (country, commands and quality check
 | `ontoreview export SOURCE --format markdown` | Markdown or MyST pages |
 | `ontoreview serve SOURCE` | Live preview while you edit |
 | `ontoreview init SOURCE` | Create `ontoreview.toml` and a CI workflow |
+| `ontoreview deploy DOCS REPO` | Publish a website with GitHub Pages |
+| `ontoreview history list / show / rerun / export` | The app's run history |
+| `ontoreview terms search / add / remove / update / download --large` | The term database (check for updates, large vocabularies) |
+| `ontoreview references search QUERY` | Find reference ontologies (OLS, BioPortal) for `--cdi` |
+| `ontoreview creators search NAME` | ORCID iDs for a creator |
+| `ontoreview cq-template FILE` | A starter competency-questions file |
 
 `SOURCE` is a file, a URL or a folder of ontologies. Settings can live in `ontoreview.toml` next to the
 ontology, so the app, the command line and CI build exactly the same docs.
@@ -247,8 +253,30 @@ Notes for services:
   offline IRI checks.
 - **Keys.** Pass them through the environment (`BIOPORTAL_API_KEY`, `HF_TOKEN`), not on the command line.
 - **Records.** `--records DIR` also writes `cdi.json`, `si.json`, `iri-checks.json` and `provenance.ttl`.
-- **Python.** The same in Python: `from ontoreview.build import check;
-  onto, report = check("onto.ttl", evaluation={"cdi": "off"})`.
+- **Python.** Everything the app does is also a Python function (below).
+
+### Python API
+
+```python
+import ontoreview
+
+ontoreview.build("onto.ttl", out="docs/")                     # website (also build_single_file, export_docs)
+onto, report = ontoreview.check("onto.ttl", evaluation={"cdi": "off"})
+onto, report = ontoreview.interoperability("onto.ttl", references=["ols:envo"])   # CDI and SI only
+ontoreview.compare_files("onto-v1.ttl", "onto-v2.ttl").to_markdown()
+
+review = ontoreview.review("onto.ttl")                        # suggested fixes
+review.accept(review.suggestions[0].id); review.write()       # → onto-v1.ttl + patch + record
+
+ontoreview.find_references("soil")                            # reference ontologies (OLS / BioPortal)
+ontoreview.find_creators("Ada Lovelace")                      # ORCID iDs
+ontoreview.deploy("docs/", "https://github.com/me/onto")      # GitHub Pages
+ontoreview.cq_template("cqs.yaml")
+
+ontoreview.terms.search("Person"); ontoreview.terms.add("https://www.w3.org/ns/dcat3.ttl")
+ontoreview.terms.check_updates(); ontoreview.terms.update(); ontoreview.terms.download(large=True)
+ontoreview.history.runs(); ontoreview.history.rerun("3f2a9c0d"); ontoreview.history.export("3f2a9c0d")
+```
 
 ## Learn more
 

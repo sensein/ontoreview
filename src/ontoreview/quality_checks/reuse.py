@@ -71,14 +71,26 @@ class TermIndex:
     def __init__(self, bundle: Path | None, cache: Path | None):
         self.bundle, self.cache = bundle, cache
         self._memo: dict[str, list[tuple]] = {}
-        self._cache_docs: set[str] = set()
+        cache_docs: dict[str, str] = {}
+        bundle_docs: dict[str, str] = {}
         if cache is not None:
             with suppress(Exception):
                 store = TermStore(cache)         # creates / migrates (fills the names index once)
                 try:
-                    self._cache_docs = store.document_keys()
+                    cache_docs = store.document_times()
                 finally:
                     store.close()
+        if bundle is not None:
+            with suppress(Exception):
+                store = TermStore(bundle, readonly=True)
+                try:
+                    bundle_docs = store.document_times()
+                finally:
+                    store.close()
+        # the newest snapshot of a document wins: hide the other copy
+        both = cache_docs.keys() & bundle_docs.keys()
+        self._skip_bundle = {k for k in both if cache_docs[k] >= bundle_docs[k]}
+        self._skip_cache = both - self._skip_bundle
 
     def _query(self, path: Path, keys: list[str], skip: set[str]) -> list[tuple]:
         try:
@@ -105,7 +117,7 @@ class TermIndex:
         if keys:
             found: dict[str, list[tuple]] = {k: [] for k in keys}
             seen: set[tuple[str, str]] = set()
-            for path, skip in ((self.cache, set()), (self.bundle, self._cache_docs)):
+            for path, skip in ((self.cache, self._skip_cache), (self.bundle, self._skip_bundle)):
                 if path is None or not Path(path).is_file():
                     continue
                 for n, iri, label, kind, via, _doc in self._query(Path(path), keys, skip):
@@ -147,6 +159,8 @@ class OnlineSearch:
         self.cache_only = cache_only
         self.api_key = api_key if api_key is not None else os.environ.get("BIOPORTAL_API_KEY")
         self.wikidata = wikidata
+        self._store: TermStore | None = None
+        self._unavailable = False
         self.dead: set[str] = set()
         self.asked = 0
         self.out_of_time = False
@@ -161,39 +175,53 @@ class OnlineSearch:
         if len(key) < MIN_LENGTH:
             return []
         out: list[tuple] = []
-        try:
-            store = TermStore(self.cache)
-        except Exception:  # noqa: BLE001 - no writable database: no online search
+        store = self._open()
+        if store is None:
             return []
-        try:
-            for provider in [p_ for p_ in self._providers() if providers is None or p_ in providers]:
-                cached = store.label_search(provider, kind, key)
-                fresh = cached is not None and (self.max_age is None or (age_days(cached["fetched_at"]) or 0) <= self.max_age)
-                if cached is not None and (fresh or self.cache_only):
-                    results = cached["results"]
-                elif self.cache_only or provider in self.dead:
+        for provider in [p_ for p_ in self._providers() if providers is None or p_ in providers]:
+            cached = store.label_search(provider, kind, key)
+            fresh = cached is not None and (self.max_age is None or (age_days(cached["fetched_at"]) or 0) <= self.max_age)
+            if cached is not None and (fresh or self.cache_only):
+                results = cached["results"]
+            elif self.cache_only or provider in self.dead:
+                continue
+            elif self.deadline is not None and time.monotonic() > self.deadline:
+                self.out_of_time = True
+                if cached is None:
                     continue
-                elif self.deadline is not None and time.monotonic() > self.deadline:
-                    self.out_of_time = True
+                results = cached["results"]
+            else:
+                self.asked += 1
+                results = {"ols": _ols, "bioportal": _bioportal, "wikidata": _wikidata}[provider](
+                    name, kind, self.timeout, self.api_key)
+                if results is None:
+                    self.dead.add(provider)
                     if cached is None:
                         continue
                     results = cached["results"]
                 else:
-                    self.asked += 1
-                    results = {"ols": _ols, "bioportal": _bioportal, "wikidata": _wikidata}[provider](
-                        name, kind, self.timeout, self.api_key)
-                    if results is None:
-                        self.dead.add(provider)
-                        if cached is None:
-                            continue
-                        results = cached["results"]
-                    else:
-                        store.save_label_search(provider, kind, key, results)
-                out += [(r["iri"], r["label"], kind, "label", r["source"]) for r in results
-                        if norm(r["label"]) == key and not PLACEHOLDER.match(r["iri"])]
-        finally:
-            store.close()
+                    store.save_label_search(provider, kind, key, results)
+            out += [(r["iri"], r["label"], kind, "label", r["source"]) for r in results
+                    if norm(r["label"]) == key and not PLACEHOLDER.match(r["iri"])]
         return out
+
+    def _open(self) -> TermStore | None:
+        """One connection for the searcher's lifetime (a check looks up hundreds of terms)."""
+        if self._store is None and not self._unavailable:
+            try:
+                self._store = TermStore(self.cache)
+            except Exception:  # noqa: BLE001 - no writable database: no online search
+                self._unavailable = True
+        return self._store
+
+    def close(self) -> None:
+        if self._store is not None:
+            self._store.close()
+            self._store = None
+
+    def __del__(self):
+        with suppress(Exception):
+            self.close()
 
 
 def _get_json(url, params, timeout, headers=None):

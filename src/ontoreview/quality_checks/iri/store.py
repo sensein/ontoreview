@@ -26,6 +26,7 @@ import os
 import re
 import sqlite3
 import sys
+from contextlib import suppress
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -80,6 +81,7 @@ CREATE TABLE IF NOT EXISTS label_searches (
 # columns added after the table first shipped: (table, column, type)
 MIGRATIONS = [("run_results", "release", "TEXT"), ("run_results", "stale", "INTEGER")]
 KEEP_RUNS = 500
+BATCH = 50_000         # rows per insert batch when storing a vocabulary
 
 CLASS_TYPES = {str(OWL.Class), str(RDFS.Class)}
 PROPERTY_TYPES = {str(RDF.Property), str(OWL.ObjectProperty), str(OWL.DatatypeProperty),
@@ -185,13 +187,16 @@ class TermStore:
             self.db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True, timeout=30)
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            self.db = sqlite3.connect(path, timeout=30)
+            # a background worker may hold the write lock while it merges a large vocabulary: wait for it
+            self.db = sqlite3.connect(path, timeout=180)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys=ON")
         version = self.db.execute("PRAGMA user_version").fetchone()[0]
         if version > SCHEMA_VERSION or (readonly and version < 1):
             raise ValueError(f"Unsupported term database schema: {version}")
         if not readonly:
+            with suppress(sqlite3.Error):      # readers are never blocked by a writer (background downloads)
+                self.db.execute("PRAGMA journal_mode=WAL")
             self.db.executescript(SCHEMA)
             for table, column, kind in MIGRATIONS:
                 cols = {r[1] for r in self.db.execute(f"PRAGMA table_info({table})")}
@@ -232,7 +237,8 @@ class TermStore:
         result["deprecated"] = bool(result["deprecated"])
         return result
 
-    def save(self, key, graph, source_url, payload, provenance: dict | None = None, keep=None) -> int:
+    def save(self, key, graph, source_url, payload, provenance: dict | None = None, keep=None,
+             on_batch=None) -> int:
         """Index the typed subjects of an RDF graph as document ``key``. Returns the number of terms."""
         headers = sorted(str(s) for s in graph.subjects(RDF.type, OWL.Ontology) if isinstance(s, URIRef))
         metadata = {
@@ -256,26 +262,53 @@ class TermStore:
             deprecated = any(str(v).lower() in ("true", "1") for v in graph.objects(subject, OWL.deprecated))
             rows.append((str(subject), types, labels, deprecated))
         return self.save_rows(key, rows, source_url, hashlib.sha256(payload).hexdigest(),
-                              {**metadata, **(provenance or {})}, keep=keep)
+                              {**metadata, **(provenance or {})}, keep=keep, on_batch=on_batch)
 
     def save_rows(self, key, rows, source_url: str, sha256: str, metadata: dict,
-                  keep=None) -> int:
+                  keep=None, on_batch=None) -> int:
         """Store ``rows`` = [(iri, types, labels, deprecated)] as document ``key`` (replacing it).
 
-        ``keep(iri)`` filters the rows (e.g. drop terms of another catalogued vocabulary)."""
-        terms, names = [], []
-        for iri, types, labels, deprecated in rows:
-            if keep is not None and not keep(iri):
-                continue
-            terms.append((key, iri, json.dumps(list(types)), json.dumps(list(labels)), int(bool(deprecated))))
-            names += name_rows(key, iri, types, labels, deprecated)
+        ``keep(iri)`` filters the rows (e.g. drop terms of another catalogued vocabulary); ``on_batch(count)``
+        is called after each written batch (progress)."""
+        # one transaction, written in batches: millions of rows (NCBITaxon) never sit in memory at once
+        count, terms, names = 0, [], []
         with self.db:
             self.db.execute("DELETE FROM documents WHERE key=?", (key,))
             self.db.execute("INSERT INTO documents VALUES (?,?,?,?,?)",
                             (key, source_url, _now(), sha256, json.dumps(metadata)))
-            self.db.executemany("INSERT OR REPLACE INTO terms VALUES (?,?,?,?,?)", terms)
-            self.db.executemany("INSERT INTO names VALUES (?,?,?,?,?,?)", names)
-        return len(terms)
+            for iri, types, labels, deprecated in rows:
+                if keep is not None and not keep(iri):
+                    continue
+                terms.append((key, iri, json.dumps(list(types)), json.dumps(list(labels)), int(bool(deprecated))))
+                names += name_rows(key, iri, types, labels, deprecated)
+                count += 1
+                if len(terms) >= BATCH:
+                    self._write_batch(terms, names)
+                    terms, names = [], []
+                    if on_batch:
+                        on_batch(count)
+            self._write_batch(terms, names)
+            if on_batch:
+                on_batch(count)
+        return count
+
+    def _write_batch(self, terms: list, names: list) -> None:
+        self.db.executemany("INSERT OR REPLACE INTO terms VALUES (?,?,?,?,?)", terms)
+        self.db.executemany("INSERT INTO names VALUES (?,?,?,?,?,?)", names)
+
+    def merge_from(self, staging: Path, key: str) -> None:
+        """Replace document ``key`` with the one stored in the database file ``staging``, in one short
+        transaction (a large vocabulary is parsed and indexed in the staging file first, so the shared
+        database is locked only while the rows are copied)."""
+        self.db.execute("ATTACH DATABASE ? AS staging", (str(staging),))
+        try:
+            with self.db:
+                self.db.execute("DELETE FROM documents WHERE key=?", (key,))
+                self.db.execute("INSERT INTO documents SELECT * FROM staging.documents WHERE key=?", (key,))
+                self.db.execute("INSERT OR REPLACE INTO terms SELECT * FROM staging.terms WHERE document_key=?", (key,))
+                self.db.execute("INSERT INTO names SELECT * FROM staging.names WHERE document_key=?", (key,))
+        finally:
+            self.db.execute("DETACH DATABASE staging")
 
     def backfill_names(self) -> None:
         """Fill ``names`` for documents stored before schema version 5."""
@@ -307,6 +340,10 @@ class TermStore:
 
     def document_keys(self) -> set[str]:
         return {r[0] for r in self.db.execute("SELECT key FROM documents")}
+
+    def document_times(self) -> dict[str, str]:
+        """Document key → retrieval time (ISO), to tell which copy of a vocabulary is newer."""
+        return {r[0]: r[1] for r in self.db.execute("SELECT key, fetched_at FROM documents")}
 
     def label_search(self, provider: str, kind: str, query: str) -> dict | None:
         row = self.db.execute("SELECT fetched_at, payload FROM label_searches WHERE provider=? AND kind=? AND query=?",

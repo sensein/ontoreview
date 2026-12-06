@@ -297,9 +297,7 @@ async def test_updates_tab_checks_and_updates(tmp_path, monkeypatch):
         {"id": "skos", "name": "SKOS", "where": "bundled", "status": "unchanged", "version": None, "age_days": 40.0,
          "fetched_at": "2026-11-01T00:00:00+00:00"}])
     updated = []
-    monkeypatch.setattr(maintenance, "update_vocabularies",
-                        lambda db, ids, **k: updated.extend(ids) or [{"id": i, "ok": True, "terms": 1, "changed": True}
-                                                                    for i in ids])
+    monkeypatch.setattr(maintenance, "start_worker", lambda db, ids, **k: updated.extend(ids) or 4242)
     monkeypatch.setattr(maintenance, "missing_large", lambda db, cat: [])
     async with user_simulation(root=build_page) as user:
         await user.open("/terms")
@@ -309,7 +307,7 @@ async def test_updates_tab_checks_and_updates(tmp_path, monkeypatch):
         await user.should_see(marker="term-update", retries=30)
         await user.should_see("1 changed", retries=5)
         user.find(marker="term-update").click()
-        await user.should_see("updated 1 of 1", retries=30)
+        await user.should_see("downloading 1 in the background", retries=30)
     assert updated == ["prov"]
 
 
@@ -328,3 +326,119 @@ def test_cli_terms_update_and_catalog(monkeypatch):
     assert r.exit_code == 0 and "prov: 5 terms (changed)" in r.output
     r = CliRunner().invoke(app, ["terms", "catalog"])
     assert r.exit_code == 0 and "ncbitaxon" in r.output and "large" in r.output
+
+
+def test_update_reports_progress_and_newest_copy_wins(monkeypatch, tmp_path):
+    db = default_cache_path()
+    catalog = [{"id": "v", "ontology_iri": "http://v.test/", "term_namespace": "http://v.test/", "placement": "core",
+                "download_url": "http://v.test/v.ttl"},
+               {"id": "bad", "ontology_iri": "http://bad.test/", "term_namespace": "http://bad.test/",
+                "placement": "core", "download_url": "http://bad.test/x"}]
+    monkeypatch.setattr(iri, "load_catalog", lambda *a, **k: catalog)
+
+    def fake_fetch_into(store, entry, cat, report=None, **kw):
+        if entry["id"] == "bad":
+            raise ValueError("404")
+        report(phase="downloading", bytes=5_000_000, total=10_000_000)
+        n = store.save_rows(entry["ontology_iri"], [("http://v.test/1", ["http://www.w3.org/2002/07/owl#Class"],
+                                                     ["v thing"], False)], "u", "1" * 64, {},
+                            on_batch=lambda c: report(phase="storing", terms=c))
+        return {"terms": n, "sha256": "1" * 64}
+    monkeypatch.setattr(sources, "fetch_into", fake_fetch_into)
+    maintenance.PROGRESS.clear()
+    out = maintenance.update_vocabularies(db, ["v", "bad"])
+    assert [r["ok"] for r in out] == [True, False]
+    assert maintenance.PROGRESS["v"]["phase"] == "done" and maintenance.PROGRESS["v"]["terms"] == 1
+    assert maintenance.PROGRESS["bad"]["phase"] == "failed" and "404" in maintenance.PROGRESS["bad"]["error"]
+    import os  # another (live) worker is fetching it
+    folder = maintenance.progress_dir(db)
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / f"{os.getppid()}.json").write_text(json.dumps({"pid": os.getppid(),
+                                                             "items": {"v": {"phase": "downloading"}}}))
+    assert maintenance.update_vocabularies(db, ["v"])[0]["skipped"]
+    (folder / f"{os.getppid()}.json").unlink()
+    maintenance.PROGRESS.clear()
+
+
+def test_an_older_cached_copy_does_not_hide_a_newer_bundle(tmp_path):
+    bundle, cache = tmp_path / "b.sqlite3", tmp_path / "c.sqlite3"
+    _db_with(cache, "http://v.test/", "http://v.test/Old", "gadget")          # cached first (older)
+    import time
+    time.sleep(0.01)
+    _db_with(bundle, "http://v.test/", "http://v.test/New", "gadget")         # bundled later (newer)
+    assert {r[0] for r in reuse.TermIndex(bundle, cache).get("gadget")} == {"http://v.test/New"}
+
+
+def test_python_api_for_the_term_database(tmp_path, monkeypatch):
+    import ontoreview
+    f = tmp_path / "v.ttl"
+    f.write_text(VOCAB)
+    res = ontoreview.terms.add(f)
+    assert res["key"] == "http://v.test/" and res["terms"] >= 1
+    assert any(h["iri"] == "http://v.test/Widget" for h in ontoreview.terms.search("widget"))
+    assert any(g["group"] == "http://v.test/" for g in ontoreview.terms.vocabularies())
+    assert any(e["id"] == "ncbitaxon" for e in ontoreview.terms.catalog())
+    monkeypatch.setattr(maintenance, "check_updates", lambda db, **k: [
+        {"id": "prov", "status": "changed"}, {"id": "skos", "status": "unknown"}, {"id": "org", "status": "unchanged"}])
+    monkeypatch.setattr(maintenance, "update_vocabularies", lambda db, ids, **k: [{"id": i, "ok": True} for i in ids])
+    assert [r["id"] for r in ontoreview.terms.update()] == ["prov"]
+    assert [r["id"] for r in ontoreview.terms.update(include_unknown=True)] == ["prov", "skos"]
+    assert ontoreview.terms.remove("http://v.test/")
+
+
+def test_worker_progress_cancel_and_interrupted(tmp_path, monkeypatch):
+    import subprocess
+    import sys
+    db = tmp_path / "iri.sqlite3"
+    folder = maintenance.progress_dir(db)
+    folder.mkdir(parents=True)
+    proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+    try:
+        (folder / f"{proc.pid}.json").write_text(json.dumps(
+            {"pid": proc.pid, "items": {"ncbitaxon": {"phase": "downloading", "bytes": 10, "total": 100}}}))
+        assert maintenance.active(db) == ["ncbitaxon"]
+        assert maintenance.cancel(db) == ["ncbitaxon"]
+        proc.wait(timeout=10)
+        assert maintenance.progress(db)["ncbitaxon"]["phase"] == "cancelled" and maintenance.active(db) == []
+    finally:
+        proc.kill()
+    # a worker that died while downloading: shown as interrupted, not as running forever
+    (folder / "999999.json").write_text(json.dumps({"pid": 999999, "items": {"pr": {"phase": "storing"}}}))
+    pr = maintenance.progress(db)["pr"]
+    assert pr["phase"] == "failed" and "interrupted" in pr["error"]
+
+
+def test_obo_vocabulary_is_merged_from_a_staging_database(monkeypatch, tmp_path):
+    body = OBO_TEXT.encode()
+
+    def fake_stream(url, dest, timeout, headers=None, report=None):
+        dest.write_bytes(body)
+        return {"requested_url": url, "final_url": url, "http_status": 200, "bytes": len(body), "sha256": "a" * 64,
+                "etag": None, "last_modified": None, "redirects": [], "content_type": "text/plain"}
+    monkeypatch.setattr(sources, "_stream", fake_stream)
+    entry = {"id": "toy", "ontology_iri": "http://purl.obolibrary.org/obo/toy.owl",
+             "term_namespace": "http://toy.test/TOY_", "download_url": "http://x/toy.obo", "format": "obo",
+             "obo_idspaces": {"TOY": "http://toy.test/TOY_"}}         # example.net is a placeholder: not indexed
+    store = TermStore(tmp_path / "c.sqlite3")
+    seen = []
+    try:
+        res = sources.fetch_into(store, entry, [entry], report=lambda **kw: seen.append(kw.get("phase")))
+        assert res["terms"] == 2 and store.names_for(["brainregion"])[0][1].endswith("TOY_0001")
+        assert "storing" in seen and store.db.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
+    finally:
+        store.close()
+
+
+def test_a_worker_does_not_skip_its_own_queued_items(monkeypatch, tmp_path):
+    import os
+    db = tmp_path / "iri.sqlite3"
+    folder = maintenance.progress_dir(db)
+    folder.mkdir(parents=True)
+    (folder / f"{os.getpid()}.json").write_text(json.dumps({"pid": os.getpid(), "items": {"v": {"phase": "queued"}}}))
+    catalog = [{"id": "v", "ontology_iri": "http://v.test/", "term_namespace": "http://v.test/", "placement": "core",
+                "download_url": "http://v.test/v.ttl"}]
+    monkeypatch.setattr(iri, "load_catalog", lambda *a, **k: catalog)
+    monkeypatch.setattr(sources, "fetch_into", lambda store, entry, cat, report=None, **kw: {"terms": 1, "sha256": "x"})
+    out = maintenance.update_vocabularies(db, ["v"])
+    assert out[0]["ok"] and not out[0].get("skipped")
+    maintenance.PROGRESS.clear()
