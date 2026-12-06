@@ -186,7 +186,7 @@ OntoReview sends anonymous usage statistics (country, commands and quality check
 | `ontoreview init SOURCE` | Create `ontoreview.toml` and a CI workflow |
 | `ontoreview deploy DOCS REPO` | Publish a website with GitHub Pages |
 | `ontoreview history list / show / rerun / export` | The app's run history |
-| `ontoreview terms search / add / remove / update / download --large` | The term database (check for updates, large vocabularies) |
+| `ontoreview terms search / add / remove / update / prune / download --large` | The term database (check for updates, remove outdated copies, large vocabularies) |
 | `ontoreview references search QUERY` | Find reference ontologies (OLS, BioPortal) for `--cdi` |
 | `ontoreview creators search NAME` | ORCID iDs for a creator |
 | `ontoreview cq-template FILE` | A starter competency-questions file |

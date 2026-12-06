@@ -79,7 +79,7 @@ Results are not shown in run order. Built-in findings are sorted by severity (er
 Each class and property defined in the ontology is looked up by label and by local name:
 
 - in the **term database**: 101 bundled vocabularies (W3C/DCMI metadata, Schema.org, DBpedia, upper-level ontologies, units, biomedical, neuroscience, privacy and cultural-heritage vocabularies; the list, sources, versions and checksums are in [default_term_database.md](default_term_database.md)), plus everything in your cache (vocabularies you added, terms verified by the IRI checks, and the large OBO vocabularies NCBITaxon, PR, ChEBI and NCIT once downloaded);
-- when the network is allowed, in **OLS and BioPortal** (exact label search; BioPortal needs `BIOPORTAL_API_KEY`), so terms of any ontology they index are found too. Searches are cached for `iri_cache_days`, and a run spends at most `reuse_budget` seconds on them;
+- when the network is allowed, in **OLS and BioPortal** (exact label search; BioPortal needs `BIOPORTAL_API_KEY`), so terms of any ontology they index are found too. Searches run in parallel (8 at a time, with progress in the build log), are cached for `iri_cache_days`, and a run spends at most `reuse_budget` seconds on them;
 - in **Wikidata**, only as an extra `skos:exactMatch` link offered when a vocabulary term was found. Almost every label has a Wikidata item, so a Wikidata match alone is never reported.
 
 Deprecated terms are never suggested, a term already linked to the candidate (equivalence, subclass/subproperty, SKOS mapping) is not reported, and a candidate of another kind (a class named like a standard property) is reported as a kind mismatch. With `reuse_online = false` or `--offline`, only the term database is used and the result is the same on every run.
@@ -313,6 +313,7 @@ ontoreview terms add https://www.w3.org/ns/dcat3.ttl       # add a vocabulary to
 ontoreview terms catalog                                   # catalogued vocabularies and their sources
 ontoreview terms download --large                          # NCBITaxon, PR, ChEBI, NCIT into the cache
 ontoreview terms refresh --stale                           # fetch vocabularies older than 30 days again
+ontoreview terms prune                                     # remove cached copies the newer bundle replaces
 ```
 
 The term database ships with the package (xz-compressed, unpacked once into the cache folder on first use). The large vocabularies (about 3 GB) are downloaded only when you click **Download** on **Term database › Updates** (or run `ontoreview terms download --large`); set `term_db_large = true` to have the app fetch them by itself. To get newer releases, open **Term database › Updates** and click **Check for updates**: each vocabulary's source is asked whether it changed (ETag / Last-Modified), and **Update** fetches the changed ones into the cache, where they take precedence over the bundled copy (`ontoreview terms update` does the same; `term_db_auto_update = true` also does it in the background). A source that cannot be reached keeps the snapshot it had, so a moved or unavailable server never removes a vocabulary. Set `ONTOREVIEW_NO_TERM_DB_MAINTENANCE=1` to turn the background work off.

@@ -491,6 +491,30 @@ def refresh_document(key: str, db: str | Path | None = None, timeout: float = 30
         cache.close()
 
 
+def superseded(db: str | Path | None = None) -> list[dict]:
+    """Cached vocabularies that a newer bundled copy replaces (left by earlier versions; never used)."""
+    groups = list_groups(db)
+    bundled = {g["group"]: g["fetched_at"] for g in groups if g["where"] == "bundled"}
+    return [g for g in groups if g["where"] == "cache" and g["group"] in bundled
+            and (g["fetched_at"] or "") < bundled[g["group"]]]
+
+
+def prune_superseded(db: str | Path | None = None) -> list[str]:
+    """Remove the cached copies :func:`superseded` lists. Returns the removed vocabularies' titles."""
+    from ..reuse import reset_index
+    gone = superseded(db)
+    cache = TermStore(Path(db) if db else default_cache_path())
+    try:
+        with cache.db:
+            for g in gone:
+                for k in g["keys"]:
+                    cache.db.execute("DELETE FROM documents WHERE key=?", (k,))
+    finally:
+        cache.close()
+    reset_index()
+    return [g["title"] for g in gone]
+
+
 def remove_document(key: str, db: str | Path | None = None) -> bool:
     """Remove a cached snapshot (bundled snapshots are read-only)."""
     cache = TermStore(Path(db) if db else default_cache_path())
@@ -528,7 +552,7 @@ def cdi_run_references(run_id: int, db: str | Path | None = None) -> list[dict]:
         cache.close()
 
 
-__all__ = ["add_document", "bundled_db", "download_vocabularies", "cdi_run_references", "check_iris", "list_documents", "list_groups", "load_catalog",
+__all__ = ["add_document", "bundled_db", "download_vocabularies", "prune_superseded", "superseded", "cdi_run_references", "check_iris", "list_documents", "list_groups", "load_catalog",
            "recent_cdi_runs", "recent_runs", "refresh_document",
            "release_mismatches", "remove_document",
            "run_iri_checks", "search_terms"]

@@ -44,6 +44,13 @@ def remove(key: str, *, db: str | Path | None = None) -> bool:
     return ok
 
 
+@_api("terms.prune")
+def prune(*, db: str | Path | None = None) -> list[str]:
+    """Remove cached copies that a newer bundled copy replaces (left by earlier versions). Returns their titles."""
+    from .quality_checks import iri
+    return iri.prune_superseded(db)
+
+
 @_api("terms.search")
 def search(query: str, *, limit: int = 50, db: str | Path | None = None) -> list[dict]:
     """Terms whose IRI or label contains ``query``, exact matches first (bundled and cached)."""
@@ -91,4 +98,4 @@ def download(ids: list[str] | None = None, *, large: bool = False, db: str | Pat
     return iri.download_vocabularies(ids, large=large, db=db)
 
 
-__all__ = ["add", "catalog", "check_updates", "download", "remove", "search", "update", "vocabularies"]
+__all__ = ["add", "catalog", "check_updates", "download", "prune", "remove", "search", "update", "vocabularies"]

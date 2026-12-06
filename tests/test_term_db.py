@@ -452,3 +452,37 @@ def test_large_vocabularies_are_opt_in(monkeypatch):
     monkeypatch.setattr(maintenance, "_started", False)
     monkeypatch.setattr(maintenance, "start_worker", lambda *a, **k: pytest.fail("downloaded without being asked"))
     assert maintenance.start_background(ev) is None
+
+
+def test_prune_removes_only_cached_copies_older_than_the_bundle(tmp_path, monkeypatch):
+    bundle, cache = tmp_path / "b.sqlite3", tmp_path / "c.sqlite3"
+    _db_with(cache, "http://v.test/", "http://v.test/A", "alpha")             # cached first: older
+    _db_with(cache, "http://w.test/", "http://w.test/B", "beta")              # only in the cache: kept
+    import time
+    time.sleep(0.01)
+    _db_with(bundle, "http://v.test/", "http://v.test/A", "alpha")            # bundled later: newer
+    monkeypatch.setattr(iri, "bundled_db", lambda: bundle)
+    assert [g["group"] for g in iri.superseded(cache)] == ["http://v.test/"]
+    iri.prune_superseded(cache)
+    st = TermStore(cache)
+    try:
+        assert st.document_keys() == {"http://w.test/"}
+    finally:
+        st.close()
+
+
+def test_online_searches_are_planned_then_run_in_parallel(monkeypatch, tmp_path):
+    import threading
+    seen = set()
+
+    def ols(name, kind, *a):
+        seen.add(threading.get_ident())
+        return [{"iri": "http://purl.obolibrary.org/obo/XYZ_1", "label": name, "source": "OLS (xyz)"}] \
+            if name.lower() == "frobnicator" else []
+    monkeypatch.setattr(reuse, "_ols", ols)
+    p = tmp_path / "farm.ttl"
+    p.write_text(HEAD + "".join(f':T{i} a owl:Class ; rdfs:label "thing number {i}"@en .\n' for i in range(30))
+                 + ':Frobnicator a owl:Class ; rdfs:label "frobnicator"@en .\n')
+    _, r = check(str(p), evaluation=OFF)
+    assert any("OLS (xyz)" in f.message for f in r.findings if f.rule == "OR029")
+    assert len(seen) > 1                                                   # several worker threads

@@ -48,6 +48,7 @@ WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 WIKIDATA = "Wikidata"
 BIOPORTAL_SEARCH = "https://data.bioontology.org/search"
 ONLINE_ROWS = 25
+PROGRESS: dict = {"done": 0, "total": 0, "what": ""}     # the running online search, for the app
 
 
 @dataclass(frozen=True)
@@ -161,6 +162,7 @@ class OnlineSearch:
         self.wikidata = wikidata
         self._store: TermStore | None = None
         self._unavailable = False
+        self.collecting: set | None = None
         self.dead: set[str] = set()
         self.asked = 0
         self.out_of_time = False
@@ -185,6 +187,11 @@ class OnlineSearch:
                 results = cached["results"]
             elif self.cache_only or provider in self.dead:
                 continue
+            elif self.collecting is not None:     # planning pass: note what to fetch, fetch later in parallel
+                self.collecting.add((name, kind, provider))
+                if cached is None:
+                    continue
+                results = cached["results"]
             elif self.deadline is not None and time.monotonic() > self.deadline:
                 self.out_of_time = True
                 if cached is None:
@@ -204,6 +211,44 @@ class OnlineSearch:
             out += [(r["iri"], r["label"], kind, "label", r["source"]) for r in results
                     if norm(r["label"]) == key and not PLACEHOLDER.match(r["iri"])]
         return out
+
+    def prefetch(self, wanted: set, workers: int = 8, log=None) -> int:
+        """Run the searches ``wanted`` = {(name, kind, provider)} in parallel (``workers`` at a time) within
+        the time budget, and cache them. Returns how many were asked. Progress goes to :data:`PROGRESS`."""
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        store = self._open()
+        if store is None or not wanted:
+            return 0
+        funcs = {"ols": _ols, "bioportal": _bioportal, "wikidata": _wikidata}
+        todo = sorted(w for w in wanted if w[2] not in self.dead)
+        PROGRESS.update(done=0, total=len(todo), what="searching OLS" + (" and Wikidata" if self.wikidata else ""))
+        if log:
+            log.info("Missed reuse: searching %s for %d names…", PROGRESS["what"][10:], len(todo))
+        done = 0
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            futures = {}
+            for name, kind, provider in todo:
+                if self.deadline is not None and time.monotonic() > self.deadline:
+                    self.out_of_time = True
+                    break
+                futures[pool.submit(funcs[provider], name, kind, self.timeout, self.api_key)] = (name, kind, provider)
+            for fut in as_completed(futures):
+                name, kind, provider = futures[fut]
+                try:
+                    results = fut.result()
+                except Exception:  # noqa: BLE001
+                    results = None
+                if results is None:
+                    self.dead.add(provider)
+                else:
+                    store.save_label_search(provider, kind, norm(name), results)    # one thread writes
+                done += 1
+                self.asked += 1
+                PROGRESS["done"] = done
+                if log and (done % 25 == 0 or done == len(futures)):
+                    log.info("Missed reuse: %d of %d names searched", done, len(futures))
+        PROGRESS.update(done=0, total=0, what="")
+        return done
 
     def _open(self) -> TermStore | None:
         """One connection for the searcher's lifetime (a check looks up hundreds of terms)."""
@@ -383,6 +428,24 @@ def find_reuse_candidates(term, graph: Graph, ontology, config, online: OnlineSe
     return candidates(term, graph, own, index, online)
 
 
+def prefetch_online(terms, graph: Graph, ontology, config, online: OnlineSearch | None, log=None) -> None:
+    """Before OR029 looks at each term: find which online searches it will need and run them in parallel
+    (vocabulary searches first, then Wikidata for the terms that found a vocabulary match), so the check
+    then reads them from the cache instead of waiting for one request after another."""
+    if online is None:
+        return
+    for _ in range(2):                       # pass 1: OLS / BioPortal; pass 2: Wikidata (needs pass 1's results)
+        online.collecting = set()
+        try:
+            for t in terms:
+                find_reuse_candidates(t, graph, ontology, config, online)
+        finally:
+            wanted, online.collecting = online.collecting, None
+        if not wanted:
+            break
+        online.prefetch(wanted, log=log)
+
+
 _INDEXES: dict[str, TermIndex] = {}       # one per database for the process; reset by reset_index()
 
 
@@ -391,4 +454,4 @@ def reset_index() -> None:
     _INDEXES.clear()
 
 
-__all__ = ["Candidate", "find_reuse_candidates", "reset_index", "OnlineSearch", "TermIndex", "candidates", "curie", "norm", "online_search", "term_index"]
+__all__ = ["Candidate", "PROGRESS", "find_reuse_candidates", "prefetch_online", "reset_index", "OnlineSearch", "TermIndex", "candidates", "curie", "norm", "online_search", "term_index"]

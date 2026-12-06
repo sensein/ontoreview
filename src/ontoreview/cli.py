@@ -995,6 +995,16 @@ def terms_remove(key: str = typer.Argument(..., help="Vocabulary key (see `terms
     console.print(f"[green]✓[/] removed {_rich_escape(key)}")
 
 
+@terms_app.command("prune")
+def terms_prune() -> None:
+    """Remove cached copies that a newer bundled copy replaces (left by earlier versions; never used)."""
+    from . import terms
+
+    gone = terms.prune()
+    console.print(f"[green]✓[/] removed {len(gone)} outdated cop{'y' if len(gone) == 1 else 'ies'}"
+                  + (f": {_rich_escape(', '.join(gone))}" if gone else ""))
+
+
 @terms_app.command("runs")
 def terms_runs(limit: int = typer.Option(20, "--limit", "-n"),
                cdi: bool = typer.Option(False, "--cdi", help="Cross-domain interoperability runs instead.")) -> None:

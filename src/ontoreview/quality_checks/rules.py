@@ -316,11 +316,13 @@ def multiple_domain_range(ctx):
       "term database and, when online, OLS and BioPortal). Reusing the standard IRI, or declaring the "
       "two equivalent, makes the ontology interoperable with data that already uses it.")
 def missed_reuse(ctx):
-    from .reuse import find_reuse_candidates, online_search
+    import logging
+
+    from .reuse import find_reuse_candidates, online_search, prefetch_online
     online = online_search(ctx.config.evaluation)
-    for t in _own(ctx):
-        if t.deprecated:
-            continue
+    terms = [t for t in _own(ctx) if not t.deprecated]
+    prefetch_online(terms, ctx.graph, ctx.ontology, ctx.config, online, logging.getLogger("ontoreview.reuse"))
+    for t in terms:
         found = [c for c in find_reuse_candidates(t, ctx.graph, ctx.ontology, ctx.config, online)
                  if not c.source.startswith("Wikidata")]      # Wikidata: a link option, never a finding alone
         same = [c for c in found if c.same_kind]

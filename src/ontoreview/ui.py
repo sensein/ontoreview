@@ -2159,8 +2159,19 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             Quality issues page with this build waiting there. Returns the job to build right away, or None."""
             from .fixes import FixSession
 
+            from .quality_checks.reuse import PROGRESS as REUSE
+
             run_btn.disable()
             run_btn.text = "Checking…"
+
+            def show_progress() -> None:     # the online missed-reuse search can take a while: show it moving
+                if run_btn.is_deleted:
+                    return
+                if REUSE["total"]:
+                    run_btn.text = f"Checking… {REUSE['what'] or 'searching'}: {REUSE['done']} of {REUSE['total']}"
+                elif run_btn.text.startswith("Checking… searching"):
+                    run_btn.text = "Checking… suggesting fixes"
+            ticker = ui.timer(0.5, show_progress)
             try:
                 ov = {k: v for k, v in job.overrides().items() if k in ("evaluation", "load_imports", "include_individuals",
                                                                          "reason", "competency_questions")}
@@ -2170,6 +2181,7 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                 logging.getLogger(__name__).debug("fix review skipped: %s", e)
                 return job
             finally:
+                ticker.cancel()
                 if not run_btn.is_deleted:
                     run_btn.enable()
                     refresh()
@@ -4896,6 +4908,12 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                     ui.table(rows=data, columns=cols, row_key="id", pagination={"rowsPerPage": 25}) \
                         .classes("or-table").props("flat dense wrap-cells").mark("term-results")
 
+        async def prune() -> None:
+            gone = await run.io_bound(iri_db.prune_superseded)
+            notify(f"Removed {len(gone)} outdated cop{'y' if len(gone) == 1 else 'ies'}." if gone else
+                   "Nothing to remove.", "positive" if gone else "info")
+            await show_docs()
+
         async def show_docs() -> None:
             from urllib.parse import urlsplit
 
@@ -4914,8 +4932,18 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                            ("bundled", "Bundled with OntoReview", "Read-only W3C vocabulary snapshots "
                                             "(see data/iri/THIRD_PARTY_NOTICES.txt). Click one for details.")):
                     section = [g for g in groups if g["where"] == where]
+                    bundled_at = {g["group"]: g["fetched_at"] for g in groups if g["where"] == "bundled"}
+                    outdated = {g["group"] for g in section if where == "cache" and g["group"] in bundled_at
+                                and (g["fetched_at"] or "") < bundled_at[g["group"]]}
                     with ui.card().classes("or-card w-full").props("flat"), ui.column().classes("or-sec gap-2 w-full"):
-                        ui.label(f"{title} ({len(section)})").classes("or-h2")
+                        with ui.row().classes("w-full items-center justify-between"):
+                            ui.label(f"{title} ({len(section)})").classes("or-h2")
+                            if outdated:
+                                ui.button(f"Remove {len(outdated)} outdated cop{'y' if len(outdated) == 1 else 'ies'}",
+                                          icon="cleaning_services", on_click=lambda: background_tasks.create(prune())) \
+                                    .props("outline no-caps").mark("term-prune") \
+                                    .tooltip("Copies cached by earlier versions that the newer bundled copy replaces; "
+                                             "they are not used")
                         ui.label(hint).classes("or-hint")
                         if not section:
                             ui.label("Nothing here yet. Add an ontology, or run a build: external terms are cached "
@@ -4939,6 +4967,9 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                                         .classes("or-hint ellipsis w-full").style(
                                             "color: var(--or-warn, #B54708)" if old else "")
                                     ui.label(g["group"]).classes("or-hint or-mono ellipsis w-full").style("font-size: 11px")
+                                    if g["group"] in outdated:
+                                        ui.label("Older than the bundled copy · not used").classes("or-hint") \
+                                            .style("color: var(--or-warn, #B54708)")
                                 ui.button("Browse", on_click=lambda g=g: browse_group(g)) \
                                     .props("flat dense no-caps").on("click.stop", lambda: None)
                                 ui.icon("chevron_right", size="20px").classes("or-muted")
