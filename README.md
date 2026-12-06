@@ -124,6 +124,12 @@ Watch the OntoReview demo to explore ontology quality assessment, interoperabili
 > pip install "ontoreview[ui,cdi]"
 > ```
 
+**Another walkthrough**
+
+[![Watch the OntoReview walkthrough](https://img.youtube.com/vi/OSnNhX7G2kc/maxresdefault.jpg)](https://youtu.be/OSnNhX7G2kc)
+
+▶️ **[Watch on YouTube](https://youtu.be/OSnNhX7G2kc)**
+
 ## Settings and defaults
 
 Every check runs by default and is skipped quietly when what it needs is missing (for example,
