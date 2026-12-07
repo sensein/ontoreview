@@ -56,8 +56,14 @@ def copy_previous(old: Path, store: TermStore, key: str) -> int:
         src.close()
 
 
+def _cell(value, limit: int | None = None) -> str:
+    """One table cell: a single line (some vocabularies put a whole paragraph in owl:versionInfo), no pipes."""
+    s = " ".join(str(value).split()).replace("|", "\\|")
+    return s if limit is None or len(s) <= limit else s[:limit - 1].rstrip() + "…"
+
+
 def provenance_table(manifest: list[dict]) -> str:
-    lines = ["| id | Vocabulary | Terms | Version | Retrieved (UTC) | Source (final URL) | SHA-256 | Licence |",
+    lines = ["| id | Vocabulary | Terms | Version | Retrieved (UTC) | Source | SHA-256 | Licence |",
              "|---|---|---|---|---|---|---|---|"]
     for m in sorted(manifest, key=lambda m: m["id"]):
         meta = m.get("metadata") or {}
@@ -65,9 +71,11 @@ def provenance_table(manifest: list[dict]) -> str:
                    or meta.get("data_version") or "not stated")
         lic = ", ".join(meta.get("licenses") or []) or "not stated"
         status = "" if m.get("status") == "fetched" else f" ({m.get('status')})"
-        lines.append(f"| {m['id']} | {m.get('name', '')}{status} | {m.get('terms', 0):,} | `{version}` | "
-                     f"{(m.get('fetched_at') or '')[:19].replace('T', ' ')} | {m.get('source_url', '')} | "
-                     f"`{(m.get('sha256') or '')[:12]}` | {lic} |")
+        # the requested URL is stable; a redirect target can be a signed, expiring download link
+        source = meta.get("requested_url") or (m.get("source_url") or "").split("?")[0]
+        lines.append(f"| {m['id']} | {_cell(m.get('name', ''))}{status} | {m.get('terms', 0):,} | "
+                     f"`{_cell(version, 80)}` | {(m.get('fetched_at') or '')[:19].replace('T', ' ')} | "
+                     f"{source} | `{(m.get('sha256') or '')[:12]}` | {_cell(lic)} |")
     return "\n".join(lines)
 
 
