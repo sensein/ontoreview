@@ -376,6 +376,9 @@ class Config(BaseModel):
 
     # Competency questions (YAML / JSON / CSV / TSV / XLSX)
     competency_questions: list[str] = Field(default_factory=list)
+    cq_example_data: list[str] = Field(default_factory=list, description=(
+        "Instance data (RDF files) loaded with the ontology for every competency question, in addition to the "
+        "example_data named inside the competency-questions files"))
 
     # Changelog
     previous_version: str | None = Field(None, description="File/URL of the previous release")
@@ -462,6 +465,7 @@ languages = ["en"]          # first one is the default; others are built under /
 # base_url = "https://w3id.org/my-ontology"   # where the docs will be published
 # previous_version = "releases/1.0.0.ttl"     # enables the changelog
 # competency_questions = ["cq.yaml"]
+# cq_example_data = ["examples/data.ttl"]   # instance data for every competency question
 # introduction = "docs/intro.md"
 # custom_css = "docs/custom.css"
 # reason = true             # show inferred superclasses (pip install 'ontoreview[reason]')

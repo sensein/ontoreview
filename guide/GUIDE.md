@@ -55,6 +55,18 @@ ontoreview cq-template competency-questions.xlsx     # or .yaml / .csv / .tsv
 ontoreview build ontology.ttl --cq competency-questions.xlsx
 ```
 
+In the app, **Settings › Documentation › Competency questions › Template** downloads the same starter file (YAML with comments, Excel with an *instructions* sheet, or CSV). Files can also be dropped onto the setting.
+
+A question can also be a SPARQL file (`.rq` or `.sparql`), one question per file. The file is the query; `# key: value` comments at the top give the other fields, a plain first comment is the question, and the id defaults to the file name:
+
+```sparql
+# Which pizzas have a meat topping?
+# answer: Pepperoni
+SELECT ?pizza WHERE { ?pizza pizza:hasTopping/a pizza:MeatTopping }
+```
+
+**Example data** (instances the questions ask about, e.g. a `.ttl` file) can be given in three ways: the **Example data** setting (or `--cq-data`, or `cq_example_data` in `ontoreview.toml`) for every question; `example_data` at the top of a YAML/JSON file; or `example_data` on a single question. Paths in a file are relative to that file.
+
 ```yaml
 example_data: [examples/data.ttl]
 questions:

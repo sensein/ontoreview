@@ -244,3 +244,62 @@ def test_llm_files(fixtures, tmp_path):
 def test_llm_files_can_be_disabled(fixtures, tmp_path):
     ontoreview.build(fixtures / "pizza.ttl", out=tmp_path, llm=False)
     assert not (tmp_path / "llms.txt").exists()
+
+
+def test_template_instructions(tmp_path):
+    import openpyxl
+
+    from ontoreview.cq import TEMPLATE_HELP
+
+    y = write_template(tmp_path / "t.yaml")
+    assert "example_data" in y.read_text("utf-8") and len(load_cqs(y).questions) == 1   # the CQ2 example is commented out
+    wb = openpyxl.load_workbook(write_template(tmp_path / "t.xlsx"))
+    assert wb.sheetnames == ["questions", "instructions"]                               # questions stay the loaded sheet
+    assert [r[0] for r in wb["instructions"].iter_rows(min_row=2, values_only=True)] == [n for n, _ in TEMPLATE_HELP]
+
+
+def test_cq_example_data_setting(tmp_path):
+    """cq_example_data: instance data from the settings / --cq-data, loaded for every question."""
+    onto = tmp_path / "o.ttl"
+    onto.write_text("@prefix ex: <http://example.org/o/> . @prefix owl: <http://www.w3.org/2002/07/owl#> .\n"
+                    "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\n"
+                    "<http://example.org/o> a owl:Ontology .\n"
+                    "ex:Tractor a owl:Class ; rdfs:label \"tractor\" .\n")
+    cq = tmp_path / "cq.yaml"
+    cq.write_text("prefixes: {ex: 'http://example.org/o/'}\nquestions:\n"
+                  "  - id: CQ1\n    question: Which tractors are there?\n"
+                  "    sparql: SELECT ?t WHERE { ?t a ex:Tractor }\n")
+    data = tmp_path / "data" / "farm.ttl"
+    data.parent.mkdir()
+    data.write_text("@prefix ex: <http://example.org/o/> . ex:t7 a ex:Tractor .\n")
+    without = ontoreview.check(onto, competency_questions=[str(cq)])[1]
+    with_data = ontoreview.check(onto, competency_questions=[str(cq)], cq_example_data=[str(data)])[1]
+    assert any(f.rule == "CQ001" for f in without.findings)          # no individuals: not answerable
+    assert not any(f.rule == "CQ001" for f in with_data.findings)    # answerable with the example data
+
+
+def test_upload_cq_files_splits_questions_and_data(tmp_path, monkeypatch):
+    from ontoreview import ui_core
+
+    monkeypatch.setattr(ui_core, "uploads_dir", lambda: tmp_path)
+    batch = "0123456789abcdef"
+    for name in ("cq.yaml", "data/farm.ttl", "schema.xlsx", "notes.md"):
+        (tmp_path / batch / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / batch / name).write_text("x: 1\n" if name.endswith(".yaml") else "")
+    cqs, data = ui_core.upload_cq_files(batch)
+    assert [p.rsplit("/", 1)[1] for p in cqs] == ["cq.yaml", "schema.xlsx"]
+    assert [p.rsplit("/", 1)[1] for p in data] == ["farm.ttl"]
+
+
+def test_sparql_file_questions(fixtures, pizza, tmp_path):
+    """A .rq / .sparql file is one question: header comments are its fields, the file is the query."""
+    loaded, onto = pizza
+    (tmp_path / "meat.rq").write_text(
+        "# Which pizzas have a meat topping?\n# expected answer: Pepperoni\n"
+        "# terms: pizza:MeatTopping\n\nSELECT ?pizza WHERE { ?pizza pizza:hasTopping/a pizza:MeatTopping }\n")
+    (tmp_path / "plain.sparql").write_text("ASK { ?c a owl:Class }\n")
+    cqs = evaluate(load_many([tmp_path / "meat.rq", tmp_path / "plain.sparql"]), loaded.full_graph, onto)
+    meat, plain = cqs.questions
+    assert (meat.id, meat.question, meat.answer) == ("meat", "Which pizzas have a meat topping?", "Pepperoni")
+    assert plain.id == "plain" and plain.question == "plain" and plain.status == "passed"
+    assert meat.sparql.startswith("# Which pizzas")            # comments stay in the query: valid SPARQL

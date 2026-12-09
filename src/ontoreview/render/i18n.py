@@ -217,6 +217,7 @@ EN = {
     "legend_literal": "datatype / literal",
     "legend_value": "individual / enum value, dotted to its class (rdf:type)",
     "competency_questions": "Competency questions",
+    "cq_section": "Competency question evaluation",
     "cq_question": "Question",
     "cq_answer": "Answer",
     "cq_query": "SPARQL query",
