@@ -62,6 +62,7 @@ from .ui_core import (
     setup_plan,
     system_info,
     task_kind,
+    upload_cq_files,
     upload_files,
     upload_source,
     upload_target,
@@ -156,7 +157,7 @@ DROP_JS = r"""
 <script>
 (() => {
   const TOKEN = "%TOKEN%", URL_ = "%URL%";
-  const OK = /\.(ttl|owl|rdf|jsonld|json|nt|n3|trig|nq|ofn|omn|ya?ml|csv|tsv|xlsx|toml|md|css|html)$/i;
+  const OK = /\.(ttl|owl|rdf|jsonld|json|nt|n3|trig|nq|ofn|omn|ya?ml|csv|tsv|xlsx|rq|sparql|toml|md|css|html)$/i;
   // drop zones: elements with class ob-dropzone and data-zone="<name>"; a drop outside any zone goes to the first
   const zones = () => Array.from(document.querySelectorAll(".ob-dropzone"));
   const zoneAt = (el) => (el && el.closest && el.closest(".ob-dropzone")) || zones()[0] || null;
@@ -792,6 +793,8 @@ body { background: var(--or-bg); color: var(--or-ink); font-family: Inter, syste
   border-radius: 8px; padding: 10px 12px; width: 100%; }
 .ob-dropzone { border: 1.5px dashed var(--or-input); border-radius: 10px; padding: 12px; transition: background-color .15s, border-color .15s; }
 .ob-dropzone.ob-drag { border-color: var(--or-primary); background: var(--or-primary-soft); }
+.ob-dropzone.ob-quiet { border-color: transparent; padding: 2px 4px; flex: 1 1 auto; }
+.ob-dropzone.ob-quiet.ob-drag { border-color: var(--or-primary); }
 .or-chip { display: flex; align-items: center; gap: 12px; width: 100%; }
 .or-chipicon { width: 36px; height: 36px; border-radius: 8px; background: var(--or-primary-soft); color: var(--or-primary);
   display: flex; align-items: center; justify-content: center; flex: none; }
@@ -1195,6 +1198,19 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
             ui.navigate.to(link_for(path) + anchor, new_tab=True)
         else:
             notify("That output no longer exists.", "warning")
+
+    def cq_template(suffix: str) -> None:
+        """Download a starter competency-questions file (Settings › Documentation)."""
+        import tempfile
+
+        from .cq import write_template
+        try:
+            f = write_template(Path(tempfile.mkdtemp(prefix="ontoreview-cq-")) / f"competency-questions{suffix}")
+        except (ImportError, OSError) as e:      # .xlsx needs openpyxl
+            notify(f"Could not write the template: {e}", "negative")
+            return
+        ui.download.file(str(f), f.name)
+        notify(f"Downloaded {f.name}. Add your questions, then choose the file here.")
 
     def pick(kind: str, on_pick, folders: bool, start: str = "", title: str = "") -> None:
         st = {"path": start or s.source or str(Path.cwd())}
@@ -2789,14 +2805,70 @@ def build_page() -> None:  # noqa: C901 - the shell and its four pages share sta
                             with row("Inferred superclasses", "Run a reasoner (needs owlrl) and show inferred "
                                                               "superclasses."):
                                 ui.checkbox().bind_value(work, "reason").props('aria-label="Inferred superclasses"')
-                            with row("Competency questions", "YAML, CSV/TSV or Excel file(s), comma-separated. "
-                                                             "Used for single-ontology builds."):
-                                with ui.row().classes("no-wrap gap-2"):
-                                    cqw = ui.input().bind_value(work, "competency_questions") \
-                                        .props('outlined dense clearable aria-label="Competency questions"').classes("grow or-mono")
-                                    ui.button("Browse…", on_click=lambda: pick(
-                                        "cq", lambda p: cqw.set_value(", ".join(x for x in (work.competency_questions, p) if x)),
-                                        False, title="Choose a competency questions file")).props("outline no-caps")
+                            def add_to(field: str, widget, paths: list[str]) -> None:
+                                have = [x.strip() for x in getattr(work, field).split(",") if x.strip()]
+                                widget.set_value(", ".join(have + [p for p in paths if p not in have]))
+
+                            with row("Competency questions",
+                                     "YAML, CSV/TSV or Excel file(s), or SPARQL files (.rq, .sparql: one question "
+                                     "each), comma-separated, or drop them here. Each question's SPARQL query is "
+                                     "run against the ontology. Start from a template. Used for single-ontology "
+                                     "builds."):
+                                with ui.element("div").props('data-zone="cq"').classes("ob-dropzone ob-quiet"):
+                                    with ui.row().classes("no-wrap gap-2 items-center"):
+                                        cqw = ui.input(placeholder="Choose or drop a file") \
+                                            .bind_value(work, "competency_questions") \
+                                            .props('outlined dense clearable aria-label="Competency questions"') \
+                                            .classes("grow or-mono").mark("cq-files")
+                                        ui.button("Browse…", on_click=lambda: pick(
+                                            "cq", lambda p: add_to("competency_questions", cqw, [p]),
+                                            False, title="Choose a competency questions file")).props("outline no-caps")
+                                        with ui.button("Template", icon="download") \
+                                                .props('outline no-caps aria-label="Download a competency questions template"'):
+                                            with ui.menu():
+                                                for fmt, label in ((".yaml", "YAML (with instructions)"),
+                                                                   (".xlsx", "Excel (instructions sheet)"),
+                                                                   (".csv", "CSV")):
+                                                    ui.menu_item(label, on_click=lambda _, f=fmt: cq_template(f))
+                                    cq_drop = ui.label("").classes("or-hint")
+                            with row("Example data",
+                                     "Instance data (Turtle or other RDF) loaded with the ontology for every "
+                                     "competency question, e.g. individuals the questions ask about. Optional; a "
+                                     "file can also name its own (example_data). Comma-separated, or drop files "
+                                     "here."):
+                                with ui.element("div").props('data-zone="cq-data"').classes("ob-dropzone ob-quiet"):
+                                    with ui.row().classes("no-wrap gap-2 items-center"):
+                                        cqd = ui.input(placeholder="Choose or drop RDF files") \
+                                            .bind_value(work, "cq_example_data") \
+                                            .props('outlined dense clearable aria-label="Example data"') \
+                                            .classes("grow or-mono").mark("cq-data")
+                                        ui.button("Browse…", on_click=lambda: pick(
+                                            "ontology", lambda p: add_to("cq_example_data", cqd, [p]),
+                                            False, title="Choose an example data file")).props("outline no-caps")
+                                    cqd_drop = ui.label("").classes("or-hint")
+
+                            def cq_dropped(a: dict) -> None:
+                                cqs, data = upload_cq_files(a.get("batch") or "") if a.get("ok") else ([], [])
+                                if not cqs:
+                                    cq_drop.text = "No competency-questions file (.yaml, .csv, .tsv, .xlsx, .rq, .sparql) in the drop."
+                                    notify(cq_drop.text, "warning")
+                                    return
+                                add_to("competency_questions", cqw, cqs)
+                                cq_drop.text = (f"Added {len(cqs)} file(s)"
+                                                + (f"; {len(data)} data file(s) kept next to it for its example_data"
+                                                   if data else "") + ".")
+
+                            def cqd_dropped(a: dict) -> None:
+                                _, data = upload_cq_files(a.get("batch") or "") if a.get("ok") else ([], [])
+                                if not data:
+                                    cqd_drop.text = "No RDF data file (.ttl, .rdf, .owl, .jsonld, …) in the drop."
+                                    notify(cqd_drop.text, "warning")
+                                    return
+                                add_to("cq_example_data", cqd, data)
+                                cqd_drop.text = f"Added {len(data)} data file(s)."
+
+                            drop_targets["cq"] = (lambda a: setattr(cq_drop, "text", "Copying…"), cq_dropped)
+                            drop_targets["cq-data"] = (lambda a: setattr(cqd_drop, "text", "Copying…"), cqd_dropped)
                             with row("Previous version", "An older release to compare against for the changelog. "
                                                          "Used for single-ontology builds."):
                                 with ui.row().classes("no-wrap gap-2"):

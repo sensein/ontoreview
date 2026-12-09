@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from .collection import RDF_SUFFIXES, UNSUPPORTED, find_ontologies
+from .cq import CQ_FILE_SUFFIXES as CQ_SUFFIXES
 from .linkml import is_linkml_file
 
 if sys.version_info >= (3, 11):
@@ -51,6 +52,7 @@ class Settings:
     load_imports: bool = True
     include_individuals: bool = True
     competency_questions: str = ""
+    cq_example_data: str = ""
     previous_version: str = ""
     robot: Literal["auto", "on", "off"] = "auto"
     oops: Literal["auto", "on", "off"] = "auto"
@@ -140,6 +142,9 @@ class Settings:
             if self.competency_questions.strip():
                 ov["competency_questions"] = [str(Path(c.strip()).expanduser().resolve())
                                               for c in self.competency_questions.split(",") if c.strip()]
+                if self.cq_example_data.strip():
+                    ov["cq_example_data"] = [str(Path(d.strip()).expanduser().resolve())
+                                             for d in self.cq_example_data.split(",") if d.strip()]
             if self.previous_version.strip():
                 ov["previous_version"] = self.previous_version.strip()
         return ov
@@ -241,6 +246,7 @@ class Settings:
             if not self.previous_version.strip():
                 problems.append("Choose the previous version to compare against.")
         for label, val in (("Competency questions", self.competency_questions),
+                           ("Example data", self.cq_example_data),
                            ("Previous version", self.previous_version)):
             for v in [x.strip() for x in val.split(",") if x.strip()]:
                 if not v.startswith(("http://", "https://")) and not Path(v).expanduser().exists():
@@ -308,6 +314,9 @@ class Settings:
             if not self.is_folder:
                 for c in [x.strip() for x in self.competency_questions.split(",") if x.strip()]:
                     args += ["--cq", q(c)]
+                if self.competency_questions.strip():
+                    for d in [x.strip() for x in self.cq_example_data.split(",") if x.strip()]:
+                        args += ["--cq-data", q(d)]
             if self.robot != "auto":
                 args += ["--robot", self.robot]
             if self.oops != "auto":
@@ -367,6 +376,9 @@ class Settings:
         cqs = [x.strip() for x in self.competency_questions.split(",") if x.strip()]
         if cqs:
             lines.append(f"competency_questions = [{', '.join(s(x) for x in cqs)}]")
+            data = [x.strip() for x in self.cq_example_data.split(",") if x.strip()]
+            if data:
+                lines.append(f"cq_example_data = [{', '.join(s(x) for x in data)}]")
         lines += ["", "[evaluation]", f"robot = {s(self.robot)}", f"oops = {s(self.oops)}", f"reasoner = {s(self.reasoner)}",
                   f"ontocheck = {s('on' if self.ontocheck else 'off')}",
                   f"iri_checks = {s('on' if self.iri_checks else 'off')}",
@@ -414,6 +426,7 @@ class Settings:
             load_imports=bool(raw.get("load_imports", True)),
             include_individuals=bool(raw.get("include_individuals", True)),
             competency_questions=", ".join(rel(c) for c in raw.get("competency_questions", [])),
+            cq_example_data=", ".join(rel(d) for d in raw.get("cq_example_data", [])),
             previous_version=rel(raw.get("previous_version", "") or ""),
             robot=ev.get("robot", "auto"), oops=oops, reasoner=ev.get("reasoner", "hermit"),
             ontocheck=ev.get("ontocheck", "on") not in ("off", False),
@@ -638,7 +651,7 @@ def _run_task(settings: Settings) -> TaskResult:
             try:
                 started = datetime.now(timezone.utc)
                 onto, rep = check(f, **{k: v for k, v in ov.items()
-                                        if k in ("evaluation", "competency_questions", "load_imports",
+                                        if k in ("evaluation", "competency_questions", "cq_example_data", "load_imports",
                                                  "include_individuals", "reason")})
                 if s.task == "interop":
                     interop_only(rep)
@@ -733,7 +746,7 @@ def browse(path: str | Path | None, kinds: Literal["ontology", "cq", "toml", "an
                 dirs.append(e.name)
             elif kinds == "any" or (
                 kinds == "ontology" and is_ontology_file(e)) or (
-                kinds == "cq" and e.suffix.lower() in {".yaml", ".yml", ".json", ".csv", ".tsv", ".xlsx"}) or (
+                kinds == "cq" and e.suffix.lower() in CQ_SUFFIXES) or (
                 kinds == "toml" and e.suffix.lower() == ".toml"):
                 files.append(e.name)
         except OSError:
@@ -911,6 +924,8 @@ def run_config_rows(settings: dict[str, Any]) -> list[tuple[str, str]]:
         rows.append(("Previous version", g("previous_version")))
     if g("competency_questions"):
         rows.append(("Competency questions", g("competency_questions")))
+        if g("cq_example_data"):
+            rows.append(("Example data", g("cq_example_data")))
     if g("task") != "diff":
         rows += [("Load imports", on(g("load_imports", True))), ("Individuals", on(g("include_individuals", True))),
                  ("Reasoning", on(g("reason"))),
@@ -1006,7 +1021,7 @@ def existing_output(path: str | Path) -> dict[str, Any] | None:
 # ------------------------------------------------------------------ drag and drop
 # Browsers never reveal the local path of a dropped file, so dropped files and folders are
 # copied into a workspace and documented from there (folder structure is kept).
-UPLOAD_SUFFIXES = RDF_SUFFIXES | UNSUPPORTED | {".json", ".yaml", ".yml", ".csv", ".tsv", ".xlsx",
+UPLOAD_SUFFIXES = RDF_SUFFIXES | UNSUPPORTED | {".json", ".yaml", ".yml", ".csv", ".tsv", ".xlsx", ".rq", ".sparql",
                                                 ".toml", ".md", ".css", ".html"}
 MAX_UPLOAD_BYTES = 200 * 1024 * 1024
 
@@ -1047,6 +1062,22 @@ def upload_files(batch: str) -> list[str]:
         return []
     return sorted(str(p) for p in root.rglob("*") if p.is_file() and not p.name.startswith(".")
                   and (is_ontology_file(p) or p.suffix.lower() == ".tsv"))
+
+
+
+
+def upload_cq_files(batch: str) -> tuple[list[str], list[str]]:
+    """A drop on the competency-question settings: (question files, RDF data files). Data files dropped
+    together with a question file stay next to it, so the file's relative example_data paths resolve."""
+    if not valid_batch(batch):
+        return [], []
+    root = uploads_dir() / batch
+    if not root.is_dir():
+        return [], []
+    files = sorted(p for p in root.rglob("*") if p.is_file() and not p.name.startswith("."))
+    data = [p for p in files if p.suffix.lower() in RDF_SUFFIXES]
+    cqs = [p for p in files if p.suffix.lower() in CQ_SUFFIXES and p not in data and not is_linkml_file(p)]
+    return [str(p) for p in cqs], [str(p) for p in data]
 
 
 def upload_source(batch: str) -> str | None:
@@ -1185,6 +1216,7 @@ class Prefs:
     reason: bool = False
     verbose: bool = False
     competency_questions: str = ""
+    cq_example_data: str = ""
     previous_version: str = ""
     fail_on: Literal["error", "warning", "info", "never"] = "error"
 
@@ -1244,7 +1276,7 @@ class Prefs:
                   "cdi_bioportal_key", "cdi_ontoportal_key", "hf_token"):
             setattr(s, k, getattr(self, k))
         for k in ("layout", "languages", "base_url", "load_imports", "include_individuals", "reason", "verbose",
-                  "competency_questions", "previous_version", "fail_on"):
+                  "competency_questions", "cq_example_data", "previous_version", "fail_on"):
             setattr(s, k, getattr(self, k))
         if new:
             s.task = self.default_task

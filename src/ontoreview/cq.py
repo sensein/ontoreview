@@ -16,6 +16,15 @@ YAML example::
 
 Spreadsheets (CSV/TSV/XLSX) use one row per question with the columns
 ``id, question, sparql, answer, terms, notes, example_data`` (header names are matched loosely).
+
+A SPARQL file (``.rq`` / ``.sparql``) is one question: the query is the file, and ``# key: value``
+comment lines at the top give the other fields (a plain first comment line is the question; the id
+defaults to the file name)::
+
+    # Which pizzas have a meat topping?
+    # answer: Pepperoni
+    # example_data: examples/data.ttl
+    SELECT ?pizza WHERE { ?pizza pizza:hasTopping/a pizza:MeatTopping }
 """
 
 from __future__ import annotations
@@ -138,11 +147,40 @@ def _read_rows_xlsx(path: Path) -> list[dict]:
     return [dict(zip(header, r, strict=False)) for r in rows[1:] if any(c not in (None, "") for c in r)]
 
 
+SPARQL_SUFFIXES = (".rq", ".sparql")
+CQ_FILE_SUFFIXES = (".yaml", ".yml", ".json", ".csv", ".tsv", ".xlsx", ".xlsm") + SPARQL_SUFFIXES
+
+
+def _from_sparql_file(path: Path) -> dict:
+    """One question from a .rq / .sparql file: its header comments are the fields, the file the query."""
+    text = path.read_text("utf-8-sig")
+    rec: dict = {"id": path.stem, "sparql": text.strip()}
+    plain: list[str] = []
+    for line in text.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        if not s.startswith("#"):
+            break                                   # the header ends at the first line of the query
+        body = s.lstrip("#").strip()
+        key, sep, value = body.partition(":")
+        field_ = _norm_header(key) if sep else None
+        if field_ and field_ != "sparql":
+            rec[field_] = value.strip()
+        elif body:
+            plain.append(body)
+    if "question" not in rec and plain:
+        rec["question"] = plain[0]
+    return rec
+
+
 def load_cqs(path: str | Path) -> CQSet:
     path = Path(path)
     suffix = path.suffix.lower()
     cqset = CQSet(base_dir=path.parent)
-    if suffix in (".yaml", ".yml", ".json"):
+    if suffix in SPARQL_SUFFIXES:
+        cqset.questions = _from_records([_from_sparql_file(path)])
+    elif suffix in (".yaml", ".yml", ".json"):
         data = yaml.safe_load(path.read_text("utf-8")) if suffix != ".json" else json.loads(path.read_text("utf-8"))
         if isinstance(data, list):
             records = data
@@ -161,7 +199,7 @@ def load_cqs(path: str | Path) -> CQSet:
         cqset.questions = _from_records(_read_rows_xlsx(path))
     else:
         raise ValueError(f"Unsupported competency question file: {path.name} "
-                         "(use .yaml, .json, .csv, .tsv or .xlsx)")
+                         "(use .yaml, .json, .csv, .tsv, .xlsx, .rq or .sparql)")
     seen: dict[str, int] = {}
     for q in cqset.questions:
         base = re.sub(r"[^A-Za-z0-9_-]", "", q.id) or "cq"
@@ -296,23 +334,60 @@ TEMPLATE_ROWS = [
      "answer": "", "terms": "", "notes": "Replace with your own questions.", "example_data": ""},
 ]
 
+# What each column / field means: the YAML template's comments and the Excel template's "instructions" sheet.
+TEMPLATE_HELP = [
+    ("id", "Short identifier, e.g. CQ1. Shown on the Competency questions page and linked from terms."),
+    ("question", "The question in plain language. Required."),
+    ("sparql", "SPARQL query that answers it (SELECT or ASK). Ontology prefixes are known, so ex:Thing works. "
+               "Answerable = the query returns rows (or ASK is true). Leave empty: the question is shown as "
+               "not tested."),
+    ("answer", "Expected answer, for readers. Shown next to the results; not compared."),
+    ("terms", "Ontology terms the question is about (comma-separated CURIEs). Terms in the query are found anyway."),
+    ("notes", "Anything else: source, rationale, priority."),
+    ("example_data", "Instance data (.ttl) loaded with the ontology for this question, e.g. examples/data.ttl; "
+                     "paths are relative to this file. Needed when the question asks about individuals and the "
+                     "ontology has none."),
+]
+
+_YAML_TEMPLATE = """\
+# Competency questions for OntoReview.
+# Each SPARQL query runs against the ontology (plus any example_data). A question whose query returns no
+# results is reported as not answerable (CQ001), a query that fails as a query error (CQ002). Results appear
+# on the documentation's "Competency questions" page and in the quality report.
+#
+# Fields: id, question (required), sparql (SELECT or ASK; empty = not tested), answer (expected answer, shown
+# only), terms (CURIEs the question is about), notes, example_data (instance files for that question).
+# Ontology prefixes are known in queries; add others under "prefixes".
+
+# prefixes: {ex: "https://example.org/data/"}
+# Instance data loaded for every question (Turtle; paths relative to this file):
+example_data: []
+
+questions:
+  - id: CQ1
+    question: Which classes does the ontology define?
+    sparql: |
+      SELECT ?class WHERE { ?class a owl:Class . FILTER(isIRI(?class)) }
+    answer:
+    terms: []
+    notes: Replace with your own questions.
+
+  # A yes/no question (ASK), with its own example data:
+  # - id: CQ2
+  #   question: Is every soil pH reading a measurement?
+  #   sparql: |
+  #     ASK { ex:SoilPHReading rdfs:subClassOf+ ex:Measurement }
+  #   answer: "true"
+  #   terms: [ex:SoilPHReading, ex:Measurement]
+  #   example_data: [examples/readings.ttl]
+"""
+
 
 def write_template(path: str | Path) -> Path:
     path = Path(path)
     suffix = path.suffix.lower()
     if suffix in (".yaml", ".yml"):
-        path.write_text(
-            "# Competency questions for ontoreview. Every query runs against the ontology\n"
-            "# (plus example_data); questions with no results are flagged.\n"
-            "example_data: []\n"
-            "questions:\n"
-            "  - id: CQ1\n"
-            "    question: Which classes does the ontology define?\n"
-            "    sparql: |\n"
-            "      SELECT ?class WHERE { ?class a owl:Class . FILTER(isIRI(?class)) }\n"
-            "    answer: \n"
-            "    terms: []\n"
-            "    notes: Replace with your own questions.\n", "utf-8")
+        path.write_text(_YAML_TEMPLATE, "utf-8")
     elif suffix in (".csv", ".tsv"):
         with path.open("w", newline="", encoding="utf-8") as fh:
             w = csv.DictWriter(fh, TEMPLATE_COLUMNS, delimiter="\t" if suffix == ".tsv" else ",")
@@ -337,6 +412,17 @@ def write_template(path: str | Path) -> Path:
             for cell in row:
                 cell.alignment = Alignment(wrap_text=True, vertical="top")
         ws.freeze_panes = "A2"
+        info = wb.create_sheet("instructions")     # read after "questions", which is the sheet that is loaded
+        info.append(["column", "what to enter"])
+        for name, text in TEMPLATE_HELP:
+            info.append([name, text])
+        for cell in info[1]:
+            cell.font = Font(bold=True)
+        info.column_dimensions["A"].width = 16
+        info.column_dimensions["B"].width = 100
+        for row in info.iter_rows(min_row=2):
+            for cell in row:
+                cell.alignment = Alignment(wrap_text=True, vertical="top")
         wb.save(path)
     else:
         raise ValueError("Template must be .yaml, .csv, .tsv or .xlsx")

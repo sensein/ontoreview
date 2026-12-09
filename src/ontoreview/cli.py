@@ -256,7 +256,8 @@ def build(
     imports: bool | None = typer.Option(None, "--imports/--no-imports", help="Load owl:imports."),
     include_imported: bool | None = typer.Option(None, help="Also document imported terms."),
     individuals: bool | None = typer.Option(None, "--individuals/--no-individuals"),
-    cq: list[str] | None = typer.Option(None, "--cq", help="Competency questions file (.yaml/.json/.csv/.tsv/.xlsx); repeatable."),
+    cq: list[str] | None = typer.Option(None, "--cq", help="Competency questions file (.yaml/.json/.csv/.tsv/.xlsx, or .rq/.sparql: one question per file); repeatable."),
+    cq_data: list[str] | None = typer.Option(None, "--cq-data", help="Example (instance) data loaded with the ontology for every competency question; repeatable."),
     oops: bool | None = typer.Option(None, "--oops/--no-oops", help="--oops: full OOPS! pitfall catalogue; --no-oops: never upload to oops.linkeddata.es. By default OOPS! runs alongside ROBOT, skipping what ROBOT checks (full when ROBOT cannot run)."),
     robot: str | None = typer.Option(None, "--robot", help="ROBOT report: auto (default: local robot, else Docker; OOPS! fallback), on (also report if unavailable), off, or a path to a robot executable."),
     reasoner: str | None = typer.Option(None, "--reasoner", help="Logical consistency check through ROBOT: hermit (default, OWL 2 DL), elk (fast, OWL 2 EL only) or off."),
@@ -290,7 +291,8 @@ def build(
                     base_url=base_url, theme=str(theme.resolve()) if theme else None, reason=reason, standalone=standalone,
                     load_imports=imports, include_imported=include_imported,
                     include_individuals=individuals, evaluation=_with_set(_eval_overrides(oops, robot, reasoner, ontocheck, iri, offline, cdi, cdi_domain, cdi_api_key, cdi_ontoaligner, no_cdi, hf_token, _si_overrides(no_si, si_home_domain, si_theta_s, si_domain, si_ref)), set_),
-                    competency_questions=[str(Path(c).resolve()) for c in cq] if cq else None)
+                    competency_questions=[str(Path(c).resolve()) for c in cq] if cq else None,
+                    cq_example_data=[str(Path(d).resolve()) for d in cq_data] if cq_data else None)
     folder = _folder_source(source, config)
     if folder is not None:
         from .collection import build_collection
@@ -474,6 +476,7 @@ def check(
     fail_on: FailOn = typer.Option(FailOn.error, "--fail-on", help="Exit 1 if findings at/above this severity."),
     output: Path | None = typer.Option(None, "--output", "-o", help="Write the report to a file."),
     cq: list[str] | None = typer.Option(None, "--cq", help="Competency questions file; repeatable."),
+    cq_data: list[str] | None = typer.Option(None, "--cq-data", help="Example (instance) data loaded with the ontology for every competency question; repeatable."),
     interop_only: bool = typer.Option(False, "--interop-only", help="Only the cross-domain and scientific interoperability checks: no built-in rules, ROBOT, reasoner, IRI checks, OntoCheck or OOPS!."),
     oops: bool | None = typer.Option(None, "--oops/--no-oops", help="--oops: full OOPS! pitfall catalogue; --no-oops: never upload to oops.linkeddata.es. By default OOPS! runs alongside ROBOT, skipping what ROBOT checks (full when ROBOT cannot run)."),
     robot: str | None = typer.Option(None, "--robot", help="ROBOT report: auto (default: local robot, else Docker; OOPS! fallback), on (also report if unavailable), off, or a path to a robot executable."),
@@ -512,6 +515,8 @@ def check(
         extra = {"evaluation": ev} if ev else {}
         if cq:
             extra["competency_questions"] = [str(Path(c).resolve()) for c in cq]
+        if cq_data:
+            extra["cq_example_data"] = [str(Path(d).resolve()) for d in cq_data]
         import datetime as _dt
         started = _dt.datetime.now(_dt.timezone.utc)
         onto, report = do_check(source, config=config, **extra)
@@ -691,7 +696,8 @@ def export_cmd(
     imports: bool | None = typer.Option(None, "--imports/--no-imports", help="Load owl:imports."),
     include_imported: bool | None = typer.Option(None, help="Also document imported terms."),
     individuals: bool | None = typer.Option(None, "--individuals/--no-individuals"),
-    cq: list[str] | None = typer.Option(None, "--cq", help="Competency questions file (.yaml/.json/.csv/.tsv/.xlsx); repeatable."),
+    cq: list[str] | None = typer.Option(None, "--cq", help="Competency questions file (.yaml/.json/.csv/.tsv/.xlsx, or .rq/.sparql: one question per file); repeatable."),
+    cq_data: list[str] | None = typer.Option(None, "--cq-data", help="Example (instance) data loaded with the ontology for every competency question; repeatable."),
     oops: bool | None = typer.Option(None, "--oops/--no-oops", help="--oops: full OOPS! pitfall catalogue; --no-oops: never upload to oops.linkeddata.es. By default OOPS! runs alongside ROBOT, skipping what ROBOT checks (full when ROBOT cannot run)."),
     robot: str | None = typer.Option(None, "--robot", help="ROBOT report: auto (default: local robot, else Docker; OOPS! fallback), on (also report if unavailable), off, or a path to a robot executable."),
     reasoner: str | None = typer.Option(None, "--reasoner", help="Logical consistency check through ROBOT: hermit (default, OWL 2 DL), elk (fast, OWL 2 EL only) or off."),
@@ -725,7 +731,8 @@ def export_cmd(
                                                          cdi_api_key, cdi_ontoaligner, no_cdi, hf_token,
                                                          _si_overrides(no_si, si_home_domain, si_theta_s, si_domain,
                                                                        si_ref)), set_),
-                    competency_questions=[str(Path(c).resolve()) for c in cq] if cq else None)
+                    competency_questions=[str(Path(c).resolve()) for c in cq] if cq else None,
+                    cq_example_data=[str(Path(d).resolve()) for d in cq_data] if cq_data else None)
     myst = fmt == ExportFormat.myst
     folder = _folder_source(source, config)
     if folder is not None:

@@ -50,7 +50,10 @@ def load_competency_questions(cfg: Config, loaded: LoadedOntology, onto: Ontolog
     if not cfg.competency_questions:
         return None
     paths = [str(cfg.resolve(p)) for p in cfg.competency_questions]
-    cqset = evaluate_cqs(load_many(paths), loaded.full_graph, onto)
+    cqset = load_many(paths)
+    cqset.example_data += [p if str(p).startswith(("http://", "https://")) else str(cfg.resolve(p))
+                           for p in cfg.cq_example_data]
+    cqset = evaluate_cqs(cqset, loaded.full_graph, onto)
     attach_backlinks(cqset, onto)
     if report is not None:
         disabled = set(cfg.checks.disable)

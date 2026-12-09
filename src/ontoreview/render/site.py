@@ -238,10 +238,6 @@ class SiteRenderer:
             if cs.position == "before-terms":
                 out.append(self._custom(cs))
         out += [s for s in self.plugin_sections if s.context.get("position", "before-terms") == "before-terms"]
-        if st.competency_questions and self.cqs is not None and self.cqs.questions:
-            out.append(Section("competency-questions", t("competency_questions"), "cq.html",
-                               page=page("competency-questions"), count=len(self.cqs.questions),
-                               context={"cqs": self.cqs}))
         if st.overview and onto.terms:
             out.append(Section("overview", t("overview"), "overview.html",
                                context={"stats": self._stats(),
@@ -265,6 +261,11 @@ class SiteRenderer:
         if st.changelog and self.changelog is not None:
             out.append(Section("changelog", t("changelog"), "changelog.html", page=page("changelog"),
                                context={"log": self.changelog}))
+        # just before the quality report: answering the questions is part of the evaluation
+        if st.competency_questions and self.cqs is not None and self.cqs.questions:
+            out.append(Section("competency-questions", t("cq_section"), "cq.html",
+                               page=page("competency-questions"), count=len(self.cqs.questions),
+                               context={"cqs": self.cqs}))
         if st.quality and self.report is not None:
             out.append(Section("quality", t("quality"), "quality.html", page=page("quality"),
                                context={"report": self.report}))
