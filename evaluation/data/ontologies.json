@@ -1,0 +1,736 @@
+{
+  "ontologies": [
+    {
+      "id": "dcat",
+      "family": "W3C",
+      "file": "dcat.ttl",
+      "triples": 1695,
+      "namespace": "http://www.w3.org/ns/dcat#",
+      "local_namespaces": [
+        "http://www.w3.org/ns/dcat#",
+        "http://www.w3.org/ns/dcat/"
+      ],
+      "classes": 9,
+      "object_properties": 28,
+      "datatype_properties": 9,
+      "external_refs": 50,
+      "iri_status": {
+        "valid": 45,
+        "unverified": 5
+      },
+      "verified_offline": 45,
+      "vocabularies": {
+        "DCMI Metadata Terms": 17,
+        "Friend of a Friend (FOAF) vocabulary": 8,
+        "SKOS Vocabulary": 6,
+        "PAV - Provenance, Authoring and Versioning": 4,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 2,
+        "Core organization ontology": 2,
+        "The Bibliographic Ontology": 2,
+        "adms": 1,
+        "W3C PROVenance Interchange Ontology (PROV-O)": 1,
+        "DCMI Type Vocabulary": 1,
+        "Ontology for vCard": 1
+      },
+      "classes_with_definition": 9,
+      "classes_with_own_parent": 4,
+      "properties_with_own_domain": 17,
+      "object_properties_with_own_range": 10,
+      "domain_gold_in_prompt_list": 17,
+      "fits_prompt_list": true,
+      "seconds": 0.6
+    },
+    {
+      "id": "org",
+      "family": "W3C",
+      "file": "org.ttl",
+      "triples": 748,
+      "namespace": "http://www.w3.org/ns/org#",
+      "local_namespaces": [
+        "http://www.w3.org/ns/org#",
+        "http://www.w3.org/ns/org/"
+      ],
+      "classes": 9,
+      "object_properties": 31,
+      "datatype_properties": 2,
+      "external_refs": 19,
+      "iri_status": {
+        "valid": 19
+      },
+      "verified_offline": 19,
+      "vocabularies": {
+        "Friend of a Friend (FOAF) vocabulary": 7,
+        "DCMI Metadata Terms": 5,
+        "SKOS Vocabulary": 3,
+        "W3C PROVenance Interchange Ontology (PROV-O)": 3,
+        "The GoodRelations Vocabulary for Semantic Web-based E-Commerce": 1
+      },
+      "classes_with_definition": 9,
+      "classes_with_own_parent": 3,
+      "properties_with_own_domain": 25,
+      "object_properties_with_own_range": 23,
+      "domain_gold_in_prompt_list": 25,
+      "fits_prompt_list": true,
+      "seconds": 0.2
+    },
+    {
+      "id": "prov",
+      "family": "W3C",
+      "file": "prov.ttl",
+      "triples": 1146,
+      "namespace": "http://www.w3.org/ns/prov#",
+      "local_namespaces": [
+        "http://www.w3.org/ns/prov#",
+        "http://www.w3.org/ns/prov/",
+        "http://www.w3.org/ns/prov-o#",
+        "http://www.w3.org/ns/prov-o/",
+        "http://www.w3.org/2002/07/owl#",
+        "http://www.w3.org/2000/01/rdf-schema#"
+      ],
+      "classes": 30,
+      "object_properties": 44,
+      "datatype_properties": 6,
+      "external_refs": 0,
+      "iri_status": {},
+      "verified_offline": 0,
+      "vocabularies": {},
+      "classes_with_definition": 20,
+      "classes_with_own_parent": 23,
+      "properties_with_own_domain": 46,
+      "object_properties_with_own_range": 41,
+      "domain_gold_in_prompt_list": 46,
+      "fits_prompt_list": true,
+      "seconds": 0.3
+    },
+    {
+      "id": "sosa",
+      "family": "W3C",
+      "file": "sosa.ttl",
+      "triples": 345,
+      "namespace": "http://www.w3.org/ns/sosa/",
+      "local_namespaces": [
+        "http://www.w3.org/ns/sosa/",
+        "http://www.w3.org/ns/sosa#"
+      ],
+      "classes": 13,
+      "object_properties": 21,
+      "datatype_properties": 2,
+      "external_refs": 16,
+      "iri_status": {
+        "valid": 13,
+        "unverified": 3
+      },
+      "verified_offline": 13,
+      "vocabularies": {
+        "DCMI Metadata Terms": 6,
+        "SKOS Vocabulary": 3,
+        "Friend of a Friend (FOAF) vocabulary": 2,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 2
+      },
+      "classes_with_definition": 13,
+      "classes_with_own_parent": 0,
+      "properties_with_own_domain": 0,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": true,
+      "seconds": 0.2
+    },
+    {
+      "id": "ssn",
+      "family": "W3C",
+      "file": "ssn.ttl",
+      "triples": 520,
+      "namespace": "http://www.w3.org/ns/ssn/",
+      "local_namespaces": [
+        "http://www.w3.org/ns/ssn/",
+        "http://www.w3.org/ns/ssn#"
+      ],
+      "classes": 6,
+      "object_properties": 15,
+      "datatype_properties": 0,
+      "external_refs": 47,
+      "iri_status": {
+        "valid": 46,
+        "unverified": 1
+      },
+      "verified_offline": 46,
+      "vocabularies": {
+        "Sensor, Observation, Sample, and Actuator (SOSA) Ontology": 34,
+        "DCMI Metadata Terms": 6,
+        "SKOS Vocabulary": 2,
+        "Friend of a Friend (FOAF) vocabulary": 2,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 2
+      },
+      "classes_with_definition": 6,
+      "classes_with_own_parent": 0,
+      "properties_with_own_domain": 0,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": true,
+      "seconds": 0.2
+    },
+    {
+      "id": "dqv",
+      "family": "W3C",
+      "file": "dqv.ttl",
+      "triples": 152,
+      "namespace": "http://www.w3.org/ns/dqv#",
+      "local_namespaces": [
+        "http://www.w3.org/ns/dqv#",
+        "http://www.w3.org/ns/"
+      ],
+      "classes": 10,
+      "object_properties": 0,
+      "datatype_properties": 1,
+      "external_refs": 34,
+      "iri_status": {
+        "unverified": 13,
+        "valid": 21
+      },
+      "verified_offline": 21,
+      "vocabularies": {
+        "DCMI Metadata Terms": 8,
+        "Vocabulary for multi-dimensional (e.g. statistical) data publishing": 4,
+        "SKOS Vocabulary": 4,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 3,
+        "Friend of a Friend (FOAF) vocabulary": 2
+      },
+      "classes_with_definition": 10,
+      "classes_with_own_parent": 2,
+      "properties_with_own_domain": 1,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 1,
+      "fits_prompt_list": true,
+      "seconds": 0.2
+    },
+    {
+      "id": "adms",
+      "family": "W3C",
+      "file": "adms.ttl",
+      "triples": 142,
+      "namespace": "http://www.w3.org/ns/adms#",
+      "local_namespaces": [
+        "http://www.w3.org/ns/adms#",
+        "http://www.w3.org/ns/adms/"
+      ],
+      "classes": 4,
+      "object_properties": 11,
+      "datatype_properties": 2,
+      "external_refs": 17,
+      "iri_status": {
+        "valid": 13,
+        "unverified": 4
+      },
+      "verified_offline": 13,
+      "vocabularies": {
+        "Friend of a Friend (FOAF) vocabulary": 7,
+        "DCMI Metadata Terms": 4,
+        "Schema.org": 1,
+        "SKOS Vocabulary": 1
+      },
+      "classes_with_definition": 4,
+      "classes_with_own_parent": 0,
+      "properties_with_own_domain": 3,
+      "object_properties_with_own_range": 3,
+      "domain_gold_in_prompt_list": 3,
+      "fits_prompt_list": true,
+      "seconds": 0.7
+    },
+    {
+      "id": "odrl",
+      "family": "W3C",
+      "file": "odrl.ttl",
+      "triples": 2157,
+      "namespace": "http://www.w3.org/ns/odrl/2/#",
+      "local_namespaces": [
+        "http://www.w3.org/ns/odrl/2/#",
+        "http://www.w3.org/ns/odrl/2#",
+        "http://www.w3.org/ns/odrl/2/"
+      ],
+      "classes": 0,
+      "object_properties": 0,
+      "datatype_properties": 0,
+      "external_refs": 14,
+      "iri_status": {
+        "valid": 13,
+        "unverified": 1
+      },
+      "verified_offline": 13,
+      "vocabularies": {
+        "SKOS Vocabulary": 9,
+        "DCMI Metadata Terms": 4
+      },
+      "classes_with_definition": 0,
+      "classes_with_own_parent": 0,
+      "properties_with_own_domain": 0,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": true,
+      "seconds": 0.4
+    },
+    {
+      "id": "time",
+      "family": "W3C",
+      "file": "time.ttl",
+      "triples": 1296,
+      "namespace": "http://www.w3.org/2006/time#",
+      "local_namespaces": [
+        "http://www.w3.org/2006/time#",
+        "http://www.w3.org/2006/time/"
+      ],
+      "classes": 18,
+      "object_properties": 33,
+      "datatype_properties": 23,
+      "external_refs": 14,
+      "iri_status": {
+        "valid": 14
+      },
+      "verified_offline": 14,
+      "vocabularies": {
+        "SKOS Vocabulary": 7,
+        "DCMI Metadata Terms": 7
+      },
+      "classes_with_definition": 18,
+      "classes_with_own_parent": 12,
+      "properties_with_own_domain": 51,
+      "object_properties_with_own_range": 33,
+      "domain_gold_in_prompt_list": 51,
+      "fits_prompt_list": true,
+      "seconds": 0.3
+    },
+    {
+      "id": "locn",
+      "family": "W3C",
+      "file": "locn.ttl",
+      "triples": 206,
+      "namespace": "http://www.w3.org/ns/locn#",
+      "local_namespaces": [
+        "http://www.w3.org/ns/locn#",
+        "http://www.w3.org/ns/locn/"
+      ],
+      "classes": 2,
+      "object_properties": 0,
+      "datatype_properties": 0,
+      "external_refs": 33,
+      "iri_status": {
+        "valid": 23,
+        "unverified": 10
+      },
+      "verified_offline": 23,
+      "vocabularies": {
+        "DCMI Metadata Terms": 12,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 5,
+        "Friend of a Friend (FOAF) vocabulary": 5,
+        "The data catalog vocabulary": 1
+      },
+      "classes_with_definition": 2,
+      "classes_with_own_parent": 0,
+      "properties_with_own_domain": 0,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": true,
+      "seconds": 0.6
+    },
+    {
+      "id": "void",
+      "family": "W3C",
+      "file": "void.ttl",
+      "triples": 216,
+      "namespace": "http://rdfs.org/ns/void#",
+      "local_namespaces": [
+        "http://rdfs.org/ns/void#",
+        "http://vocab.deri.ie/void#",
+        "http://vocab.deri.ie/void/"
+      ],
+      "classes": 4,
+      "object_properties": 0,
+      "datatype_properties": 8,
+      "external_refs": 23,
+      "iri_status": {
+        "valid": 17,
+        "type_not_declared": 1,
+        "unverified": 5
+      },
+      "verified_offline": 18,
+      "vocabularies": {
+        "DCMI Metadata Terms": 8,
+        "Friend of a Friend (FOAF) vocabulary": 6,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 2,
+        "adms": 1,
+        "Dublin Core Metadata Element Set 1.1": 1
+      },
+      "classes_with_definition": 4,
+      "classes_with_own_parent": 1,
+      "properties_with_own_domain": 8,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 8,
+      "fits_prompt_list": true,
+      "seconds": 0.2
+    },
+    {
+      "id": "duo",
+      "family": "OBO",
+      "file": "duo.owl",
+      "triples": 597,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/duo.owl#",
+        "http://purl.obolibrary.org/obo/duo.owl/"
+      ],
+      "classes": 43,
+      "object_properties": 1,
+      "datatype_properties": 0,
+      "external_refs": 9,
+      "iri_status": {
+        "unverified": 5,
+        "valid": 4
+      },
+      "verified_offline": 4,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 2,
+        "DCMI Metadata Terms": 1,
+        "SKOS Vocabulary": 1
+      },
+      "classes_with_definition": 39,
+      "classes_with_own_parent": 37,
+      "properties_with_own_domain": 0,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": true,
+      "seconds": 0.6
+    },
+    {
+      "id": "ogms",
+      "family": "OBO",
+      "file": "ogms.owl",
+      "triples": 2496,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/ogms.owl#",
+        "http://purl.obolibrary.org/obo/ogms.owl/"
+      ],
+      "classes": 185,
+      "object_properties": 0,
+      "datatype_properties": 0,
+      "external_refs": 6,
+      "iri_status": {
+        "valid": 6
+      },
+      "verified_offline": 6,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 5,
+        "DCMI Metadata Terms": 1
+      },
+      "classes_with_definition": 145,
+      "classes_with_own_parent": 184,
+      "properties_with_own_domain": 0,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": false,
+      "seconds": 0.6
+    },
+    {
+      "id": "obcs",
+      "family": "OBO",
+      "file": "obcs.owl",
+      "triples": 19184,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/obcs.owl#",
+        "http://purl.obolibrary.org/obo/obcs.owl/",
+        "http://purl.obolibrary.org/obo/pato#",
+        "http://purl.obolibrary.org/obo/ncbitaxon#"
+      ],
+      "classes": 1210,
+      "object_properties": 60,
+      "datatype_properties": 7,
+      "external_refs": 35,
+      "iri_status": {
+        "unverified": 23,
+        "valid": 12
+      },
+      "verified_offline": 12,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 8,
+        "DCMI Metadata Terms": 4
+      },
+      "classes_with_definition": 1170,
+      "classes_with_own_parent": 1209,
+      "properties_with_own_domain": 17,
+      "object_properties_with_own_range": 18,
+      "domain_gold_in_prompt_list": 1,
+      "fits_prompt_list": false,
+      "seconds": 3.2
+    },
+    {
+      "id": "stato",
+      "family": "OBO",
+      "file": "stato.owl",
+      "triples": 21845,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/stato/stato.owl#",
+        "http://purl.obolibrary.org/obo/stato/stato.owl/",
+        "http://purl.obolibrary.org/obo/stato.owl#http://purl.obolibrary.org/obo/"
+      ],
+      "classes": 1053,
+      "object_properties": 63,
+      "datatype_properties": 6,
+      "external_refs": 29,
+      "iri_status": {
+        "unverified": 17,
+        "valid": 12
+      },
+      "verified_offline": 12,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 9,
+        "DCMI Metadata Terms": 2,
+        "Friend of a Friend (FOAF) vocabulary": 1
+      },
+      "classes_with_definition": 1027,
+      "classes_with_own_parent": 1052,
+      "properties_with_own_domain": 40,
+      "object_properties_with_own_range": 36,
+      "domain_gold_in_prompt_list": 1,
+      "fits_prompt_list": false,
+      "seconds": 3.0
+    },
+    {
+      "id": "iao",
+      "family": "OBO",
+      "file": "iao.owl",
+      "triples": 5210,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/iao.owl#",
+        "http://purl.obolibrary.org/obo/iao.owl/"
+      ],
+      "classes": 249,
+      "object_properties": 47,
+      "datatype_properties": 4,
+      "external_refs": 30,
+      "iri_status": {
+        "unverified": 20,
+        "valid": 10
+      },
+      "verified_offline": 10,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 5,
+        "DCMI Metadata Terms": 4,
+        "Friend of a Friend (FOAF) vocabulary": 1
+      },
+      "classes_with_definition": 217,
+      "classes_with_own_parent": 248,
+      "properties_with_own_domain": 26,
+      "object_properties_with_own_range": 21,
+      "domain_gold_in_prompt_list": 4,
+      "fits_prompt_list": false,
+      "seconds": 0.8
+    },
+    {
+      "id": "mf",
+      "family": "OBO",
+      "file": "mf.owl",
+      "triples": 3842,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/MF.owl#",
+        "http://purl.obolibrary.org/obo/MF.owl/",
+        "http://purl.obolibrary.org/obo/MF#"
+      ],
+      "classes": 395,
+      "object_properties": 16,
+      "datatype_properties": 0,
+      "external_refs": 18,
+      "iri_status": {
+        "unverified": 16,
+        "valid": 2
+      },
+      "verified_offline": 2,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 2
+      },
+      "classes_with_definition": 348,
+      "classes_with_own_parent": 394,
+      "properties_with_own_domain": 0,
+      "object_properties_with_own_range": 0,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": false,
+      "seconds": 0.8
+    },
+    {
+      "id": "obi",
+      "family": "OBO",
+      "file": "obi.owl",
+      "triples": 122599,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/obi.owl#",
+        "http://purl.obolibrary.org/obo/obi.owl/"
+      ],
+      "classes": 5255,
+      "object_properties": 73,
+      "datatype_properties": 9,
+      "external_refs": 20,
+      "iri_status": {
+        "valid": 11,
+        "unverified": 9
+      },
+      "verified_offline": 11,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 7,
+        "DCMI Metadata Terms": 4
+      },
+      "classes_with_definition": 5097,
+      "classes_with_own_parent": 5249,
+      "properties_with_own_domain": 28,
+      "object_properties_with_own_range": 18,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": false,
+      "seconds": 16.0
+    },
+    {
+      "id": "envo",
+      "family": "OBO",
+      "file": "envo.owl",
+      "triples": 110465,
+      "namespace": "http://purl.obolibrary.org/obo/",
+      "local_namespaces": [
+        "http://purl.obolibrary.org/obo/",
+        "http://purl.obolibrary.org/obo/envo.owl#",
+        "http://purl.obolibrary.org/obo/envo.owl/",
+        "http://purl.obolibrary.org/obo/envo#",
+        "http://purl.obolibrary.org/obo/envo-p/patterns/process_attribute/",
+        "http://purl.obolibrary.org/obo/ncbitaxon/subsets/taxslim.obo#"
+      ],
+      "classes": 6612,
+      "object_properties": 165,
+      "datatype_properties": 1,
+      "external_refs": 39,
+      "iri_status": {
+        "unverified": 25,
+        "valid": 14
+      },
+      "verified_offline": 14,
+      "vocabularies": {
+        "Dublin Core Metadata Element Set 1.1": 6,
+        "DCMI Metadata Terms": 6,
+        "SKOS Vocabulary": 1,
+        "Friend of a Friend (FOAF) vocabulary": 1
+      },
+      "classes_with_definition": 5207,
+      "classes_with_own_parent": 6583,
+      "properties_with_own_domain": 54,
+      "object_properties_with_own_range": 52,
+      "domain_gold_in_prompt_list": 0,
+      "fits_prompt_list": false,
+      "seconds": 21.8
+    },
+    {
+      "id": "gufo",
+      "family": "Other",
+      "file": "gufo.ttl",
+      "triples": 764,
+      "namespace": "http://purl.org/nemo/gufo#",
+      "local_namespaces": [
+        "http://purl.org/nemo/gufo#",
+        "http://purl.org/nemo/gufo/"
+      ],
+      "classes": 49,
+      "object_properties": 40,
+      "datatype_properties": 7,
+      "external_refs": 9,
+      "iri_status": {
+        "valid": 9
+      },
+      "verified_offline": 9,
+      "vocabularies": {
+        "DCMI Metadata Terms": 4,
+        "Dublin Core Metadata Element Set 1.1": 2,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 2,
+        "OWL-Time": 1
+      },
+      "classes_with_definition": 49,
+      "classes_with_own_parent": 47,
+      "properties_with_own_domain": 42,
+      "object_properties_with_own_range": 36,
+      "domain_gold_in_prompt_list": 42,
+      "fits_prompt_list": true,
+      "seconds": 0.3
+    },
+    {
+      "id": "saref",
+      "family": "Other",
+      "file": "saref.ttl",
+      "triples": 1746,
+      "namespace": "https://saref.etsi.org/core/",
+      "local_namespaces": [
+        "https://saref.etsi.org/core/",
+        "https://saref.etsi.org/core#",
+        "https://saref.etsi.org/saref4syst/"
+      ],
+      "classes": 29,
+      "object_properties": 60,
+      "datatype_properties": 6,
+      "external_refs": 17,
+      "iri_status": {
+        "valid": 17
+      },
+      "verified_offline": 17,
+      "vocabularies": {
+        "DCMI Metadata Terms": 8,
+        "SKOS Vocabulary": 6,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 2,
+        "OWL-Time": 1
+      },
+      "classes_with_definition": 29,
+      "classes_with_own_parent": 11,
+      "properties_with_own_domain": 35,
+      "object_properties_with_own_range": 31,
+      "domain_gold_in_prompt_list": 35,
+      "fits_prompt_list": true,
+      "seconds": 1.0
+    },
+    {
+      "id": "pizza",
+      "family": "Other",
+      "file": "pizza.ttl",
+      "triples": 108,
+      "namespace": "https://example.org/pizza#",
+      "local_namespaces": [
+        "https://example.org/pizza#",
+        "https://example.org/pizza/"
+      ],
+      "classes": 7,
+      "object_properties": 4,
+      "datatype_properties": 2,
+      "external_refs": 16,
+      "iri_status": {
+        "valid": 16
+      },
+      "verified_offline": 16,
+      "vocabularies": {
+        "DCMI Metadata Terms": 8,
+        "Schema.org": 3,
+        "SKOS Vocabulary": 2,
+        "VANN: A vocabulary for annotating vocabulary descriptions": 2,
+        "Friend of a Friend (FOAF) vocabulary": 1
+      },
+      "classes_with_definition": 5,
+      "classes_with_own_parent": 4,
+      "properties_with_own_domain": 3,
+      "object_properties_with_own_range": 2,
+      "domain_gold_in_prompt_list": 3,
+      "fits_prompt_list": true,
+      "seconds": 0.0
+    }
+  ],
+  "errors": {}
+}

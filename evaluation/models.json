@@ -1,0 +1,11 @@
+{
+  "description": "Models for the AI-assisted repair evaluation. provider: ollama | hf | api. For api, set api_provider (openai, anthropic, openrouter, gemini, mistral, groq, custom), api_model, and the key in the environment variable named by api_key_env (or the provider's default). Set enabled to false to skip a model. 'name' is the results folder.",
+  "models": [
+    {"name": "qwen2.5-0.5b",  "provider": "ollama", "model": "qwen2.5:0.5b", "enabled": true},
+    {"name": "gemma3-1b",     "provider": "ollama", "model": "gemma3:1b", "enabled": true},
+    {"name": "qwen2.5-3b",    "provider": "ollama", "model": "qwen2.5:3b", "enabled": true},
+    {"name": "qwen3.5-4b-hf", "provider": "hf", "model": "Qwen/Qwen3.5-4B", "enabled": false},
+    {"name": "gpt-4o-mini",   "provider": "api", "api_provider": "openrouter", "model": "openai/gpt-4o-mini", "api_key_env": "OPENROUTER_API_KEY", "enabled": false},
+    {"name": "claude-sonnet", "provider": "api", "api_provider": "anthropic", "model": "claude-sonnet-5-5", "api_key_env": "ANTHROPIC_API_KEY", "enabled": false}
+  ]
+}
