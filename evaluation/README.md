@@ -196,8 +196,8 @@ Missing files are copied from `data/raw/` into `data/<task>/original/`; a file a
 it is, so you can also add or replace an ontology there by hand. Then run:
 
 ```bash
-$P scripts/01_make_datasets.py                 # all tasks
-$P scripts/01_make_datasets.py definition      # one task: iri, definition, or domainrange
+python scripts/01_make_datasets.py                 # all tasks
+python scripts/01_make_datasets.py definition      # one task: iri, definition, or domainrange
 ```
 
 This rewrites `altered/`, `manifest/`, and `ground_truth.json` for the tasks given. The sample sizes
