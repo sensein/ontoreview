@@ -389,36 +389,6 @@ Status as of OntoReview 1.0.12 and the datasets in `data/`:
 - **Not evaluated here:** alignment quality (it reuses OntoAligner), documentation generation and
   publication, and the IRI evaluation on OBO ontologies (see below).
 
-## Things to keep in mind when reporting
-
-- **Training-data contamination.** All ontologies are public, so models may have seen their definitions,
-  domains, and ranges during training. Scores may be higher than on a new ontology.
-- **OBO ontologies in the IRI evaluation.** OntoReview treats the shared OBO namespace
-  (`http://purl.obolibrary.org/obo/`) as local to every OBO ontology, so references between OBO
-  ontologies (e.g., OBI using BFO terms) are not validated. OBO ontologies are therefore not used in the
-  IRI evaluation.
-- **Missed reuse on mature vocabularies.** Besides the injected terms, OR029 reports many name collisions
-  between standard vocabularies (e.g., `adms:Asset` and `odrl:Asset`). These are listed in `details.md` and
-  should be judged by hand before reporting precision.
-- **The 80-class limit.** OntoReview lists at most 80 candidate classes, the ones most relevant to the
-  property. In iao and saref, which have more, 2 gold ranges are not among them (see
-  `data/DATASET_SUMMARY.md`). They can still be answered if the model names the IRI unprompted, so they are
-  reported in their own column.
-- **The ranking is a hint.** Because the candidates are ranked by word overlap with the property, the gold class
-  is often near the top of the list. The summary therefore includes a **ranking-only (no model)** row: the top
-  three ranked classes, without any model. Report it next to the models; a model adds value only above it.
-- **Known groups are a judgment.** The groups in `INTEROP` reflect documented reuse, not a measured
-  ground truth; state them in the paper. With 14 ontologies, AUCs and correlations are indicative only.
-- **Offline references.** The bundled term database is a fixed snapshot of 98 widely used
-  vocabularies. It contains many OBO ontologies but few of the domain ontologies that reuse SOSA or PROV,
-  so offline the known-group comparison favours OBO ontologies. Run `07_cdi_si.py --online` before
-  reporting CDI or SI.
-- **OBO foundations count as alignment in CDI.** An OBO ontology's own `subClassOf` axioms to BFO, IAO or
-  OBI and the IRIs those ontologies share with it are correspondences under the CDI definition (only SI
-  removes upper-level ones). The **CDI w/o upper** column shows CDI with the SI filter applied.
-- **Telemetry.** The scripts set `DO_NOT_TRACK=1`, so evaluation runs send no OntoReview usage data.
-- **Private term cache.** The scripts use their own cache databases under `results/`, so your OntoReview
-  term cache is neither read nor changed.
 
 ## Changing the datasets
 
