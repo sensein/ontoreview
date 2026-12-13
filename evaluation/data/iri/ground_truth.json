@@ -1,0 +1,1241 @@
+{
+  "seed": 42,
+  "ontologies": {
+    "adms": {
+      "original": "adms.ttl",
+      "altered": "adms.ttl",
+      "external_refs": 17,
+      "valid_in_original": 13,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/homepage",
+          "altered": "http://www.w3.org/ns/adms#homepage",
+          "label": "homepage",
+          "kind": "ObjectProperty",
+          "triples_changed": 1,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/adms#homepage",
+            "candidate": "http://xmlns.com/foaf/0.1/homepage"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/Person",
+          "altered": "http://www.w3.org/ns/adms#Person",
+          "label": "Person",
+          "kind": "Class",
+          "triples_changed": 5,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/adms#Person",
+            "candidate": "http://xmlns.com/foaf/0.1/Person"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/firstName",
+          "altered": "http://www.w3.org/ns/adms#firstName",
+          "label": "firstName",
+          "kind": "DatatypeProperty",
+          "triples_changed": 5,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/adms#firstName",
+            "candidate": "http://xmlns.com/foaf/0.1/firstName"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "https://schema.org/affiliation",
+          "altered": "https://schema.org/affiliatiion",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 3,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/license",
+          "altered": "http://purl.org/dc/terms/licene",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/isReplacedBy",
+          "altered": "http://purl.org/dc/terms/iReplacedBy",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/2004/02/skos/core#Concept",
+          "altered": "http://www.w3.org/2004/02/skos/core#Cnocept",
+          "roles": [
+            "class_or_datatype"
+          ],
+          "triples_changed": 3,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/issued",
+          "altered": "http://purl.org/dc/terms/isssued",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://xmlns.com/foaf/0.1/mbox",
+          "altered": "http://xmlns.com/foaf/0.1/mbox",
+          "added_triple": "<http://www.w3.org/ns/adms#Asset> rdfs:subClassOf <http://xmlns.com/foaf/0.1/mbox>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/mediator",
+        "http://xmlns.com/foaf/0.1/lastName",
+        "http://xmlns.com/foaf/0.1/maker",
+        "http://xmlns.com/foaf/0.1/name"
+      ]
+    },
+    "dcat": {
+      "original": "dcat.ttl",
+      "altered": "dcat.ttl",
+      "external_refs": 50,
+      "valid_in_original": 45,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/ns/prov#wasRevisionOf",
+          "altered": "http://www.w3.org/ns/dcat#wasRevisionOf",
+          "label": "wasRevisionOf",
+          "kind": "ObjectProperty",
+          "triples_changed": 1,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/dcat#wasRevisionOf",
+            "candidate": "http://www.w3.org/ns/prov#wasRevisionOf"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://purl.org/dc/terms/PeriodOfTime",
+          "altered": "http://www.w3.org/ns/dcat#PeriodOfTime",
+          "label": "Period of Time",
+          "kind": "Class",
+          "triples_changed": 2,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/dcat#PeriodOfTime",
+            "candidate": "http://purl.org/dc/terms/PeriodOfTime"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/homepage",
+          "altered": "http://www.w3.org/ns/dcat#homepage",
+          "label": "homepage",
+          "kind": "ObjectProperty",
+          "triples_changed": 13,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/dcat#homepage",
+            "candidate": "http://xmlns.com/foaf/0.1/homepage"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://xmlns.com/foaf/0.1/Document",
+          "altered": "http://xmlns.com/foaf/0.1/Docuemnt",
+          "roles": [
+            "class_or_datatype"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/Location",
+          "altered": "http://purl.org/dc/terms/Loctaion",
+          "roles": [
+            "class_or_datatype"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://xmlns.com/foaf/0.1/workInfoHomepage",
+          "altered": "http://xmlns.com/foaf/0.1/workInfoHHomepage",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/MediaType",
+          "altered": "http://purl.org/dc/terms/MedaiType",
+          "roles": [
+            "class_or_datatype"
+          ],
+          "triples_changed": 3,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/dcmitype/Service",
+          "altered": "http://purl.org/dc/dcmitype/Srevice",
+          "roles": [
+            "class"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "class_as_property",
+          "original": "http://www.w3.org/2004/02/skos/core#Concept",
+          "altered": "http://www.w3.org/2004/02/skos/core#Concept",
+          "added_triple": "<http://www.w3.org/ns/dcat#Catalog> <http://www.w3.org/2004/02/skos/core#Concept> \"injected\"",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://purl.org/dc/terms/description",
+          "altered": "http://purl.org/dc/terms/description",
+          "added_triple": "<http://www.w3.org/ns/dcat#Catalog> rdfs:subClassOf <http://purl.org/dc/terms/description>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "deprecated",
+          "original": "http://www.w3.org/2006/vcard/ns#extended-address",
+          "altered": "http://www.w3.org/2006/vcard/ns#extended-address",
+          "added_triple": "<http://www.w3.org/ns/dcat#Catalog> <http://www.w3.org/2006/vcard/ns#extended-address> \"injected\"",
+          "expected": {
+            "status": "deprecated"
+          }
+        },
+        {
+          "type": "deprecated",
+          "original": "http://www.w3.org/2006/vcard/ns#Modem",
+          "altered": "http://www.w3.org/2006/vcard/ns#Modem",
+          "added_triple": "<http://www.w3.org/ns/dcat#Catalog> rdfs:subClassOf <http://www.w3.org/2006/vcard/ns#Modem>",
+          "expected": {
+            "status": "deprecated"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/contributor",
+        "http://purl.org/dc/terms/created",
+        "http://purl.org/dc/terms/creator",
+        "http://purl.org/dc/terms/format",
+        "http://purl.org/dc/terms/hasPart",
+        "http://purl.org/dc/terms/hasVersion",
+        "http://purl.org/dc/terms/isPartOf",
+        "http://purl.org/dc/terms/license",
+        "http://purl.org/dc/terms/modified",
+        "http://purl.org/dc/terms/publisher",
+        "http://purl.org/dc/terms/relation",
+        "http://purl.org/dc/terms/subject",
+        "http://purl.org/dc/terms/title",
+        "http://purl.org/ontology/bibo/editor",
+        "http://purl.org/ontology/bibo/translator",
+        "http://purl.org/pav/hasCurrentVersion",
+        "http://purl.org/pav/hasVersion",
+        "http://purl.org/pav/previousVersion",
+        "http://purl.org/pav/version",
+        "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "http://www.w3.org/2004/02/skos/core#altLabel",
+        "http://www.w3.org/2004/02/skos/core#changeNote",
+        "http://www.w3.org/2004/02/skos/core#definition",
+        "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "http://www.w3.org/2004/02/skos/core#scopeNote",
+        "http://www.w3.org/2006/vcard/ns#Kind",
+        "http://www.w3.org/ns/adms#versionNotes",
+        "http://www.w3.org/ns/org#Organization",
+        "http://www.w3.org/ns/org#memberOf",
+        "http://xmlns.com/foaf/0.1/Person",
+        "http://xmlns.com/foaf/0.1/depiction",
+        "http://xmlns.com/foaf/0.1/name",
+        "http://xmlns.com/foaf/0.1/page",
+        "http://xmlns.com/foaf/0.1/primaryTopic"
+      ]
+    },
+    "locn": {
+      "original": "locn.ttl",
+      "altered": "locn.ttl",
+      "external_refs": 33,
+      "valid_in_original": 23,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://purl.org/dc/terms/Location",
+          "altered": "http://www.w3.org/ns/locn#Location",
+          "label": "Location",
+          "kind": "Class",
+          "triples_changed": 7,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/locn#Location",
+            "candidate": "http://purl.org/dc/terms/Location"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/maker",
+          "altered": "http://www.w3.org/ns/locn#maker",
+          "label": "maker",
+          "kind": "ObjectProperty",
+          "triples_changed": 1,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/locn#maker",
+            "candidate": "http://xmlns.com/foaf/0.1/maker"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/depiction",
+          "altered": "http://www.w3.org/ns/locn#depiction",
+          "label": "depiction",
+          "kind": "ObjectProperty",
+          "triples_changed": 1,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/locn#depiction",
+            "candidate": "http://xmlns.com/foaf/0.1/depiction"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/mediator",
+          "altered": "http://purl.org/dc/terms/meiator",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/vocab/vann/preferredNamespaceUri",
+          "altered": "http://purl.org/vocab/vann/preferredNamespacceUri",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/vocab/vann/preferredNamespacePrefix",
+          "altered": "http://purl.org/vocab/vann/preferredNamespacePrefxi",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/ns/dcat#mediaType",
+          "altered": "http://www.w3.org/ns/dcat#mediayTpe",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 3,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/vocab/vann/example",
+          "altered": "http://purl.org/vocab/vann/exapmle",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://purl.org/dc/terms/hasFormat",
+          "altered": "http://purl.org/dc/terms/hasFormat",
+          "added_triple": "<http://www.w3.org/ns/locn#Address> rdfs:subClassOf <http://purl.org/dc/terms/hasFormat>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/abstract",
+        "http://purl.org/dc/terms/conformsTo",
+        "http://purl.org/dc/terms/format",
+        "http://purl.org/dc/terms/identifier",
+        "http://purl.org/dc/terms/issued",
+        "http://purl.org/dc/terms/license",
+        "http://purl.org/dc/terms/modified",
+        "http://purl.org/dc/terms/rights",
+        "http://purl.org/dc/terms/title",
+        "http://purl.org/vocab/vann/changes",
+        "http://purl.org/vocab/vann/usageNote",
+        "http://xmlns.com/foaf/0.1/homepage",
+        "http://xmlns.com/foaf/0.1/mbox",
+        "http://xmlns.com/foaf/0.1/name"
+      ]
+    },
+    "org": {
+      "original": "org.ttl",
+      "altered": "org.ttl",
+      "external_refs": 19,
+      "valid_in_original": 19,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/mbox",
+          "altered": "http://www.w3.org/ns/org#mbox",
+          "label": "personal mailbox",
+          "kind": "ObjectProperty",
+          "triples_changed": 8,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/org#mbox",
+            "candidate": "http://xmlns.com/foaf/0.1/mbox"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/homepage",
+          "altered": "http://www.w3.org/ns/org#homepage",
+          "label": "homepage",
+          "kind": "ObjectProperty",
+          "triples_changed": 1,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/org#homepage",
+            "candidate": "http://xmlns.com/foaf/0.1/homepage"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/ns/prov#wasGeneratedBy",
+          "altered": "http://www.w3.org/ns/org#wasGeneratedBy",
+          "label": "wasGeneratedBy",
+          "kind": "ObjectProperty",
+          "triples_changed": 1,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/org#wasGeneratedBy",
+            "candidate": "http://www.w3.org/ns/prov#wasGeneratedBy"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/license",
+          "altered": "http://purl.org/dc/terms/licnese",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/created",
+          "altered": "http://purl.org/dc/terms/creeated",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/title",
+          "altered": "http://purl.org/dc/terms/titlle",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 4,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/contributor",
+          "altered": "http://purl.org/dc/terms/contribuotr",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 9,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/modified",
+          "altered": "http://purl.org/dc/terms/mdified",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 10,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "class_as_property",
+          "original": "http://www.w3.org/ns/prov#Activity",
+          "altered": "http://www.w3.org/ns/prov#Activity",
+          "added_triple": "<http://www.w3.org/ns/org#ChangeEvent> <http://www.w3.org/ns/prov#Activity> \"injected\"",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://www.w3.org/2004/02/skos/core#notation",
+          "altered": "http://www.w3.org/2004/02/skos/core#notation",
+          "added_triple": "<http://www.w3.org/ns/org#ChangeEvent> rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#notation>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "deprecated",
+          "original": "http://purl.org/goodrelations/v1#LocationOfSalesOrServiceProvisioning",
+          "altered": "http://purl.org/goodrelations/v1#LocationOfSalesOrServiceProvisioning",
+          "added_triple": "<http://www.w3.org/ns/org#ChangeEvent> rdfs:subClassOf <http://purl.org/goodrelations/v1#LocationOfSalesOrServiceProvisioning>",
+          "expected": {
+            "status": "deprecated"
+          }
+        },
+        {
+          "type": "deprecated",
+          "original": "http://purl.org/goodrelations/v1#N-Ary-Relations",
+          "altered": "http://purl.org/goodrelations/v1#N-Ary-Relations",
+          "added_triple": "<http://www.w3.org/ns/org#ChangeEvent> rdfs:subClassOf <http://purl.org/goodrelations/v1#N-Ary-Relations>",
+          "expected": {
+            "status": "deprecated"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/goodrelations/v1#BusinessEntity",
+        "http://www.w3.org/2004/02/skos/core#Concept",
+        "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "http://www.w3.org/ns/prov#used",
+        "http://xmlns.com/foaf/0.1/Agent",
+        "http://xmlns.com/foaf/0.1/Organization",
+        "http://xmlns.com/foaf/0.1/Person",
+        "http://xmlns.com/foaf/0.1/member",
+        "http://xmlns.com/foaf/0.1/name"
+      ]
+    },
+    "saref": {
+      "original": "saref.ttl",
+      "altered": "saref.ttl",
+      "external_refs": 17,
+      "valid_in_original": 17,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/2004/02/skos/core#narrower",
+          "altered": "https://saref.etsi.org/core/narrower",
+          "label": "has narrower",
+          "kind": "ObjectProperty",
+          "triples_changed": 10,
+          "expected": {
+            "rule": "OR029",
+            "subject": "https://saref.etsi.org/core/narrower",
+            "candidate": "http://www.w3.org/2004/02/skos/core#narrower"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/2006/time#TemporalEntity",
+          "altered": "https://saref.etsi.org/core/TemporalEntity",
+          "label": "Temporal entity",
+          "kind": "Class",
+          "triples_changed": 3,
+          "expected": {
+            "rule": "OR029",
+            "subject": "https://saref.etsi.org/core/TemporalEntity",
+            "candidate": "http://www.w3.org/2006/time#TemporalEntity"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/2004/02/skos/core#broader",
+          "altered": "https://saref.etsi.org/core/broader",
+          "label": "has broader",
+          "kind": "ObjectProperty",
+          "triples_changed": 21,
+          "expected": {
+            "rule": "OR029",
+            "subject": "https://saref.etsi.org/core/broader",
+            "candidate": "http://www.w3.org/2004/02/skos/core#broader"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/description",
+          "altered": "http://purl.org/dc/terms/descritpion",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/2004/02/skos/core#example",
+          "altered": "http://www.w3.org/2004/02/skos/core#exampel",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 21,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/modified",
+          "altered": "http://purl.org/dc/terms/modfiied",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/2004/02/skos/core#note",
+          "altered": "http://www.w3.org/2004/02/skos/core#ntoe",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 28,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/creator",
+          "altered": "http://purl.org/dc/terms/creatro",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 8,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://purl.org/dc/terms/publisher",
+          "altered": "http://purl.org/dc/terms/publisher",
+          "added_triple": "<https://saref.etsi.org/core/ActuatingFunction> rdfs:subClassOf <http://purl.org/dc/terms/publisher>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "deprecated",
+          "original": "http://www.w3.org/2006/time#inXSDDateTime",
+          "altered": "http://www.w3.org/2006/time#inXSDDateTime",
+          "added_triple": "<https://saref.etsi.org/core/ActuatingFunction> <http://www.w3.org/2006/time#inXSDDateTime> \"injected\"",
+          "expected": {
+            "status": "deprecated"
+          }
+        },
+        {
+          "type": "deprecated",
+          "original": "http://www.w3.org/2006/time#Year",
+          "altered": "http://www.w3.org/2006/time#Year",
+          "added_triple": "<https://saref.etsi.org/core/ActuatingFunction> rdfs:subClassOf <http://www.w3.org/2006/time#Year>",
+          "expected": {
+            "status": "deprecated"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/issued",
+        "http://purl.org/dc/terms/license",
+        "http://purl.org/dc/terms/source",
+        "http://purl.org/dc/terms/title",
+        "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "http://www.w3.org/2004/02/skos/core#historyNote",
+        "http://www.w3.org/2004/02/skos/core#scopeNote"
+      ]
+    },
+    "sosa": {
+      "original": "sosa.ttl",
+      "altered": "sosa.ttl",
+      "external_refs": 16,
+      "valid_in_original": 13,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/Agent",
+          "altered": "http://www.w3.org/ns/sosa/Agent",
+          "label": "Agent",
+          "kind": "Class",
+          "triples_changed": 2,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/sosa/Agent",
+            "candidate": "http://xmlns.com/foaf/0.1/Agent"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/name",
+          "altered": "http://www.w3.org/ns/sosa/name",
+          "label": "name",
+          "kind": "DatatypeProperty",
+          "triples_changed": 2,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/sosa/name",
+            "candidate": "http://xmlns.com/foaf/0.1/name"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/description",
+          "altered": "http://purl.org/dc/terms/desciption",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/2004/02/skos/core#definition",
+          "altered": "http://www.w3.org/2004/02/skos/core#dfeinition",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 37,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/title",
+          "altered": "http://purl.org/dc/terms/titlle",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/created",
+          "altered": "http://purl.org/dc/terms/creaated",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/2004/02/skos/core#note",
+          "altered": "http://www.w3.org/2004/02/skos/core#nte",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 3,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://purl.org/dc/terms/rights",
+          "altered": "http://purl.org/dc/terms/rights",
+          "added_triple": "<http://www.w3.org/ns/sosa/ActuatableProperty> rdfs:subClassOf <http://purl.org/dc/terms/rights>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/creator",
+        "http://purl.org/dc/terms/license",
+        "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "http://www.w3.org/2004/02/skos/core#example"
+      ]
+    },
+    "ssn": {
+      "original": "ssn.ttl",
+      "altered": "ssn.ttl",
+      "external_refs": 47,
+      "valid_in_original": 46,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/ns/sosa/usedProcedure",
+          "altered": "http://www.w3.org/ns/ssn/usedProcedure",
+          "label": "used procedure",
+          "kind": "ObjectProperty",
+          "triples_changed": 7,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/ssn/usedProcedure",
+            "candidate": "http://www.w3.org/ns/sosa/usedProcedure"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/ns/sosa/FeatureOfInterest",
+          "altered": "http://www.w3.org/ns/ssn/FeatureOfInterest",
+          "label": "Feature Of Interest",
+          "kind": "Class",
+          "triples_changed": 10,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/ssn/FeatureOfInterest",
+            "candidate": "http://www.w3.org/ns/sosa/FeatureOfInterest"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://www.w3.org/ns/sosa/ObservableProperty",
+          "altered": "http://www.w3.org/ns/ssn/ObservableProperty",
+          "label": "Observable Property",
+          "kind": "Class",
+          "triples_changed": 8,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://www.w3.org/ns/ssn/ObservableProperty",
+            "candidate": "http://www.w3.org/ns/sosa/ObservableProperty"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/ns/sosa/Platform",
+          "altered": "http://www.w3.org/ns/sosa/Paltform",
+          "roles": [
+            "class",
+            "class_or_datatype"
+          ],
+          "triples_changed": 5,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/created",
+          "altered": "http://purl.org/dc/terms/creaetd",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/ns/sosa/hosts",
+          "altered": "http://www.w3.org/ns/sosa/hoss",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 3,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/ns/sosa/isHostedBy",
+          "altered": "http://www.w3.org/ns/sosa/isHosteddBy",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/vocab/vann/preferredNamespaceUri",
+          "altered": "http://purl.org/vocab/vann/preferredNamespacUeri",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "class_as_property",
+          "original": "http://www.w3.org/ns/sosa/Actuator",
+          "altered": "http://www.w3.org/ns/sosa/Actuator",
+          "added_triple": "<http://www.w3.org/ns/ssn/Deployment> <http://www.w3.org/ns/sosa/Actuator> \"injected\"",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://www.w3.org/ns/sosa/hasSample",
+          "altered": "http://www.w3.org/ns/sosa/hasSample",
+          "added_triple": "<http://www.w3.org/ns/ssn/Deployment> rdfs:subClassOf <http://www.w3.org/ns/sosa/hasSample>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/creator",
+        "http://purl.org/dc/terms/description",
+        "http://purl.org/dc/terms/license",
+        "http://purl.org/dc/terms/rights",
+        "http://purl.org/dc/terms/title",
+        "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "http://www.w3.org/2004/02/skos/core#definition",
+        "http://www.w3.org/2004/02/skos/core#example",
+        "http://www.w3.org/ns/sosa/ActuatableProperty",
+        "http://www.w3.org/ns/sosa/Actuation",
+        "http://www.w3.org/ns/sosa/Observation",
+        "http://www.w3.org/ns/sosa/Procedure",
+        "http://www.w3.org/ns/sosa/Result",
+        "http://www.w3.org/ns/sosa/Sample",
+        "http://www.w3.org/ns/sosa/Sampler",
+        "http://www.w3.org/ns/sosa/Sampling",
+        "http://www.w3.org/ns/sosa/Sensor",
+        "http://www.w3.org/ns/sosa/actsOnProperty",
+        "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+        "http://www.w3.org/ns/sosa/hasResult",
+        "http://www.w3.org/ns/sosa/isActedOnBy",
+        "http://www.w3.org/ns/sosa/isObservedBy",
+        "http://www.w3.org/ns/sosa/isResultOf",
+        "http://www.w3.org/ns/sosa/isSampleOf",
+        "http://www.w3.org/ns/sosa/madeActuation",
+        "http://www.w3.org/ns/sosa/madeByActuator",
+        "http://www.w3.org/ns/sosa/madeBySampler",
+        "http://www.w3.org/ns/sosa/madeBySensor",
+        "http://www.w3.org/ns/sosa/madeObservation",
+        "http://www.w3.org/ns/sosa/madeSampling",
+        "http://www.w3.org/ns/sosa/observedProperty",
+        "http://www.w3.org/ns/sosa/observes",
+        "http://www.w3.org/ns/sosa/phenomenonTime",
+        "http://www.w3.org/ns/sosa/resultTime",
+        "http://xmlns.com/foaf/0.1/Agent",
+        "http://xmlns.com/foaf/0.1/name"
+      ]
+    },
+    "time": {
+      "original": "time.ttl",
+      "altered": "time.ttl",
+      "external_refs": 14,
+      "valid_in_original": 14,
+      "items": [
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/2004/02/skos/core#changeNote",
+          "altered": "http://www.w3.org/2004/02/skos/core#cangeNote",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 7,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/rights",
+          "altered": "http://purl.org/dc/terms/rigts",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/contributor",
+          "altered": "http://purl.org/dc/terms/contribuor",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 2,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://www.w3.org/2004/02/skos/core#note",
+          "altered": "http://www.w3.org/2004/02/skos/core#noet",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 32,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/modified",
+          "altered": "http://purl.org/dc/terms/moified",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://www.w3.org/2004/02/skos/core#prefLabel",
+          "altered": "http://www.w3.org/2004/02/skos/core#prefLabel",
+          "added_triple": "<http://www.w3.org/2006/time#DateTimeDescription> rdfs:subClassOf <http://www.w3.org/2004/02/skos/core#prefLabel>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/created",
+        "http://purl.org/dc/terms/creator",
+        "http://purl.org/dc/terms/isVersionOf",
+        "http://purl.org/dc/terms/license",
+        "http://www.w3.org/2004/02/skos/core#definition",
+        "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "http://www.w3.org/2004/02/skos/core#historyNote",
+        "http://www.w3.org/2004/02/skos/core#scopeNote"
+      ]
+    },
+    "void": {
+      "original": "void.ttl",
+      "altered": "void.ttl",
+      "external_refs": 23,
+      "valid_in_original": 17,
+      "items": [
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/Document",
+          "altered": "http://rdfs.org/ns/void#Document",
+          "label": "Document",
+          "kind": "Class",
+          "triples_changed": 3,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://rdfs.org/ns/void#Document",
+            "candidate": "http://xmlns.com/foaf/0.1/Document"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/name",
+          "altered": "http://rdfs.org/ns/void#name",
+          "label": "name",
+          "kind": "DatatypeProperty",
+          "triples_changed": 8,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://rdfs.org/ns/void#name",
+            "candidate": "http://xmlns.com/foaf/0.1/name"
+          }
+        },
+        {
+          "type": "missed_reuse",
+          "original": "http://xmlns.com/foaf/0.1/member",
+          "altered": "http://rdfs.org/ns/void#member",
+          "label": "member",
+          "kind": "ObjectProperty",
+          "triples_changed": 4,
+          "expected": {
+            "rule": "OR029",
+            "subject": "http://rdfs.org/ns/void#member",
+            "candidate": "http://xmlns.com/foaf/0.1/member"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/type",
+          "altered": "http://purl.org/dc/terms/tyype",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/elements/1.1/creator",
+          "altered": "http://purl.org/dc/elements/1.1/creeator",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 4,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/publisher",
+          "altered": "http://purl.org/dc/terms/pbulisher",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://purl.org/dc/terms/description",
+          "altered": "http://purl.org/dc/terms/desciption",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 1,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "typo",
+          "original": "http://xmlns.com/foaf/0.1/homepage",
+          "altered": "http://xmlns.com/foaf/0.1/hommepage",
+          "roles": [
+            "property"
+          ],
+          "triples_changed": 9,
+          "expected": {
+            "status": "unverified"
+          }
+        },
+        {
+          "type": "class_as_property",
+          "original": "http://xmlns.com/foaf/0.1/Person",
+          "altered": "http://xmlns.com/foaf/0.1/Person",
+          "added_triple": "<http://rdfs.org/ns/void#Dataset> <http://xmlns.com/foaf/0.1/Person> \"injected\"",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "property_as_class",
+          "original": "http://www.w3.org/ns/adms#status",
+          "altered": "http://www.w3.org/ns/adms#status",
+          "added_triple": "<http://rdfs.org/ns/void#Dataset> rdfs:subClassOf <http://www.w3.org/ns/adms#status>",
+          "expected": {
+            "status": "type_not_declared"
+          }
+        },
+        {
+          "type": "deprecated",
+          "original": "http://www.w3.org/ns/adms#schemeAgency",
+          "altered": "http://www.w3.org/ns/adms#schemeAgency",
+          "added_triple": "<http://rdfs.org/ns/void#Dataset> <http://www.w3.org/ns/adms#schemeAgency> \"injected\"",
+          "expected": {
+            "status": "deprecated"
+          }
+        }
+      ],
+      "negatives": [
+        "http://purl.org/dc/terms/Agent",
+        "http://purl.org/dc/terms/created",
+        "http://purl.org/dc/terms/modified",
+        "http://purl.org/dc/terms/title",
+        "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "http://xmlns.com/foaf/0.1/mbox"
+      ]
+    }
+  }
+}

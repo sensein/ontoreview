@@ -1,0 +1,5180 @@
+{
+  "seed": 42,
+  "ontologies": {
+    "dcat": {
+      "original": "dcat.ttl",
+      "own_prefix": "http://www.w3.org/ns/dcat#",
+      "prompt_classes": 9,
+      "domain": {
+        "altered": "dcat_domain.ttl",
+        "candidates": 17,
+        "items": [
+          {
+            "iri": "http://www.w3.org/ns/dcat#accessURL",
+            "label": "access address",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Distribution",
+                "label": "Distribution"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Distribution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#byteSize",
+            "label": "byte size",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Distribution",
+                "label": "Distribution"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Distribution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#catalog",
+            "label": "catalog",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Catalog",
+                "label": "Catalog"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Catalog"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#compressFormat",
+            "label": "compression format",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Distribution",
+                "label": "Distribution"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Distribution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#dataset",
+            "label": "dataset",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Catalog",
+                "label": "Catalog"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Catalog"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#distribution",
+            "label": "distribution",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Dataset",
+                "label": "Dataset"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Dataset"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#downloadURL",
+            "label": "download URL",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Distribution",
+                "label": "Distribution"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Distribution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#endpointDescription",
+            "label": "description of service end-point",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#DataService",
+                "label": "Data service"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#DataService"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#endpointURL",
+            "label": "service end-point",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#DataService",
+                "label": "Data service"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#DataService"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#mediaType",
+            "label": "media type",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Distribution",
+                "label": "Distribution"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Distribution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#packageFormat",
+            "label": "packaging format",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Distribution",
+                "label": "Distribution"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Distribution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#qualifiedRelation",
+            "label": "qualified relation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Resource",
+                "label": "Catalogued resource"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Resource"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#record",
+            "label": "record",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Catalog",
+                "label": "Catalog"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Catalog"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#resource",
+            "label": "resource",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Catalog",
+                "label": "Catalog"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Catalog"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#servesDataset",
+            "label": "serves dataset",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#DataService",
+                "label": "Data service"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#DataService"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#service",
+            "label": "service",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Catalog",
+                "label": "Catalog"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Catalog"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#themeTaxonomy",
+            "label": "theme taxonomy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Catalog",
+                "label": "Catalog"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Catalog"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      },
+      "range": {
+        "altered": "dcat_range.ttl",
+        "candidates": 11,
+        "items": [
+          {
+            "iri": "http://www.w3.org/ns/dcat#accessService",
+            "label": "data access service",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#DataService",
+                "label": "Data service"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#DataService"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#catalog",
+            "label": "catalog",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Catalog",
+                "label": "Catalog"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Catalog"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#dataset",
+            "label": "dataset",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Dataset",
+                "label": "Dataset"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Dataset"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#distribution",
+            "label": "distribution",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Distribution",
+                "label": "Distribution"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Distribution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#hadRole",
+            "label": "hadRole",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Role",
+                "label": "Role"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Role"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#qualifiedRelation",
+            "label": "qualified relation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Relationship",
+                "label": "Relationship"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Relationship"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#record",
+            "label": "record",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#CatalogRecord",
+                "label": "Catalog Record"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#CatalogRecord"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#resource",
+            "label": "resource",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Resource",
+                "label": "Catalogued resource"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Resource"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#servesDataset",
+            "label": "serves dataset",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#Dataset",
+                "label": "Dataset"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#Dataset"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#service",
+            "label": "service",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/dcat#DataService",
+                "label": "Data service"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/dcat#DataService"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/dcat#spatialResolutionInMeters",
+            "label": "spatialResolutionInMeters",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#decimal",
+                "label": "decimal"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#decimal"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      }
+    },
+    "gufo": {
+      "original": "gufo.ttl",
+      "own_prefix": "http://purl.org/nemo/gufo#",
+      "prompt_classes": 50,
+      "domain": {
+        "altered": "gufo_domain.ttl",
+        "candidates": 42,
+        "items": [
+          {
+            "iri": "http://purl.org/nemo/gufo#broughtAbout",
+            "label": "broughtAbout",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsNonRigidType",
+            "label": "concernsNonRigidType",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#TemporaryInstantiationSituation",
+                "label": "TemporaryInstantiationSituation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#TemporaryInstantiationSituation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsReifiedQualityValue",
+            "label": "concernsReifiedQualityValue",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#QualityValueAttributionSituation",
+                "label": "QualityValueAttributionSituation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#QualityValueAttributionSituation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsRelatedEndurant",
+            "label": "concernsRelatedEndurant",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#TemporaryRelationshipSituation",
+                "label": "TemporaryRelationshipSituation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#TemporaryRelationshipSituation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsRelationshipType",
+            "label": "concernsRelationshipType",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#TemporaryRelationshipSituation",
+                "label": "TemporaryRelationshipSituation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#TemporaryRelationshipSituation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#constitutes",
+            "label": "constitutes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#contributedToTrigger",
+            "label": "contributedToTrigger",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Situation",
+                "label": "Situation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Situation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#externallyDependsOn",
+            "label": "externallyDependsOn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ExtrinsicMode",
+                "label": "ExtrinsicMode"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ExtrinsicMode"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasBeginPoint",
+            "label": "hasBeginPoint",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasBeginPointInXSDDate",
+            "label": "hasBeginPointInXSDDate",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasEndPoint",
+            "label": "hasEndPoint",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasEndPointInXSDDateTimeStamp",
+            "label": "hasEndPointInXSDDateTimeStamp",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasQualityValue",
+            "label": "hasQualityValue",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasReifiedQualityValue",
+            "label": "hasReifiedQualityValue",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#historicallyDependsOn",
+            "label": "historicallyDependsOn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#inheresIn",
+            "label": "inheresIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Aspect",
+                "label": "Aspect"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Aspect"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isComponentOf",
+            "label": "isComponentOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Object",
+                "label": "Object"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Object"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isEventProperPartOf",
+            "label": "isEventProperPartOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isObjectProperPartOf",
+            "label": "isObjectProperPartOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Object",
+                "label": "Object"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Object"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isSituationProperPartOf",
+            "label": "isSituationProperPartOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Situation",
+                "label": "Situation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Situation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isSubQuantityOf",
+            "label": "isSubQuantityOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Quantity",
+                "label": "Quantity"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Quantity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#manifestedIn",
+            "label": "manifestedIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Aspect",
+                "label": "Aspect"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Aspect"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#mediates",
+            "label": "mediates",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Relator",
+                "label": "Relator"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Relator"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedAttribution",
+            "label": "standsInQualifiedAttribution",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedConstitution",
+            "label": "standsInQualifiedConstitution",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedInstantiation",
+            "label": "standsInQualifiedInstantiation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedParthood",
+            "label": "standsInQualifiedParthood",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedRelationship",
+            "label": "standsInQualifiedRelationship",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#wasCreatedIn",
+            "label": "wasCreatedIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#wasTerminatedIn",
+            "label": "wasTerminatedIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      },
+      "range": {
+        "altered": "gufo_range.ttl",
+        "candidates": 40,
+        "items": [
+          {
+            "iri": "http://purl.org/nemo/gufo#categorizes",
+            "label": "categorizes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Type",
+                "label": "Type"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Type"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsNonRigidType",
+            "label": "concernsNonRigidType",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#NonRigidType",
+                "label": "NonRigidType"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#NonRigidType"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsQualityType",
+            "label": "concernsQualityType",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#EndurantType",
+                "label": "EndurantType"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#EndurantType"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsReifiedQualityValue",
+            "label": "concernsReifiedQualityValue",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#QualityValue",
+                "label": "QualityValue"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#QualityValue"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsRelatedEndurant",
+            "label": "concernsRelatedEndurant",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#concernsRelationshipType",
+            "label": "concernsRelationshipType",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#RelationshipType",
+                "label": "RelationshipType"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#RelationshipType"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#constitutes",
+            "label": "constitutes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#contributedToTrigger",
+            "label": "contributedToTrigger",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#externallyDependsOn",
+            "label": "externallyDependsOn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasAssociatedQualityValueType",
+            "label": "hasAssociatedQualityValueType",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#AbstractIndividualType",
+                "label": "AbstractIndividualType"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#AbstractIndividualType"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasEndPoint",
+            "label": "hasEndPoint",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#hasEndPointInXSDDate",
+            "label": "hasEndPointInXSDDate",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#date",
+                "label": "date"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#date"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#historicallyDependsOn",
+            "label": "historicallyDependsOn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#inheresIn",
+            "label": "inheresIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#ConcreteIndividual",
+                "label": "ConcreteIndividual"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#ConcreteIndividual"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isAspectProperPartOf",
+            "label": "isAspectProperPartOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Aspect",
+                "label": "Aspect"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Aspect"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isComponentOf",
+            "label": "isComponentOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#FunctionalComplex",
+                "label": "FunctionalComplex"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#FunctionalComplex"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isDerivedFrom",
+            "label": "isDerivedFrom",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#EndurantType",
+                "label": "EndurantType"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#EndurantType"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isEventProperPartOf",
+            "label": "isEventProperPartOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isSituationProperPartOf",
+            "label": "isSituationProperPartOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Situation",
+                "label": "Situation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Situation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isSubCollectionOf",
+            "label": "isSubCollectionOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Collection",
+                "label": "Collection"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Collection"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#isSubQuantityOf",
+            "label": "isSubQuantityOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Quantity",
+                "label": "Quantity"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Quantity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#manifestedIn",
+            "label": "manifestedIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#mediates",
+            "label": "mediates",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Endurant",
+                "label": "Endurant"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Endurant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#participatedIn",
+            "label": "participatedIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsIn",
+            "label": "standsIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Situation",
+                "label": "Situation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Situation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedAttribution",
+            "label": "standsInQualifiedAttribution",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#QualityValueAttributionSituation",
+                "label": "QualityValueAttributionSituation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#QualityValueAttributionSituation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedParthood",
+            "label": "standsInQualifiedParthood",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#TemporaryParthoodSituation",
+                "label": "TemporaryParthoodSituation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#TemporaryParthoodSituation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#standsInQualifiedRelationship",
+            "label": "standsInQualifiedRelationship",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#TemporaryRelationshipSituation",
+                "label": "TemporaryRelationshipSituation"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#TemporaryRelationshipSituation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#wasCreatedIn",
+            "label": "wasCreatedIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.org/nemo/gufo#wasTerminatedIn",
+            "label": "wasTerminatedIn",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.org/nemo/gufo#Event",
+                "label": "Event"
+              }
+            ],
+            "removed": [
+              "http://purl.org/nemo/gufo#Event"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      }
+    },
+    "iao": {
+      "original": "iao.owl",
+      "own_prefix": "http://purl.obolibrary.org/obo/IAO_",
+      "prompt_classes": 266,
+      "domain": {
+        "altered": "iao_domain.ttl",
+        "candidates": 12,
+        "items": [
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000004",
+            "label": "has measurement value",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000032",
+                "label": "scalar measurement datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000032"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000136",
+            "label": "is about",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000030",
+                "label": "information content entity"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000030"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000219",
+            "label": "denotes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000030",
+                "label": "information content entity"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000030"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000221",
+            "label": "is quality measurement of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000109",
+                "label": "measurement datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000109"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000235",
+            "label": "denoted by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/BFO_0000001",
+                "label": "entity"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/BFO_0000001"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000404",
+            "label": "has x coordinate value",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000400",
+                "label": "cartesian spatial coordinate datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000400"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000405",
+            "label": "has z coordinate value",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000400",
+                "label": "cartesian spatial coordinate datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000400"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000406",
+            "label": "has y coordinate value",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000400",
+                "label": "cartesian spatial coordinate datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000400"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000407",
+            "label": "has coordinate unit label",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000400",
+                "label": "cartesian spatial coordinate datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000400"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000413",
+            "label": "is duration of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000416",
+                "label": "time measurement datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000416"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000581",
+            "label": "has time stamp",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000582",
+                "label": "time stamped measurement datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000582"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000583",
+            "label": "has measurement datum",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000582",
+                "label": "time stamped measurement datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000582"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      },
+      "range": {
+        "altered": "iao_range.ttl",
+        "candidates": 8,
+        "items": [
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000004",
+            "label": "has measurement value",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#double",
+                "label": "double"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#double"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000039",
+            "label": "has measurement unit label",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000003",
+                "label": "measurement unit label"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000003"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000219",
+            "label": "denotes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/BFO_0000001",
+                "label": "entity"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/BFO_0000001"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000221",
+            "label": "is quality measurement of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/BFO_0000019",
+                "label": "quality"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/BFO_0000019"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000235",
+            "label": "denoted by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000030",
+                "label": "information content entity"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000030"
+            ],
+            "gold_in_prompt_list": false
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000407",
+            "label": "has coordinate unit label",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/UO_0000001",
+                "label": "length unit"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/UO_0000001"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000413",
+            "label": "is duration of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/BFO_0000015",
+                "label": "process"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/BFO_0000015"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://purl.obolibrary.org/obo/IAO_0000581",
+            "label": "has time stamp",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://purl.obolibrary.org/obo/IAO_0000416",
+                "label": "time measurement datum"
+              }
+            ],
+            "removed": [
+              "http://purl.obolibrary.org/obo/IAO_0000416"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      }
+    },
+    "org": {
+      "original": "org.ttl",
+      "own_prefix": "http://www.w3.org/ns/org#",
+      "prompt_classes": 9,
+      "domain": {
+        "altered": "org_domain.ttl",
+        "candidates": 25,
+        "items": [
+          {
+            "iri": "http://www.w3.org/ns/org#changedBy",
+            "label": "changed by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#classification",
+            "label": "classification",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasMember",
+            "label": "has member",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasPost",
+            "label": "post",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasPrimarySite",
+            "label": "primary Site",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasRegisteredSite",
+            "label": "registered Site",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#FormalOrganization",
+                "label": "Formal Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#FormalOrganization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasSite",
+            "label": "has site",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasSubOrganization",
+            "label": "has SubOrganization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasUnit",
+            "label": "has Unit",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#FormalOrganization",
+                "label": "Formal Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#FormalOrganization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#heldBy",
+            "label": "held by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Post",
+                "label": "Post"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Post"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#identifier",
+            "label": "identifier",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#linkedTo",
+            "label": "linked to",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#member",
+            "label": "member",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Membership",
+                "label": "Membership"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Membership"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#memberDuring",
+            "label": "member During",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Membership",
+                "label": "Membership"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Membership"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#organization",
+            "label": "organization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Membership",
+                "label": "Membership"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Membership"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#originalOrganization",
+            "label": "original organization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#ChangeEvent",
+                "label": "Change Event"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#ChangeEvent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#postIn",
+            "label": "post in",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Post",
+                "label": "Post"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Post"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#remuneration",
+            "label": "remuneration",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Role",
+                "label": "Role"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Role"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#resultedFrom",
+            "label": "resulted from",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#resultingOrganization",
+            "label": "resulted in",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#ChangeEvent",
+                "label": "Change Event"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#ChangeEvent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#siteAddress",
+            "label": "site Address",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Site",
+                "label": "Site"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Site"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#siteOf",
+            "label": "site Of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Site",
+                "label": "Site"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Site"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#subOrganizationOf",
+            "label": "subOrganization of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#transitiveSubOrganizationOf",
+            "label": "transitive sub-organization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#unitOf",
+            "label": "unit Of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#OrganizationalUnit",
+                "label": "OrganizationalUnit"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#OrganizationalUnit"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      },
+      "range": {
+        "altered": "org_range.ttl",
+        "candidates": 24,
+        "items": [
+          {
+            "iri": "http://www.w3.org/ns/org#basedAt",
+            "label": "based At",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Site",
+                "label": "Site"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Site"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#changedBy",
+            "label": "changed by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#ChangeEvent",
+                "label": "Change Event"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#ChangeEvent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasMembership",
+            "label": "membership",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Membership",
+                "label": "Membership"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Membership"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasPost",
+            "label": "post",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Post",
+                "label": "Post"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Post"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasPrimarySite",
+            "label": "primary Site",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Site",
+                "label": "Site"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Site"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasRegisteredSite",
+            "label": "registered Site",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Site",
+                "label": "Site"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Site"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasSite",
+            "label": "has site",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Site",
+                "label": "Site"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Site"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasSubOrganization",
+            "label": "has SubOrganization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#hasUnit",
+            "label": "has Unit",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#OrganizationalUnit",
+                "label": "OrganizationalUnit"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#OrganizationalUnit"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#headOf",
+            "label": "head of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#holds",
+            "label": "holds",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Post",
+                "label": "Post"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Post"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#linkedTo",
+            "label": "linked to",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#location",
+            "label": "location",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#string",
+                "label": "string"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#string"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#memberOf",
+            "label": "member of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#organization",
+            "label": "organization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#originalOrganization",
+            "label": "original organization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#postIn",
+            "label": "post in",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#resultedFrom",
+            "label": "resulted from",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#ChangeEvent",
+                "label": "Change Event"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#ChangeEvent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#resultingOrganization",
+            "label": "resulted in",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#role",
+            "label": "role",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Role",
+                "label": "Role"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Role"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#siteOf",
+            "label": "site Of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#subOrganizationOf",
+            "label": "subOrganization of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#transitiveSubOrganizationOf",
+            "label": "transitive sub-organization",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#Organization",
+                "label": "Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#Organization"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/org#unitOf",
+            "label": "unit Of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/org#FormalOrganization",
+                "label": "Formal Organization"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/org#FormalOrganization"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      }
+    },
+    "prov": {
+      "original": "prov.ttl",
+      "own_prefix": "http://www.w3.org/ns/prov#",
+      "prompt_classes": 30,
+      "domain": {
+        "altered": "prov_domain.ttl",
+        "candidates": 46,
+        "items": [
+          {
+            "iri": "http://www.w3.org/ns/prov#activity",
+            "label": "activity",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#ActivityInfluence",
+                "label": "ActivityInfluence"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#ActivityInfluence"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#agent",
+            "label": "agent",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#AgentInfluence",
+                "label": "AgentInfluence"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#AgentInfluence"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#alternateOf",
+            "label": "alternateOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#atTime",
+            "label": "atTime",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#InstantaneousEvent",
+                "label": "InstantaneousEvent"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#InstantaneousEvent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#entity",
+            "label": "entity",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#EntityInfluence",
+                "label": "EntityInfluence"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#EntityInfluence"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#generated",
+            "label": "generated",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadActivity",
+            "label": "hadActivity",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Influence",
+                "label": "Influence"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Influence",
+              "(anonymous class expression)"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadMember",
+            "label": "hadMember",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Collection",
+                "label": "Collection"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Collection"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadPlan",
+            "label": "hadPlan",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Association",
+                "label": "Association"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Association"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadUsage",
+            "label": "hadUsage",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Derivation",
+                "label": "Derivation"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Derivation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#invalidated",
+            "label": "invalidated",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#invalidatedAtTime",
+            "label": "invalidatedAtTime",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedCommunication",
+            "label": "qualifiedCommunication",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedDelegation",
+            "label": "qualifiedDelegation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Agent",
+                "label": "Agent"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Agent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedDerivation",
+            "label": "qualifiedDerivation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedGeneration",
+            "label": "qualifiedGeneration",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedInvalidation",
+            "label": "qualifiedInvalidation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedPrimarySource",
+            "label": "qualifiedPrimarySource",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedQuotation",
+            "label": "qualifiedQuotation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedStart",
+            "label": "qualifiedStart",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedUsage",
+            "label": "qualifiedUsage",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#specializationOf",
+            "label": "specializationOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#startedAtTime",
+            "label": "startedAtTime",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#used",
+            "label": "used",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#value",
+            "label": "value",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+            "label": "wasAssociatedWith",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasAttributedTo",
+            "label": "wasAttributedTo",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasInvalidatedBy",
+            "label": "wasInvalidatedBy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasQuotedFrom",
+            "label": "wasQuotedFrom",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasStartedBy",
+            "label": "wasStartedBy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      },
+      "range": {
+        "altered": "prov_range.ttl",
+        "candidates": 46,
+        "items": [
+          {
+            "iri": "http://www.w3.org/ns/prov#actedOnBehalfOf",
+            "label": "actedOnBehalfOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Agent",
+                "label": "Agent"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Agent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#activity",
+            "label": "activity",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#agent",
+            "label": "agent",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Agent",
+                "label": "Agent"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Agent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#alternateOf",
+            "label": "alternateOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#atLocation",
+            "label": "atLocation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Location",
+                "label": "Location"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Location"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#atTime",
+            "label": "atTime",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+                "label": "dateTime"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#dateTime"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#endedAtTime",
+            "label": "endedAtTime",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+                "label": "dateTime"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#dateTime"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#entity",
+            "label": "entity",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#generated",
+            "label": "generated",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadActivity",
+            "label": "hadActivity",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadGeneration",
+            "label": "hadGeneration",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Generation",
+                "label": "Generation"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Generation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadMember",
+            "label": "hadMember",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadPlan",
+            "label": "hadPlan",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Plan",
+                "label": "Plan"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Plan"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#hadRole",
+            "label": "hadRole",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Role",
+                "label": "Role"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Role"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#invalidated",
+            "label": "invalidated",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedCommunication",
+            "label": "qualifiedCommunication",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Communication",
+                "label": "Communication"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Communication"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedDelegation",
+            "label": "qualifiedDelegation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Delegation",
+                "label": "Delegation"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Delegation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedEnd",
+            "label": "qualifiedEnd",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#End",
+                "label": "End"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#End"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#qualifiedStart",
+            "label": "qualifiedStart",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Start",
+                "label": "Start"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Start"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#specializationOf",
+            "label": "specializationOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#used",
+            "label": "used",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+            "label": "wasAssociatedWith",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Agent",
+                "label": "Agent"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Agent"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasDerivedFrom",
+            "label": "wasDerivedFrom",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasEndedBy",
+            "label": "wasEndedBy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasGeneratedBy",
+            "label": "wasGeneratedBy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasInformedBy",
+            "label": "wasInformedBy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasInvalidatedBy",
+            "label": "wasInvalidatedBy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Activity",
+                "label": "Activity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Activity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasQuotedFrom",
+            "label": "wasQuotedFrom",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasRevisionOf",
+            "label": "wasRevisionOf",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/ns/prov#wasStartedBy",
+            "label": "wasStartedBy",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/ns/prov#Entity",
+                "label": "Entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/ns/prov#Entity"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      }
+    },
+    "saref": {
+      "original": "saref.ttl",
+      "own_prefix": "https://saref.etsi.org/core/",
+      "prompt_classes": 98,
+      "domain": {
+        "altered": "saref_domain.ttl",
+        "candidates": 35,
+        "items": [
+          {
+            "iri": "https://saref.etsi.org/core/hasCommandKind",
+            "label": "has command kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/CommandOfInterest",
+                "label": "Command Of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/CommandOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasCommandOfInterest",
+            "label": "has command of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FunctionOfInterest",
+                "label": "Function of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FunctionOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasFeatureKind",
+            "label": "has feature kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureOfInterest",
+                "label": "Feature of interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasFunctionKind",
+            "label": "has function kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FunctionOfInterest",
+                "label": "Function of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FunctionOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasFunctionOfInterest",
+            "label": "has function of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Device",
+                "label": "Device"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Device"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasMandatoryCommand",
+            "label": "has mandatory command",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Function",
+                "label": "Function"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Function"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasOperation",
+            "label": "has operation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Service",
+                "label": "Service"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Service"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasPropertyKind",
+            "label": "has property kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/PropertyOfInterest",
+                "label": "Property of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/PropertyOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasPropertyOfInterest",
+            "label": "has property of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureOfInterest",
+                "label": "Feature of interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasResult",
+            "label": "has result",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/ProcedureExecution",
+                "label": "Procedure Execution"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/ProcedureExecution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasStateOfInterest",
+            "label": "has state of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureOfInterest",
+                "label": "Feature of interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isAccomplishedBy",
+            "label": "is accomplished by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Task",
+                "label": "Task"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Task"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isCommandOf",
+            "label": "is command of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Command",
+                "label": "Command"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Command"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isCommandOfInterestOf",
+            "label": "is command of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/CommandOfInterest",
+                "label": "Command Of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/CommandOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isExecutionOf",
+            "label": "is execution of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/ProcedureExecution",
+                "label": "Procedure Execution"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/ProcedureExecution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isFunctionOf",
+            "label": "is function of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Function",
+                "label": "Function"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Function"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isFunctionOfInterestOf",
+            "label": "is function of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FunctionOfInterest",
+                "label": "Function of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FunctionOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isOfferedBy",
+            "label": "is offered by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Service",
+                "label": "Service"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Service"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isProfileOf",
+            "label": "is profile of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Profile",
+                "label": "Profile"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Profile"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isPropertyOf",
+            "label": "is property of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Property",
+                "label": "Property"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Property"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isPropertyOfInterestOf",
+            "label": "is property of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/PropertyOfInterest",
+                "label": "Property of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/PropertyOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isStateOf",
+            "label": "is state of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/State",
+                "label": "State"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/State"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isStateOfInterestOf",
+            "label": "is state of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/StateOfInterest",
+                "label": "State of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/StateOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isValueOfProperty",
+            "label": "is value of property",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/PropertyValue",
+                "label": "Property Value"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/PropertyValue"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/madeBy",
+            "label": "made by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/ProcedureExecution",
+                "label": "Procedure Execution"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/ProcedureExecution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/madeExecution",
+            "label": "made execution",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureOfInterest",
+                "label": "Feature of interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/offers",
+            "label": "offers",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Device",
+                "label": "Device"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Device"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/profileHasPrice",
+            "label": "has price",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Profile",
+                "label": "Profile"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Profile"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/whenPropertyValue",
+            "label": "when property value",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Profile",
+                "label": "Profile"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Profile"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/whenState",
+            "label": "when state",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Profile",
+                "label": "Profile"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Profile"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      },
+      "range": {
+        "altered": "saref_range.ttl",
+        "candidates": 34,
+        "items": [
+          {
+            "iri": "https://saref.etsi.org/core/accomplishes",
+            "label": "accomplishes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Task",
+                "label": "Task"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Task"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasCommand",
+            "label": "has command",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Command",
+                "label": "Command"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Command"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasCommandKind",
+            "label": "has command kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Command",
+                "label": "Command"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Command"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasCommandOfInterest",
+            "label": "has command of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/CommandOfInterest",
+                "label": "Command Of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/CommandOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasDeviceKind",
+            "label": "has device kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureKind",
+                "label": "Feature kinds"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureKind"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasFeatureKind",
+            "label": "has feature kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureKind",
+                "label": "Feature kinds"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureKind"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasFunction",
+            "label": "has function",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Function",
+                "label": "Function"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Function"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasFunctionKind",
+            "label": "has function kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Function",
+                "label": "Function"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Function"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasFunctionOfInterest",
+            "label": "has function of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FunctionOfInterest",
+                "label": "Function of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FunctionOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasOperation",
+            "label": "has operation",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Operation",
+                "label": "Operation"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Operation"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasPhenomenonTime",
+            "label": "has phenomenon time",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "TemporalEntity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": false
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasProperty",
+            "label": "has property",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Property",
+                "label": "Property"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Property"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasPropertyKind",
+            "label": "has property kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Property",
+                "label": "Property"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Property"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasPropertyOfInterest",
+            "label": "has property of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/PropertyOfInterest",
+                "label": "Property of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/PropertyOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasPropertyValue",
+            "label": "has property value",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/PropertyValue",
+                "label": "Property Value"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/PropertyValue"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasResultTime",
+            "label": "has result time",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+                "label": "dateTime"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#dateTime"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasState",
+            "label": "has state",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/State",
+                "label": "State"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/State"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasStateKind",
+            "label": "has state kind",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/State",
+                "label": "State"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/State"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasStateOfInterest",
+            "label": "has state of interest",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/StateOfInterest",
+                "label": "State of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/StateOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/hasTimestamp",
+            "label": "has timestamp",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#dateTime",
+                "label": "dateTime"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#dateTime"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isCommandOfInterestOf",
+            "label": "is command of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FunctionOfInterest",
+                "label": "Function of Interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FunctionOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isFunctionOfInterestOf",
+            "label": "is function of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Device",
+                "label": "Device"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Device"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isOfferedBy",
+            "label": "is offered by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Device",
+                "label": "Device"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Device"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isPropertyOfInterestOf",
+            "label": "is property of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureOfInterest",
+                "label": "Feature of interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/isStateOfInterestOf",
+            "label": "is state of interest of",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureOfInterest",
+                "label": "Feature of interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/madeBy",
+            "label": "made by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/FeatureOfInterest",
+                "label": "Feature of interest"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/FeatureOfInterest"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/madeExecution",
+            "label": "made execution",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/ProcedureExecution",
+                "label": "Procedure Execution"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/ProcedureExecution"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/offers",
+            "label": "offers",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/Service",
+                "label": "Service"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/Service"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/profileHasPrice",
+            "label": "has price",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/PropertyValue",
+                "label": "Property Value"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/PropertyValue"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "https://saref.etsi.org/core/whenState",
+            "label": "when state",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "https://saref.etsi.org/core/State",
+                "label": "State"
+              }
+            ],
+            "removed": [
+              "https://saref.etsi.org/core/State"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      }
+    },
+    "time": {
+      "original": "time.ttl",
+      "own_prefix": "http://www.w3.org/2006/time#",
+      "prompt_classes": 20,
+      "domain": {
+        "altered": "time_domain.ttl",
+        "candidates": 51,
+        "items": [
+          {
+            "iri": "http://www.w3.org/2006/time#after",
+            "label": "after",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#dayOfWeek",
+            "label": "day of week",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#days",
+            "label": "days duration",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDurationDescription",
+                "label": "Generalized duration description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDurationDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasBeginning",
+            "label": "has beginning",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasDateTimeDescription",
+            "label": "has Date-Time description",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#DateTimeInterval",
+                "label": "Date-time interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#DateTimeInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasEnd",
+            "label": "has end",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasTemporalDuration",
+            "label": "has temporal duration",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasXSDDuration",
+            "label": "has XSD duration",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hour",
+            "label": "hour",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inTemporalPosition",
+            "label": "Temporal position",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Time instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inTimePosition",
+            "label": "Time position",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Time instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inXSDDate",
+            "label": "in XSD date",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Time instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inXSDDateTimeStamp",
+            "label": "in XSD Date-Time-Stamp",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Time instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inXSDgYear",
+            "label": "in XSD g-Year",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Time instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inXSDgYearMonth",
+            "label": "in XSD g-YearMonth",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Time instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inside",
+            "label": "has time instant inside",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Interval",
+                "label": "Time interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Interval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalAfter",
+            "label": "interval after",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalContains",
+            "label": "interval contains",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalDisjoint",
+            "label": "interval disjoint",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalFinishedBy",
+            "label": "interval finished by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalFinishes",
+            "label": "interval finishes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalMeets",
+            "label": "interval meets",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalStartedBy",
+            "label": "interval started by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalStarts",
+            "label": "interval starts",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#minute",
+            "label": "minute",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#minutes",
+            "label": "minutes",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDurationDescription",
+                "label": "Generalized duration description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDurationDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#monthOfYear",
+            "label": "month of year",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#numericDuration",
+            "label": "Numeric value of temporal duration",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Duration",
+                "label": "Time duration"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Duration"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#second",
+            "label": "second",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#timeZone",
+            "label": "in time zone",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      },
+      "range": {
+        "altered": "time_range.ttl",
+        "candidates": 45,
+        "items": [
+          {
+            "iri": "http://www.w3.org/2006/time#after",
+            "label": "after",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#before",
+            "label": "before",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasDateTimeDescription",
+            "label": "has Date-Time description",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasDuration",
+            "label": "has duration",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Duration",
+                "label": "Time duration"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Duration"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasTemporalDuration",
+            "label": "has temporal duration",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalDuration",
+                "label": "Temporal duration"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalDuration"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#hasTime",
+            "label": "has time",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalEntity",
+                "label": "Temporal entity"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalEntity"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inDateTime",
+            "label": "in date-time description",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+                "label": "Generalized date-time description"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#GeneralDateTimeDescription"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inTemporalPosition",
+            "label": "Temporal position",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalPosition",
+                "label": "Temporal position"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalPosition"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inTimePosition",
+            "label": "Time position",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TimePosition",
+                "label": "Time position"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TimePosition"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inXSDDate",
+            "label": "in XSD date",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#date",
+                "label": "date"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#date"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#inside",
+            "label": "has time instant inside",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#Instant",
+                "label": "Time instant"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#Instant"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalAfter",
+            "label": "interval after",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalContains",
+            "label": "interval contains",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalDuring",
+            "label": "interval during",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalEquals",
+            "label": "interval equals",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalFinishedBy",
+            "label": "interval finished by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalFinishes",
+            "label": "interval finishes",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalIn",
+            "label": "interval in",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalMetBy",
+            "label": "interval met by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalOverlaps",
+            "label": "interval overlaps",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalStartedBy",
+            "label": "interval started by",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#intervalStarts",
+            "label": "interval starts",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#ProperInterval",
+                "label": "Proper interval"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#ProperInterval"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#monthOfYear",
+            "label": "month of year",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#MonthOfYear",
+                "label": "Month of year"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#MonthOfYear"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#nominalPosition",
+            "label": "Name of temporal position",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#string",
+                "label": "string"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#string"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#numericDuration",
+            "label": "Numeric value of temporal duration",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#decimal",
+                "label": "decimal"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#decimal"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#seconds",
+            "label": "seconds duration",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#decimal",
+                "label": "decimal"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#decimal"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#timeZone",
+            "label": "in time zone",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TimeZone",
+                "label": "Time Zone"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TimeZone"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#unitType",
+            "label": "temporal unit type",
+            "kind": "object_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2006/time#TemporalUnit",
+                "label": "Temporal unit"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2006/time#TemporalUnit"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#weeks",
+            "label": "weeks duration",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#decimal",
+                "label": "decimal"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#decimal"
+            ],
+            "gold_in_prompt_list": true
+          },
+          {
+            "iri": "http://www.w3.org/2006/time#years",
+            "label": "years duration",
+            "kind": "datatype_property",
+            "gold": [
+              {
+                "iri": "http://www.w3.org/2001/XMLSchema#decimal",
+                "label": "decimal"
+              }
+            ],
+            "removed": [
+              "http://www.w3.org/2001/XMLSchema#decimal"
+            ],
+            "gold_in_prompt_list": true
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,1556 @@
+{
+  "seed": 42,
+  "levels": [
+    "a broad, abstract statement applicable to many situations",
+    "a general statement about a particular field",
+    "a moderately specific statement describing a concept or method",
+    "a specific statement describing a concrete system or process",
+    "a highly specific statement containing measurable details"
+  ],
+  "items": [
+    {
+      "item": "5ef90baa3d",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000001",
+      "label": "entity",
+      "definition": "(Elucidation) An entity is anything that exists or has existed or will exist"
+    },
+    {
+      "item": "75befaf836",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000009",
+      "label": "two-dimensional spatial region",
+      "definition": "(Elucidation) A two-dimensional spatial region is a spatial region that is a whole consisting of a surface together with zero or more surfaces which may have spatial regions of lower dimension as parts"
+    },
+    {
+      "item": "8d8796a576",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000011",
+      "label": "spatiotemporal region",
+      "definition": "(Elucidation) A spatiotemporal region is an occurrent that is an occurrent part of spacetime"
+    },
+    {
+      "item": "8707556da1",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000015",
+      "label": "process",
+      "definition": "(Elucidation) p is a process means p is an occurrent that has some temporal proper part and for some time t, p has some material entity as participant"
+    },
+    {
+      "item": "c66f05fbbe",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000019",
+      "label": "quality",
+      "definition": "(Elucidation) A quality is a specifically dependent continuant that, in contrast to roles and dispositions, does not require any further process in order to be realized"
+    },
+    {
+      "item": "a2486e1082",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000020",
+      "label": "specifically dependent continuant",
+      "definition": "b is a specifically dependent continuant =Def b is a continuant & there is some independent continuant c which is not a spatial region & which is such that b specifically depends on c"
+    },
+    {
+      "item": "61c50fd801",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000026",
+      "label": "one-dimensional spatial region",
+      "definition": "(Elucidation) A one-dimensional spatial region is a whole consisting of a line together with zero or more lines which may have points as parts"
+    },
+    {
+      "item": "dae9ff8f39",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000027",
+      "label": "object aggregate",
+      "definition": "(Elucidation) An object aggregate is a material entity consisting exactly of a plurality (≥1) of objects as member parts which together form a unit"
+    },
+    {
+      "item": "07d057c203",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000029",
+      "label": "site",
+      "definition": "(Elucidation) A site is a three-dimensional immaterial entity whose boundaries either (partially or wholly) coincide with the boundaries of one or more material entities or have locations determined in relation to some material entity"
+    },
+    {
+      "item": "ec0e67a6c7",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000035",
+      "label": "process boundary",
+      "definition": "p is a process boundary =Def p is a temporal part of a process & p has no proper temporal parts"
+    },
+    {
+      "item": "636df723c2",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000038",
+      "label": "one-dimensional temporal region",
+      "definition": "(Elucidation) A one-dimensional temporal region is a temporal region that is a whole that has a temporal interval and zero or more temporal intervals and temporal instants as parts"
+    },
+    {
+      "item": "0d2389802b",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000040",
+      "label": "material entity",
+      "definition": "(Elucidation) A material entity is an independent continuant has some portion of matter as continuant part"
+    },
+    {
+      "item": "5715912a9b",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000140",
+      "label": "continuant fiat boundary",
+      "definition": "(Elucidation) A continuant fiat boundary b is an immaterial entity that is of zero, one or two dimensions & such that there is no time t when b has a spatial region as continuant part & whose location is determined in relation to some material entity"
+    },
+    {
+      "item": "cab823e8bb",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000202",
+      "label": "temporal interval",
+      "definition": "(Elucidation) A temporal interval is a one-dimensional temporal region that is continuous, thus without gaps or breaks"
+    },
+    {
+      "item": "bbd0d07229",
+      "ontology": "bfo",
+      "group": "upper",
+      "iri": "http://purl.obolibrary.org/obo/BFO_0000203",
+      "label": "temporal instant",
+      "definition": "(Elucidation) A temporal instant is a zero-dimensional temporal region that has no proper temporal part"
+    },
+    {
+      "item": "4b34e43163",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#Catalog",
+      "label": "Catalog",
+      "definition": "A curated collection of metadata about resources."
+    },
+    {
+      "item": "412c854aa7",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#CatalogRecord",
+      "label": "Catalog Record",
+      "definition": "A record in a data catalog, describing the registration of a single dataset or data service."
+    },
+    {
+      "item": "89fc92dd2a",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#DataService",
+      "label": "Data service",
+      "definition": "A site or end-point providing operations related to the discovery of, access to, or processing functions on, data or related resources."
+    },
+    {
+      "item": "99ab13842a",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#Dataset",
+      "label": "Dataset",
+      "definition": "A collection of data, published or curated by a single source, and available for access or download in one or more representations."
+    },
+    {
+      "item": "8bce04f784",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#DatasetSeries",
+      "label": "Dataset series",
+      "definition": "A collection of datasets that are published separately, but share some common characteristics that groups them."
+    },
+    {
+      "item": "bfce1ddb83",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#Distribution",
+      "label": "Distribution",
+      "definition": "A specific representation of a dataset. A dataset might be available in multiple serializations that may differ in various ways, including natural language, media-type or format, schematic organization, temporal and spatial resolution, level of detail or profiles (which might specify any or all of the above)."
+    },
+    {
+      "item": "6070339242",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#Relationship",
+      "label": "Relationship",
+      "definition": "An association class for attaching additional information to a relationship between DCAT Resources."
+    },
+    {
+      "item": "c1d7428a39",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#Resource",
+      "label": "Catalogued resource",
+      "definition": "Resource published or curated by a single agent."
+    },
+    {
+      "item": "134e508d79",
+      "ontology": "dcat",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/dcat#Role",
+      "label": "Role",
+      "definition": "A role is the function of a resource or agent with respect to another resource, in the context of resource attribution or resource relationships."
+    },
+    {
+      "item": "2afb294352",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Abstract",
+      "label": "Abstract",
+      "definition": "Any Entity that cannot be located in space-time. E.g. mathematical entities: formal semantics elements, regions within dimensional spaces, etc."
+    },
+    {
+      "item": "6502a4934b",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Agent",
+      "label": "Agent",
+      "definition": "Additional comment: a computational agent can be considered as a PhysicalAgent that realizes a certain class of algorithms (that can be considered as instances of InformationObject) that allow to obtain some behaviors that are considered typical of agents in general. For an ontology of computational objects based on DOLCE see e.g. http://www.loa-cnr.it/COS/COS.owl, and http://www.loa-cnr.it/KCO/KCO.owl."
+    },
+    {
+      "item": "19d2b42798",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Amount",
+      "label": "Amount",
+      "definition": "A quantity, independently from how it is measured, computed, etc."
+    },
+    {
+      "item": "624d3e502a",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Collection",
+      "label": "Collection",
+      "definition": "Any container for entities that share one or more common properties. E.g. \"stone objects\", \"the nurses\", \"the Louvre Aegyptian collection\", all the elections for the Italian President of the Republic. \nA collection is not a logical class: a collection is a first-order entity, while a class is second-order.\nA collection is neither an aggregate of its member entities (see e.g. ObjectAggregate class)."
+    },
+    {
+      "item": "5188db070b",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Event",
+      "label": "Event",
+      "definition": "Any physical, social, or mental process, event, or state.\n\nMore theoretically, events can be classified in different ways, possibly based on 'aspect' (e.g. stative, continuous, accomplishement, achievement, etc.), on 'agentivity' (e.g. intentional, natural, etc.), or on 'typical participants' (e.g. human, physical, abstract, food, etc.).\nHere no special direction is taken, and the following explains why: events are related to observable situations, and they can have different views at a same time.\nIf a position has to be suggested here anyway, the participant-based classification of events seems the most stable and appropriate for many modelling problems.\n\n(1) Alternative aspectual views\n\nConsider a same event 'rock erosion in the Sinni valley': it can be conceptualized as an accomplishment (what has brought a certain state to occur), as an achievement (the state resulting from a previous accomplishment), as a punctual event (if we collapse the time interval of the erosion into a time point), or as a transition (something that has changed from a state to a different one). \nIn the erosion case, we could therefore have good motivations to shift from one aspect to another: a) causation focus, b) effectual focus, c) historical condensation, d) transition (causality).\n\nThe different views refer to the same event, but are still different: how to live with this seeming paradox? \nA typical solution e.g. in linguistics (cf. Levin's aspectual classes) and in DOLCE Full (cf. WonderWeb D18 axiomatization) is to classify events based on aspectual differences. But this solution would create different identities for a same event, where the difference is only based on the modeller's attitude.\nAn alternative solution is suggested here, and exploits the notion of (observable) Situation; a Situation is a view, consistent with a Description, which can be observed of a set of entities. It can also be seen as a 'relational context' created by an observer on the basis of a 'frame'. Therefore, a Situation allows to create a context where each particular view can have a proper identity, while the Event preserves its own identity. \nFor example, ErosionAsAccomplishment is a Situation where rock erosion is observed as a process leading to a certain achievement: the conditions (roles, parameters) that suggest such view are stated in a Description, which acts as a 'theory of accomplishments'. Similarly, ErosionAsTransition is a Situation where rock erosion is observed as an event that has changed a state to another: the conditions for such interpretation are stated in a different Description, which acts as a 'theory of state transitions'.\nConsider that in no case the actual event is changed or enriched in parts by the aspectual view.\n\n(2) Alternative intentionality views\n\nSimilarly to aspectual views, several intentionality views can be provided for a same Event. For example, one can investigate if an avalanche has been caused by immediate natural forces, or if there is any hint of an intentional effort to activate those natural forces.\nAlso in this case, the Event as such has not different identities, while the causal analysis generates situations with different identities, according to what Description is taken for interpreting the Event. \nOn the other hand, if the possible actions of an Agent causing the starting of an avalanche are taken as parts of the Event, then this makes its identity change, because we are adding a part to it. \nTherefore, if intentionality is a criterion to classify events or not, this depends on if an ontology designer wants to consider causality as a relevant dimension for events' identity.\n\n(3) Alternative participant views\n\nA slightly different case is when we consider the basic participants to an Event. In this case, the identity of the Event is affected by the participating objects, because it depends on them. \nFor example, if snow, mountain slopes, wind, waves, etc. are considered as an avalanche basic participants, or if we also want to add water, human agents, etc., that makes the identity of an avalanche change.\nAnyway, this approach to event classification is based on the designer's choices, and more accurately mirrors lexical or commonsense classifications (see. e.g. WordNet 'supersenses' for verb synsets).\n\nUltimately, this discussion has no end, because realists will keep defending the idea that events in reality are not changed by the way we describe them, while constructivists will keep defending the idea that, whatever 'true reality' is about, it can't be modelled without the theoretical burden of how we observe and describe it. \nBoth positions are in principle valid, but, if taken too radically, they focus on issues that are only partly relevant to the aim of computational ontologies, which assist domain experts in representing a certain portion of reality according to their own assumptions and requirements. \n\nFor this reason, in this ontology version of DOLCE, both events and situations are allowed, together with descriptions (the reason for the inclusion of the D&S framewrok in DOLCE), in order to encode the modelling needs, independently from the position (if any) chosen by the model designer."
+    },
+    {
+      "item": "91f7b66366",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#InformationEntity",
+      "label": "",
+      "definition": "A piece of information, be it concretely realized or not. It is a catchall class, intended to bypass the ambiguities of many data or text that could denote either a an expression or a concrete realization of that expression.\nIn a semiotic model, there is no special reason to distinguish between them, however we may want to distinguish between a pure information content (e.g. the 3rd Gymnopedie by Satie), and its possible concrete realizations as a music sheet, a piano execution, the reproduction of the execution, its publishing as a record, etc.)."
+    },
+    {
+      "item": "9af40524fa",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Norm",
+      "label": "Norm",
+      "definition": "A social norm."
+    },
+    {
+      "item": "fcf7f412db",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#ObjectAggregate",
+      "label": "",
+      "definition": "An aggregate of distributed objects, members of a same Collection, e.g. the stars in a constellation, the parts of a car, the employees of a company, the entries from an encyclopedia, the concepts expressed in a speech, etc.\nIt cannot be defined by means of an equivalence axiom, because it'd require the same Collection for all members, an axiom that cannot be expressed in OWL."
+    },
+    {
+      "item": "8fe9e2fb66",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Personification",
+      "label": "Personification",
+      "definition": "A social entity with agentive features, but whose status is the result of a cultural transformation from e.g. a PhysicalObject, an Event, an Abstract, another SocialObject, etc. For example: the holy grail, deus ex machina, gods, magic wands, etc."
+    },
+    {
+      "item": "1aab16c8df",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#PhysicalAgent",
+      "label": "Physical agent",
+      "definition": "A PhysicalObject that is capable of self-representing (conceptualizing) a Description in order to plan an Action. \nA PhysicalAgent is a substrate for (actsFor) a Social Agent"
+    },
+    {
+      "item": "6d6bffb5e8",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Plan",
+      "label": "Plan",
+      "definition": "A Description having an explicit Goal, to be achieved by executing the plan"
+    },
+    {
+      "item": "e0b902e179",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Quality",
+      "label": "Quality",
+      "definition": "Any aspect of an Entity (but not a part of it), which cannot exist without that Entity. For example, the way the surface of a specific PhysicalObject looks like, or the specific light of a place at a certain time, are examples of Quality, while the encoding of a Quality into e.g. a PhysicalAttribute should be modeled as a Region. \nFrom the design viewpoint, the Quality-Region distinction is useful only when individual aspects of an Entity are considered in a domain of discourse. \nFor example, in an automotive context, it would be irrelevant to consider the aspects of car windows for a specific car, unless the factory wants to check a specific window against design parameters (anomaly detection). \nOn the other hand, in an antiques context, the individual aspects for a specific piece of furniture are a major focus of attention, and may constitute the actual added value, because the design parameters for old furniture are often not fixed, and may not be viewed as 'anomalies'."
+    },
+    {
+      "item": "bd346782cb",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Right",
+      "label": "Right",
+      "definition": "A legal position by which an Agent is entitled to obtain something from another Agent , under specified circumstances, through an enforcement explicited either in a Law, Contract , etc."
+    },
+    {
+      "item": "3b22bbebf2",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task",
+      "label": "Task",
+      "definition": "An EventType that classifies an Action to be executed. \nFor example, reaching a destination is a task that can be executed by performing certain actions, e.g. driving a car, buying a train ticket, etc. \nThe actions to execute a task can also be organized according to a Plan that is not the same as the one that defines the task (if any). \nFor example, reaching a destination could be defined by a plan to get on holidays, while the plan to execute the task can consist of putting some travels into a sequence."
+    },
+    {
+      "item": "c516d40305",
+      "ontology": "dul",
+      "group": "upper",
+      "iri": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval",
+      "label": "Time interval",
+      "definition": "Any Region in a dimensional space that aims at representing time."
+    },
+    {
+      "item": "e6bfedad3d",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000003",
+      "label": "obsolete consent code secondary category",
+      "definition": "A categorical data item indicating the secondary category the consent code belongs to according to Dyke et al. 2016."
+    },
+    {
+      "item": "583088d5ef",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_00000044",
+      "label": "population origins or ancestry research prohibited",
+      "definition": "This data use modifier indicates use for purposes of population, origin, or ancestry research is prohibited."
+    },
+    {
+      "item": "a00b067a60",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000014",
+      "label": "obsolete research use only",
+      "definition": "This data use limitation indicates that use is limited to research purposes (e.g., does not include its use in clinical care)."
+    },
+    {
+      "item": "d302d86175",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000016",
+      "label": "genetic studies only",
+      "definition": "This data use modifier indicates that use is limited to genetic studies only (i.e., studies that include genotype research alone or both genotype and phenotype research, but not phenotype research exclusively)"
+    },
+    {
+      "item": "b1d2789a0f",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000017",
+      "label": "data use modifier",
+      "definition": "Data use modifiers indicate additional conditions for use."
+    },
+    {
+      "item": "de794d35b4",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000018",
+      "label": "not for profit, non commercial use only",
+      "definition": "This data use modifier indicates that use of the data is limited to not-for-profit organizations and not-for-profit use, non-commercial use."
+    },
+    {
+      "item": "ae97863e14",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000019",
+      "label": "publication required",
+      "definition": "This data use modifier indicates that requestor agrees to make results of studies using the data available to the larger scientific community."
+    },
+    {
+      "item": "b713c20bdb",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000021",
+      "label": "ethics approval required",
+      "definition": "This data use modifier indicates that the requestor must provide documentation of local IRB/ERB approval."
+    },
+    {
+      "item": "fab5bee0d1",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000024",
+      "label": "publication moratorium",
+      "definition": "This data use modifier indicates that requestor agrees not to publish results of studies until a specific date."
+    },
+    {
+      "item": "5536ffb170",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000031",
+      "label": "method development",
+      "definition": "An investigation concerning development of methods, algorithms, software or analytical tools."
+    },
+    {
+      "item": "6600c29b9a",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000033",
+      "label": "ancestry research",
+      "definition": "An investigation concerning ancestry or population origins."
+    },
+    {
+      "item": "c0a1b83f17",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000038",
+      "label": "genetic research",
+      "definition": "Biomedical research concerning genetics (i.e., the study of genes, genetic variations and heredity)."
+    },
+    {
+      "item": "3d8571d9cb",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000042",
+      "label": "general research use",
+      "definition": "This data use permission indicates that use is allowed for general research use for any research purpose."
+    },
+    {
+      "item": "bec1712779",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000043",
+      "label": "clinical care use",
+      "definition": "This data use modifier indicates that use is allowed for clinical use and care."
+    },
+    {
+      "item": "facdfda04b",
+      "ontology": "duo",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/DUO_0000046",
+      "label": "non-commercial use only",
+      "definition": "This data use modifier indicates that use of the data is limited to not-for-profit use."
+    },
+    {
+      "item": "46caee895a",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Aspect",
+      "label": "Aspect",
+      "definition": "A gufo:Endurant that depends on at least one other concrete individual for its existence. A gufo:Aspect is a characteristic or trait of a concrete individual that is itself conceived as an individual. \n\nExamples include: intrinsic physical aspects, such as the Moon's mass, Lassie's fur color; mental dispositions, such as Bob's math skills, his belief that the number one is odd; as well as relational aspects, such as John's love for Mary and the marriage between John and Mary. \n\nThe specific sort of existential dependence connecting aspects to their bearers is called inherence.\n\nCorresponds to \"Moment\" in Guizzardi (2005). \n\nAlso termed \"property instance\", \"particularized property\", \"individual accident\", or \"(variable) trope\" in the philosophical literature."
+    },
+    {
+      "item": "753ea14872",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Collection",
+      "label": "Collection",
+      "definition": "A complex gufo:Object whose parts (the members of the collection) have a uniform structure (i.e., members are conceived as playing the same role in the collection). Collections may have a fixed or variable membership, which can be asserted using gufo:FixedCollection and gufo:VariableCollection respectively.\n\nExamples include a deck of cards, a pile of bricks, a forest (conceived as a collection of trees), and a group of people.\n\nCollections in many cases constitute a functional complex. For example, a pile of bricks may constitute a wall, a group of people may constitute a football team.\n\nA gufo:Collection may be decomposed into \"smaller\" collections. For instance, a group of people may be decomposed into a group of English speakers and a group of Italian speakers. Sub collections may or may not share members among them."
+    },
+    {
+      "item": "d70285d579",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#ComparativeRelationshipType",
+      "label": "ComparativeRelationshipType",
+      "definition": "A gufo:RelationshipType derived from intrinsic aspects of the related entities.\n\nFor example, \"heavierThan\", \"olderThan\". \n\nFor a gufo:ComparativeRelationshipType it is recommended to identify the types of intrinsic aspects from which it is derived (see gufo:isDerivedFrom). For example \"heavierThan\" is derived from the \"Weight\" quality type.\n\nNote that, in the case of relationships that may change in different circumstances or times, the use of a qualified relation pattern enables indicating the period of time in which the relationship holds. See gufo:TemporaryRelationshipSituation.\n\nCorresponds to \"comparative formal relation\" in Guizzardi (2005) and \"Comparative Relation\" in Fonseca et al. (2019)."
+    },
+    {
+      "item": "288b3dec23",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Endurant",
+      "label": "Endurant",
+      "definition": "A gufo:ConcreteIndividual that endures in time and may change qualitatively while keeping its identity. \n\nExamples include: ordinary objects of everyday experience, such as a person, a house, and a car; reified relationships, such as a marriage, a rental contract, and a person's love for another; and existentially-dependent aspects of objects, such as a car's weight, a person's language skills, and a house's color. \n\nAlso termed \"continuant\" in the philosophical literature."
+    },
+    {
+      "item": "ee5d0844b4",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Event",
+      "label": "Event",
+      "definition": "A gufo:ConcreteIndividual that 'occurs' or 'happens' in time. They may be instantaneous or long-running. Events are those \"things that happen to or are performed by\" (Casati and Varzi, 2015) endurants. \n\nExamples include actions and processes, such as a business meeting, a communicative act, a soccer match, a goal kick, the clicking of a mouse button; as well as natural occurrences such as an earthquake, the fall of the meteor that caused the extinction of the dinosaurs.\n\nAlso termed \"happening\", \"occurrence\", \"perdurant\" or \"occurrent\" in the philosophical literature.\n\nCasati, R. & Varzi, A. (2015). Events. In E.N. Zalta (Ed.), The Stanford Encyclopedia of Philosophy (Winter 2015 ed.). 19 Metaphysics Research Lab, Stanford University. https://plato.stanford.edu/archives/win2015/entries/events/"
+    },
+    {
+      "item": "65584c0a4e",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Individual",
+      "label": "Individual",
+      "definition": "An entity that (unlike a gufo:Type) cannot be instantiated.\n\nIndividuals may be either concrete (e.g., the Earth, Mick Jagger, Brazil, the 1985 Mexico City Earthquake) or abstract (e.g., the number two, the proposition that 'three is a prime number').\n\nAlso known as \"particular\" in the philosophical literature."
+    },
+    {
+      "item": "a1a09997b6",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Kind",
+      "label": "Kind",
+      "definition": "A gufo:EndurantType that is both sortal and rigid. It provides a uniform principle of identity for its instances. Every gufo:Endurant instantiates one and only one gufo:Kind. \n\nExamples include kinds of ordinary objects of everyday experience, such as: \"Person\", \"House\", \"Car\"; kinds of relators, such as \"Marriage\", \"RentalContract\"; kinds of existentially-dependent aspects of objects, such as \"Weight\", \"Belief\", \"Vulnerability\"."
+    },
+    {
+      "item": "c29b05a17e",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Participation",
+      "label": "Participation",
+      "definition": "A gufo:Event that depends on a single object. \n\nParticipations can be used to partition an event into portions, each of which depend exclusively on a single object. Consider a business meeting with multiple participants, including John and Mary. John's participation in the meeting encompasses all events that are part of the meeting and that depend solely on him. Likewise, Mary's participation encompasses all events that are part of the meeting and that depend solely on her. Similarly, in Brutus’ stabbing of Caesar, we may identify the participations of Brutus, of Caesar, and of the dagger."
+    },
+    {
+      "item": "2e48b2f9f9",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Phase",
+      "label": "Phase",
+      "definition": "A gufo:EndurantType that is both sortal and anti-rigid. It is defined by intrinsic but contingent instantiation conditions. Phases are relationally independent types that capturec intrinsic properties shared by instances of a given kind.\n\nFor example, \"Child\" may be considered a gufo:Phase as a subclass of the gufo:Kind \"Person\", instantiated by persons younger than 12. Another example is the type \"IllPerson\", which may be considered a gufo:Phase that is instantiated whenever an instance of \"Disease\" (a gufo:IntrinsicMode) inheres in a person."
+    },
+    {
+      "item": "c86026d768",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Quality",
+      "label": "Quality",
+      "definition": "A gufo:IntrinsicAspect that is measurable by some value spaces. A quality may be used to compare individuals, on the basis of the value it takes in a certain quality space (for instance, a position within the RGB spectrum).\n\nExamples include the weight of a person, the name of organization, the color of a car, and the duration of a concert."
+    },
+    {
+      "item": "29244c3895",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#QualityValueAttributionSituation",
+      "label": "QualityValueAttributionSituation",
+      "definition": "A gufo:Situation in which a quality value is temporarily attributed to a gufo:Endurant.\n\nA gufo:QualityValueAttributionSituation should be used only for mutable qualities, i.e. those whose value can vary in time.\n\nExamples include: the situation in which the value of a bitcoin in Euros is 6.526,12, which lasted from 10/12/2019 to 11/12/2019; the situation in which the weight of Mike Tyson was 100 kg; and the situation in which the color of Einstein' hair was grey.\n\nThis is a reification of the quality value attribution (in a solution that is similar to the qualified relation pattern  http://patterns.dataincubator.org/book/qualified-relation.html )"
+    },
+    {
+      "item": "cb8e4ca254",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#RelationshipType",
+      "label": "RelationshipType",
+      "definition": "A gufo:Type whose instances are ordered pairs of related entities. Instances of gufo:RelationshipType are object properties in UFO-based ontologies.\n\nThe object properties \"marriedWith\" and \"enrolledIn\" are examples of material relationship types. The object properties \"heavierThan\", \"olderThan\" are examples of comparative relationship types.\n\nThe use of gufo:RelationshipType and its subclasses requires OWL 2 punning.\n\nCorresponds to \"Relation\" in Guizzardi (2005) and Fonseca et al. (2019)."
+    },
+    {
+      "item": "94175c1331",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#Role",
+      "label": "Role",
+      "definition": "A gufo:EndurantType that both sortal and anti-rigid. It is defined by relational instantiation conditions. Roles are relationally dependent types, capturing relational properties shared by instances of a given kind.\n\nFor example, \"Student\" may be considered a gufo:Role as a subclass of the gufo:Kind \"Person\", instantiated by all persons enrolled in a school."
+    },
+    {
+      "item": "69fb481620",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#SubKind",
+      "label": "SubKind",
+      "definition": "A gufo:EndurantType that is both sortal and rigid. It specializes a gufo:Kind carrying the principle of identity supplied by that kind. Every gufo:SubKind should directly or indirectly specialize a gufo:Kind.\n\nFor example, the gufo:Kind \"Lion\" may be specialized into the \"Lionness\" and \"Male Lion\" subkinds, while the gufo:Kind \"Computer\" may be specialized into the \"Laptop\" and \"Desktop\" subkinds."
+    },
+    {
+      "item": "3ee4a3a9af",
+      "ontology": "gufo",
+      "group": "upper",
+      "iri": "http://purl.org/nemo/gufo#TemporaryInstantiationSituation",
+      "label": "TemporaryInstantiationSituation",
+      "definition": "A gufo:Situation in which a gufo:Endurant temporarily instantiates a gufo:NonRigidType.\n\nA gufo:TemporaryInstantiationSituation can account for the time period in which a particular instantiation holds.\n\nExamples include: the situation in which Obama instantiates the role of president, which began in 20/01/2009 and lasted until 20/01/2017; the situation in which Croatia instantiates the role of EU Member, which began in 01/07/2013 (and is still on-going); and the situation in which Steve Jobs instantiates the child phase, which began in 24/02/1955 and lasted until 24/02/1965.\n\nThis solution is inspired in the qualified relation pattern (http://patterns.dataincubator.org/book/qualified-relation.html)."
+    },
+    {
+      "item": "9217ea60ff",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000001",
+      "label": "conditional specification",
+      "definition": "A directive information entity that specifies what should happen if the trigger condition is fulfilled."
+    },
+    {
+      "item": "e491c53041",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000088",
+      "label": "report",
+      "definition": "A document assembled by an author for the purpose of providing information for the audience. A report is the output of a documenting process and has the objective to be consumed by a specific audience. Topic of the report is on something that has completed. A report is not a single figure. Examples of reports are journal article, patent application, grant progress report, case report (not patient record)."
+    },
+    {
+      "item": "c6b50ccd4d",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000091",
+      "label": "obsolete_report element",
+      "definition": "A report element is a narrative object in which information is presented and consumed by a human being, and is part of a report. Examples of report elements are figure (dot plot), table, text portion (may include a movie or audio clip on a web page)."
+    },
+    {
+      "item": "261e190f57",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000306",
+      "label": "table",
+      "definition": "A textual entity that contains a two-dimensional arrangement of texts repeated at regular intervals across a spatial range, such that the spatial relationships among the constituent texts expresses propositions"
+    },
+    {
+      "item": "c4f2554bed",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000313",
+      "label": "patent",
+      "definition": "A document that has been accepted by a patent authority"
+    },
+    {
+      "item": "810f8be270",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000317",
+      "label": "methods section",
+      "definition": "A part of a publication about an investigation that is about the study design of the investigation"
+    },
+    {
+      "item": "4f6071af44",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000330",
+      "label": "copyright section",
+      "definition": "A document part that describes  legal restrictions on making or distributing copies of the document"
+    },
+    {
+      "item": "34fc723b19",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000445",
+      "label": "document in preparation for publication",
+      "definition": "A document that is in preparation for submission to be published."
+    },
+    {
+      "item": "71ecd90a49",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000575",
+      "label": "associating information with a centrally registered identifier in its registry",
+      "definition": "A planned process in which a CRID registry associates an information content entity with a CRID symbol"
+    },
+    {
+      "item": "ac72d9b578",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000608",
+      "label": "author information textual entity",
+      "definition": "A textual entity expression information about an author of a document. This information may include biographical information and may discuss how the authors' professional experiences are relevant to the work described in the document."
+    },
+    {
+      "item": "4f7d224ccf",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000620",
+      "label": "ethical approval section",
+      "definition": "A part of a document about the governance body responsible for approving the work discussed in a document on an ethical basis."
+    },
+    {
+      "item": "b17ed00fea",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000627",
+      "label": "genome announcement section",
+      "definition": "A document part announcing the publication of a novel draft genome sequence."
+    },
+    {
+      "item": "8a3d56fc82",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000642",
+      "label": "requirements textual entity",
+      "definition": "A textual entity that expresses the requirements necessary to use a resource, e.g. software."
+    },
+    {
+      "item": "629ed49892",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_0000644",
+      "label": "statistical analysis section",
+      "definition": "A part of the document used to describe the statistical methodologies employed in the work presented in the document."
+    },
+    {
+      "item": "9ab17090fb",
+      "ontology": "iao",
+      "group": "cross-domain",
+      "iri": "http://purl.obolibrary.org/obo/IAO_8000004",
+      "label": "bridge ontology module",
+      "definition": "An ontology module that consists entirely of axioms that connect or bridge two distinct ontology modules. For example, the Uberon-to-ZFA bridge module."
+    },
+    {
+      "item": "7572320354",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000006",
+      "label": "judging",
+      "definition": "A mental process during which information is evaluated, the outcome of which is a belief or opinion."
+    },
+    {
+      "item": "d1137d0d44",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000019",
+      "label": "perception",
+      "definition": "A mental process which is \na) produced by a causal process involving a part of the environment of the organism, and \nb) is experienced by the organism as being so caused, and \nc) in which the relevant part of the environment is thereby represented to the organism."
+    },
+    {
+      "item": "d86e11484f",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000029",
+      "label": "irascibility",
+      "definition": "A mental disposition to frequent or easily incited outbursts of anger."
+    },
+    {
+      "item": "b36cda5cde",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000036",
+      "label": "tactile consciousness",
+      "definition": "Tactile consciousness is consciousness that is experienced in the tactile sensory medium, through the sensory medium of touch and pressure sensation."
+    },
+    {
+      "item": "5f0fda08cb",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000037",
+      "label": "direct consciousness",
+      "definition": "Direct consciousness is consciousness of phenomenal experience, it is the given experience in consciousness of (for example) sounds, tastes, emotions and bodily feelings."
+    },
+    {
+      "item": "b348cc9b37",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000045",
+      "label": "wanting",
+      "definition": "A mental process that involves thinking about a state of affairs that is not yet the case together with a desire for that state of affairs to come about."
+    },
+    {
+      "item": "059820dab3",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000048",
+      "label": "mental capability",
+      "definition": "A personal capability that includes mental processes in its realisation."
+    },
+    {
+      "item": "64e2132ce6",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000053",
+      "label": "capability to read music",
+      "definition": "A musical capability that is the ability to interpret the musical instructions represented in a musical score."
+    },
+    {
+      "item": "47c827cbf1",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000058",
+      "label": "attachment",
+      "definition": "Affectional tie that one person or animal forms between himself and another specific one, a tie that binds them together emotionally and endures over time."
+    },
+    {
+      "item": "308858bd75",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000062",
+      "label": "libido",
+      "definition": "The psychic energy that drives individuals toward sensual pleasures of all types, especially sexual ones.\n\n\nhttp://www.apa.org/research/action/glossary.aspx"
+    },
+    {
+      "item": "0de9b4638f",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000067",
+      "label": "consciousness of self",
+      "definition": "Consciousness of self is the higher order consciousness that reflexively includes the awareness that the organism that is the subject of the conscious experience exists."
+    },
+    {
+      "item": "73a13458e9",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000068",
+      "label": "proprioception",
+      "definition": "Proprioception is a mental process which is\na) produced by a causal process specialized internal sensory cells in, for example, skin, muscles and joints, and\nb) by which their location and state of motion and/or balance are represented to the organism, and\nc) which is experienced by the subject as being so caused"
+    },
+    {
+      "item": "c68587770c",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000072",
+      "label": "consciousness of time",
+      "definition": "The subjective experience of time as a coherent process inhabited by oneself as an embodied thinking being"
+    },
+    {
+      "item": "5328948801",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000077",
+      "label": "consciousness of space",
+      "definition": "The subjective experience of the spatial surroundings one inhabits as an embodied entity."
+    },
+    {
+      "item": "732e067276",
+      "ontology": "mf",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/MF_0000202",
+      "label": "personality",
+      "definition": "A personality is a complex sum of dispositions and predispositions towards mental processes and behaviour. It inheres in a person."
+    },
+    {
+      "item": "883dbe2746",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000058",
+      "label": "sensitivity",
+      "definition": "A data item that measures the proportion of actual positives which are correctly identified as such (e.g. the percentage of sick people who are correctly identified as having the condition)."
+    },
+    {
+      "item": "b63a4ec4d8",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000082",
+      "label": "statistical error",
+      "definition": "A quantitative confidence value that represents unexplained variation in a collection of observations; comopnents of error include random error and lack of fit error"
+    },
+    {
+      "item": "48d6093d25",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000092",
+      "label": "ordinal scale",
+      "definition": "A measurement scale that rankings on which data can be sorted however the size or magnitude of differences between any data points in a class is unknown, just that one ranking is greater than the other"
+    },
+    {
+      "item": "5aacb58d72",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000130",
+      "label": "data collection from literature",
+      "definition": "A data collection process that results in a collection of data from the literature."
+    },
+    {
+      "item": "728600073d",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000142",
+      "label": "signal-2-noise statistical analysis",
+      "definition": "A univariate analysis that calculates  the level of a desired signal to the level of background noise to identify which detected signal is more signal than noise. It can be used to identify differentially expressed genes."
+    },
+    {
+      "item": "ad236f1a56",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000150",
+      "label": "standardized mortality ratio",
+      "definition": "A data item which is the ratio of observed deaths in the study group to expected deaths in the general population."
+    },
+    {
+      "item": "8746818f1e",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000167",
+      "label": "peak calling",
+      "definition": "An inferential statistical data analysis to identify protein-binding regions in a genome sequence from the data generated from a ChIP-sequencing or ChIP-chip experiment. When the protein is a transcription factor, the region is a transcription factor binding site (TFBS)."
+    },
+    {
+      "item": "ea75b0da4b",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000189",
+      "label": "log2 transformation",
+      "definition": "A logarithmic transformation that uses the base-2 logarithm."
+    },
+    {
+      "item": "e2cf6c3935",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000190",
+      "label": "square root transformation",
+      "definition": "A data transformation that performs an operation of square root."
+    },
+    {
+      "item": "c10ec4dd27",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000217",
+      "label": "hierarchical tree",
+      "definition": "A mathematic graph that a set of objects (vertices or nodes) that are connected in a hierarchical from."
+    },
+    {
+      "item": "ff1d1abfc1",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000242",
+      "label": "Kolmogorov-Smirnov one sample test",
+      "definition": "A Kolmogorov-Smirnov test that compares a sample with a reference probability distribution."
+    },
+    {
+      "item": "d9501b945c",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000279",
+      "label": "partially available data",
+      "definition": "definition and classification to be confirmed"
+    },
+    {
+      "item": "a3462a0093",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000291",
+      "label": "sporadic funding",
+      "definition": "definition to be confirmed"
+    },
+    {
+      "item": "dfdeeab713",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000296",
+      "label": "uncontrollable procedure",
+      "definition": "definition to be confirmed"
+    },
+    {
+      "item": "449510156a",
+      "ontology": "obcs",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OBCS_0000319",
+      "label": "inherent randomness of nature",
+      "definition": "the chaotic and unpredictable nature of natural processes"
+    },
+    {
+      "item": "5b8aad5c02",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000020",
+      "label": "symptom",
+      "definition": "A process experienced by the patient, which can only be experienced by the patient, that is hypothesized to be clinically relevant."
+    },
+    {
+      "item": "57805e5414",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000046",
+      "label": "epigenetic disorder",
+      "definition": "A disorder whose etiology involves (1) a modification to the patient's genomic DNA which leads to alterations in the normal expression pattern of the genome, but is (2) not a change in the nucleotide sequence."
+    },
+    {
+      "item": "a631bea712",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000063",
+      "label": "disease course",
+      "definition": "The totality of all processes through which a given disease instance is realized."
+    },
+    {
+      "item": "2750be6ae7",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000073",
+      "label": "diagnosis",
+      "definition": "The representation of a conclusion of a diagnostic process."
+    },
+    {
+      "item": "97781d6c6b",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000079",
+      "label": "portion of pathological body substance",
+      "definition": "TODO: Define, relate to disorder, and place in the OGMS hierarchy."
+    },
+    {
+      "item": "ec11f85edf",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000088",
+      "label": "patient symptom report",
+      "definition": "A communication from a patient about something they perceive as being abnormal about their body or life."
+    },
+    {
+      "item": "53f1a718d4",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000089",
+      "label": "congenital disorder",
+      "definition": "A structurally anomalous part of an organism acquired during fetal development and present at birth (but not necessarily hereditary) which is hypothesized to be harmful for the organism."
+    },
+    {
+      "item": "c338f342e1",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000092",
+      "label": "life course",
+      "definition": "A process which has as parts all the processes in which a given organism is participant."
+    },
+    {
+      "item": "0901ec5908",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000105",
+      "label": "relapse",
+      "definition": "A disease stage which is preceded by a remission and characterized by the return of a manifestation of a disease."
+    },
+    {
+      "item": "f13edbb25b",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000109",
+      "label": "health care process biomaterial transformation",
+      "definition": "A health care process which results in physical changes in a specified input material"
+    },
+    {
+      "item": "d7c42bf903",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000112",
+      "label": "therapeutic procedure",
+      "definition": "A treatment whose completion is hypothesized by a health care provider to eliminate a disorder or to alleviate the signs and symptoms of a disorder or pathological process."
+    },
+    {
+      "item": "11d36988e6",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000118",
+      "label": "onset",
+      "definition": "A disease stage that marks the beginning of a disease"
+    },
+    {
+      "item": "4875c246a2",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000131",
+      "label": "cancer process",
+      "definition": "The process in which cancer unfolds"
+    },
+    {
+      "item": "05dd1a7b7d",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000138",
+      "label": "cancer progression stage III",
+      "definition": "A cancer progression stage characterized by abnormal cellular growth that extends through normal local tissue boundaries as a contiguous mass and includes metastasis to one or more regional draining lymph nodes."
+    },
+    {
+      "item": "43a8c18c15",
+      "ontology": "ogms",
+      "group": "domain-specific",
+      "iri": "http://purl.obolibrary.org/obo/OGMS_0000147",
+      "label": "neoplasm",
+      "definition": "A tissue disorder that has resulted from a dysregulation of cell proliferation leading to a net increase in mass"
+    },
+    {
+      "item": "11cce62a65",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#ActivityInfluence",
+      "label": "ActivityInfluence",
+      "definition": "ActivityInfluence provides additional descriptions of an Activity's binary influence upon any other kind of resource. Instances of ActivityInfluence use the prov:activity property to cite the influencing Activity."
+    },
+    {
+      "item": "7759b3b32a",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#AgentInfluence",
+      "label": "AgentInfluence",
+      "definition": "AgentInfluence provides additional descriptions of an Agent's binary influence upon any other kind of resource. Instances of AgentInfluence use the prov:agent property to cite the influencing Agent."
+    },
+    {
+      "item": "8c9b39734a",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Attribution",
+      "label": "Attribution",
+      "definition": "An instance of prov:Attribution provides additional descriptions about the binary prov:wasAttributedTo relation from an prov:Entity to some prov:Agent that had some responsible for it. For example, :cake prov:wasAttributedTo :baker; prov:qualifiedAttribution [ a prov:Attribution; prov:entity :baker; :foo :bar ]."
+    },
+    {
+      "item": "e3cd9d5f8a",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Bundle",
+      "label": "Bundle",
+      "definition": "Note that there are kinds of bundles (e.g. handwritten letters, audio recordings, etc.) that are not expressed in PROV-O, but can be still be described by PROV-O."
+    },
+    {
+      "item": "dc716be695",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Communication",
+      "label": "Communication",
+      "definition": "An instance of prov:Communication provides additional descriptions about the binary prov:wasInformedBy relation from an informed prov:Activity to the prov:Activity that informed it. For example, :you_jumping_off_bridge prov:wasInformedBy :everyone_else_jumping_off_bridge; prov:qualifiedCommunication [ a prov:Communication; prov:activity :everyone_else_jumping_off_bridge; :foo :bar ]."
+    },
+    {
+      "item": "962949a69c",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Derivation",
+      "label": "Derivation",
+      "definition": "An instance of prov:Derivation provides additional descriptions about the binary prov:wasDerivedFrom relation from some derived prov:Entity to another prov:Entity from which it was derived. For example, :chewed_bubble_gum prov:wasDerivedFrom :unwrapped_bubble_gum; prov:qualifiedDerivation [ a prov:Derivation; prov:entity :unwrapped_bubble_gum; :foo :bar ]."
+    },
+    {
+      "item": "4f1201f13a",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#End",
+      "label": "End",
+      "definition": "An instance of prov:End provides additional descriptions about the binary prov:wasEndedBy relation from some ended prov:Activity to an prov:Entity that ended it. For example, :ball_game prov:wasEndedBy :buzzer; prov:qualifiedEnd [ a prov:End; prov:entity :buzzer; :foo :bar; prov:atTime '2012-03-09T08:05:08-05:00'^^xsd:dateTime ]."
+    },
+    {
+      "item": "405f10faa2",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Generation",
+      "label": "Generation",
+      "definition": "An instance of prov:Generation provides additional descriptions about the binary prov:wasGeneratedBy relation from a generated prov:Entity to the prov:Activity that generated it. For example, :cake prov:wasGeneratedBy :baking; prov:qualifiedGeneration [ a prov:Generation; prov:activity :baking; :foo :bar ]."
+    },
+    {
+      "item": "53066e2df2",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Invalidation",
+      "label": "Invalidation",
+      "definition": "An instance of prov:Invalidation provides additional descriptions about the binary prov:wasInvalidatedBy relation from an invalidated prov:Entity to the prov:Activity that invalidated it. For example, :uncracked_egg prov:wasInvalidatedBy :baking; prov:qualifiedInvalidation [ a prov:Invalidation; prov:activity :baking; :foo :bar ]."
+    },
+    {
+      "item": "bc0c7c7eed",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Plan",
+      "label": "Plan",
+      "definition": "There exist no prescriptive requirement on the nature of plans, their representation, the actions or steps they consist of, or their intended goals. Since plans may evolve over time, it may become necessary to track their provenance, so plans themselves are entities. Representing the plan explicitly in the provenance can be useful for various tasks: for example, to validate the execution as represented in the provenance record, to manage expectation failures, or to provide explanations."
+    },
+    {
+      "item": "062362d83e",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#PrimarySource",
+      "label": "PrimarySource",
+      "definition": "An instance of prov:PrimarySource provides additional descriptions about the binary prov:hadPrimarySource relation from some secondary prov:Entity to an earlier, primary prov:Entity. For example, :blog prov:hadPrimarySource :newsArticle; prov:qualifiedPrimarySource [ a prov:PrimarySource; prov:entity :newsArticle; :foo :bar ] ."
+    },
+    {
+      "item": "2dd0561440",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Quotation",
+      "label": "Quotation",
+      "definition": "An instance of prov:Quotation provides additional descriptions about the binary prov:wasQuotedFrom relation from some taken prov:Entity from an earlier, larger prov:Entity. For example, :here_is_looking_at_you_kid prov:wasQuotedFrom :casablanca_script; prov:qualifiedQuotation [ a prov:Quotation; prov:entity :casablanca_script; :foo :bar ]."
+    },
+    {
+      "item": "6f05df515c",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Revision",
+      "label": "Revision",
+      "definition": "An instance of prov:Revision provides additional descriptions about the binary prov:wasRevisionOf relation from some newer prov:Entity to an earlier prov:Entity. For example, :draft_2 prov:wasRevisionOf :draft_1; prov:qualifiedRevision [ a prov:Revision; prov:entity :draft_1; :foo :bar ]."
+    },
+    {
+      "item": "4ba6d4ef1b",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Start",
+      "label": "Start",
+      "definition": "An instance of prov:Start provides additional descriptions about the binary prov:wasStartedBy relation from some started prov:Activity to an prov:Entity that started it. For example, :foot_race prov:wasStartedBy :bang; prov:qualifiedStart [ a prov:Start; prov:entity :bang; :foo :bar; prov:atTime '2012-03-09T08:05:08-05:00'^^xsd:dateTime ] ."
+    },
+    {
+      "item": "14880062ad",
+      "ontology": "prov",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/prov#Usage",
+      "label": "Usage",
+      "definition": "An instance of prov:Usage provides additional descriptions about the binary prov:used relation from some prov:Activity to an prov:Entity that it used. For example, :keynote prov:used :podium; prov:qualifiedUsage [ a prov:Usage; prov:entity :podium; :foo :bar ]."
+    },
+    {
+      "item": "417a4a22da",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/Actuator",
+      "label": "Actuator",
+      "definition": "A device designed to control one or more properties or states of one or more features of interest."
+    },
+    {
+      "item": "b9c9c71399",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/CommandExecution",
+      "label": "Command Execution",
+      "definition": "Describes the execution of a command. Typically, its inputs and outputs are human understandable and relate to some feature of interest, such as its state (e.g., s4abcd:On), or the value of its temperature (e.g., property value 21.0 °C)."
+    },
+    {
+      "item": "04886cee45",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/Commodity",
+      "label": "Commodity",
+      "definition": "A marketable item which may be supplied without qualitative differentiation."
+    },
+    {
+      "item": "fdae18533d",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/Currency",
+      "label": "Currency",
+      "definition": "The class of units of measure for price"
+    },
+    {
+      "item": "22f6cb9405",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/FunctionOfInterest",
+      "label": "Function of Interest",
+      "definition": "Logical groups of commands that devices support to accomplish their tasks. Function can act upon (OP saref:actsUpon and its sub-properties) features, properties, or states. An instance of saref:FunctionOfInterest is supported by exactly one device."
+    },
+    {
+      "item": "341d5dd53c",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/HVAC",
+      "label": "HVAC",
+      "definition": "Heating, Ventilation and Air Conditioning (HVAC) device that provides indoor environmental comfort. A saref:HVAC is typically used to accomplish saref:Comfort."
+    },
+    {
+      "item": "825972064d",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/LevelControlFunction",
+      "label": "Level control function",
+      "definition": "An actuating function that allows to do level adjustments of a property in a certain range (e.g., 0%-100%), such as dimming a light in a room or setting the speed of an electric motor."
+    },
+    {
+      "item": "7ba01668d9",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/LightSwitch",
+      "label": "Light switch",
+      "definition": "A switch that performs the saref:OnOffFunction, controls the property saref:Light, and can be found in the state saref:OnOffState. It can offer a switch on service. A saref:LightSwitch is typically used to accomplish saref:Lighting."
+    },
+    {
+      "item": "77c0b89657",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/Measurement",
+      "label": "Measurement",
+      "definition": "Represents the measured value made over a property. It is also linked to the unit of measure in which the value is expressed and the timestamp of the measurement."
+    },
+    {
+      "item": "9417813567",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/Motion",
+      "label": "Motion",
+      "definition": "A saref:Property related to some measurements that are characterized by a certain value that is measured in a unit of measure for motion"
+    },
+    {
+      "item": "1022970d02",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/OpenCloseState",
+      "label": "Open close state",
+      "definition": "A type of state"
+    },
+    {
+      "item": "8e7eef3d40",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/ProcedureExecution",
+      "label": "Procedure Execution",
+      "definition": "Represents the act of carrying out a procedure."
+    },
+    {
+      "item": "7722471c1c",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/Property",
+      "label": "Property",
+      "definition": "Identifiable qualities of features of interest that can be acted upon by devices, such as observed or controlled. A property can apply to different features of interest."
+    },
+    {
+      "item": "f3ae53b0b8",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/StepDownCommand",
+      "label": "Step down command",
+      "definition": "A type of command"
+    },
+    {
+      "item": "2b5da179de",
+      "ontology": "saref",
+      "group": "domain-specific",
+      "iri": "https://saref.etsi.org/core/Task",
+      "label": "Task",
+      "definition": "The goal for which a device is designed, from a user perspective."
+    },
+    {
+      "item": "d6cf14ff6d",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/ActuatableProperty",
+      "label": "Actuatable Property",
+      "definition": "An actuatable quality (property, characteristic) of a FeatureOfInterest."
+    },
+    {
+      "item": "59084ff9df",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Actuation",
+      "label": "Actuation",
+      "definition": "An Actuation carries out an (Actuation) Procedure to change the state of the world using an Actuator."
+    },
+    {
+      "item": "1474b858c4",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Actuator",
+      "label": "Actuator",
+      "definition": "A device that is used by, or implements, an (Actuation) Procedure that changes the state of the world."
+    },
+    {
+      "item": "7e2c8734cb",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/FeatureOfInterest",
+      "label": "Feature Of Interest",
+      "definition": "The thing whose property is being estimated or calculated in the course of an Observation to arrive at a Result or whose property is being manipulated by an Actuator, or which is being sampled or transformed in an act of Sampling."
+    },
+    {
+      "item": "3f3eb75b3a",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/ObservableProperty",
+      "label": "Observable Property",
+      "definition": "An observable quality (property, characteristic) of a FeatureOfInterest."
+    },
+    {
+      "item": "be142e6dcc",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Observation",
+      "label": "Observation",
+      "definition": "Act of carrying out an (Observation) Procedure to estimate or calculate a value of a property of a FeatureOfInterest. Links to a Sensor to describe what made the Observation and how; links to an ObservableProperty to describe what the result is an estimate of, and to a FeatureOfInterest to detail what that property was associated with."
+    },
+    {
+      "item": "32f20b1e7f",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Platform",
+      "label": "Platform",
+      "definition": "A Platform is an entity that hosts other entities, particularly Sensors, Actuators, Samplers, and other Platforms."
+    },
+    {
+      "item": "e28c557dd4",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Procedure",
+      "label": "Procedure",
+      "definition": "A workflow, protocol, plan, algorithm, or computational method specifying how to make an Observation, create a Sample, or make a change to the state of the world (via an Actuator). A Procedure is re-usable, and might be involved in many Observations, Samplings, or Actuations. It explains the steps to be carried out to arrive at reproducible results."
+    },
+    {
+      "item": "e8890f0b9c",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Result",
+      "label": "Result",
+      "definition": "The Result of an Observation, Actuation, or act of Sampling. To store an observation's simple result value one can use the hasSimpleResult property."
+    },
+    {
+      "item": "f2c5357950",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Sample",
+      "label": "Sample",
+      "definition": "Feature which is intended to be representative of a FeatureOfInterest on which Observations may be made."
+    },
+    {
+      "item": "60e1365152",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Sampler",
+      "label": "Sampler",
+      "definition": "A device that is used by, or implements, a Sampling Procedure to create or transform one or more samples."
+    },
+    {
+      "item": "31776a82fb",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Sampling",
+      "label": "Sampling",
+      "definition": "An act of Sampling carries out a sampling Procedure to create or transform one or more samples."
+    },
+    {
+      "item": "e65da80cb4",
+      "ontology": "sosa",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/sosa/Sensor",
+      "label": "Sensor",
+      "definition": "Device, agent (including humans), or software (simulation) involved in, or implementing, a Procedure. Sensors respond to a stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations, and generate a Result. Sensors can be hosted by Platforms."
+    },
+    {
+      "item": "768cef14dc",
+      "ontology": "ssn",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/ssn/Deployment",
+      "label": "Deployment",
+      "definition": "Describes the Deployment of one or more Systems for a particular purpose. Deployment may be done on a Platform."
+    },
+    {
+      "item": "6e393a7cbb",
+      "ontology": "ssn",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/ssn/Input",
+      "label": "Input",
+      "definition": "Any information that is provided to a Procedure for its use."
+    },
+    {
+      "item": "9a75371906",
+      "ontology": "ssn",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/ssn/Output",
+      "label": "Output",
+      "definition": "Any information that is reported from a Procedure."
+    },
+    {
+      "item": "b206f4b199",
+      "ontology": "ssn",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/ssn/Property",
+      "label": "Property",
+      "definition": "A quality of an entity. An aspect of an entity that is intrinsic to and cannot exist without the entity."
+    },
+    {
+      "item": "df710a8e26",
+      "ontology": "ssn",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/ssn/Stimulus",
+      "label": "Stimulus",
+      "definition": "An event in the real world that 'triggers' the Sensor. The properties associated to the Stimulus may be different to the eventual observed ObservableProperty. It is the event, not the object, that triggers the Sensor."
+    },
+    {
+      "item": "8f1bf1ca13",
+      "ontology": "ssn",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/ns/ssn/System",
+      "label": "System",
+      "definition": "System is a unit of abstraction for pieces of infrastructure that implement Procedures. A System may have components, its subsystems, which are other systems."
+    },
+    {
+      "item": "d7c1278a21",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#DateTimeInterval",
+      "label": "Date-time interval",
+      "definition": "DateTimeInterval is a subclass of ProperInterval, defined using the multi-element DateTimeDescription."
+    },
+    {
+      "item": "f78f02974b",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#Duration",
+      "label": "Time duration",
+      "definition": "Duration of a temporal extent expressed as a number scaled by a temporal unit"
+    },
+    {
+      "item": "8601455047",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#DurationDescription",
+      "label": "Duration description",
+      "definition": "Description of temporal extent structured with separate values for the various elements of a calendar-clock system. The temporal reference system is fixed to Gregorian Calendar, and the range of each of the numeric properties is restricted to xsd:decimal"
+    },
+    {
+      "item": "9e8db2bed3",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#GeneralDateTimeDescription",
+      "label": "Generalized date-time description",
+      "definition": "Description of date and time structured with separate values for the various elements of a calendar-clock system"
+    },
+    {
+      "item": "ed6ff190cc",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#GeneralDurationDescription",
+      "label": "Generalized duration description",
+      "definition": "Description of temporal extent structured with separate values for the various elements of a calendar-clock system."
+    },
+    {
+      "item": "f2e03ac23c",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#Instant",
+      "label": "Time instant",
+      "definition": "A temporal entity with zero extent or duration"
+    },
+    {
+      "item": "0a18c4e0fc",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#Interval",
+      "label": "Time interval",
+      "definition": "A temporal entity with an extent or duration"
+    },
+    {
+      "item": "2ae33e0c31",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#MonthOfYear",
+      "label": "Month of year",
+      "definition": "The month of the year"
+    },
+    {
+      "item": "640424e31a",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#ProperInterval",
+      "label": "Proper interval",
+      "definition": "A temporal entity with non-zero extent or duration, i.e. for which the value of the beginning and end are different"
+    },
+    {
+      "item": "259dfa3374",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#TemporalEntity",
+      "label": "Temporal entity",
+      "definition": "A temporal interval or instant."
+    },
+    {
+      "item": "eb7525f751",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#TemporalPosition",
+      "label": "Temporal position",
+      "definition": "A position on a time-line"
+    },
+    {
+      "item": "88956f3344",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#TemporalUnit",
+      "label": "Temporal unit",
+      "definition": "A standard duration, which provides a scale factor for a time extent, or the granularity or precision for a time position."
+    },
+    {
+      "item": "cfd4dd84b1",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#TimePosition",
+      "label": "Time position",
+      "definition": "A temporal position described using either a (nominal) value from an ordinal reference system, or a (numeric) value in a temporal coordinate system."
+    },
+    {
+      "item": "627e9e41b9",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#TimeZone",
+      "label": "Time Zone",
+      "definition": "A Time Zone specifies the amount by which the local time is offset from UTC. \n\tA time zone is usually denoted geographically (e.g. Australian Eastern Daylight Time), with a constant value in a given region. \nThe region where it applies and the offset from UTC are specified by a locally recognised governing authority."
+    },
+    {
+      "item": "0b3f48797d",
+      "ontology": "time",
+      "group": "cross-domain",
+      "iri": "http://www.w3.org/2006/time#Year",
+      "label": "Year",
+      "definition": "Year duration"
+    }
+  ]
+}

@@ -1,0 +1,860 @@
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix oboInOwl: <http://www.geneontology.org/formats/oboInOwl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+obo:APOLLO_SV_00000032 rdfs:subClassOf obo:IAO_0000109 .
+
+obo:APOLLO_SV_00000033 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:APOLLO_SV_00000522 rdfs:subClassOf obo:IAO_0000310 .
+
+obo:APOLLO_SV_00000524 rdfs:subClassOf obo:APOLLO_SV_00000008 .
+
+obo:APOLLO_SV_00000796 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:BFO_0000005 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:BFO_0000009 rdfs:subClassOf obo:BFO_0000006 .
+
+obo:BFO_0000011 rdfs:subClassOf obo:BFO_0000003 .
+
+obo:BFO_0000018 rdfs:subClassOf obo:BFO_0000006 .
+
+obo:BFO_0000024 rdfs:subClassOf obo:BFO_0000040 .
+
+obo:BFO_0000026 rdfs:subClassOf obo:BFO_0000006 .
+
+obo:BFO_0000027 rdfs:subClassOf obo:BFO_0000040 .
+
+obo:BFO_0000028 rdfs:subClassOf obo:BFO_0000006 .
+
+obo:BFO_0000030 rdfs:subClassOf obo:BFO_0000040 .
+
+obo:BFO_0000034 rdfs:subClassOf obo:BFO_0000016 .
+
+obo:BFO_0000035 rdfs:subClassOf obo:BFO_0000003 .
+
+obo:BFO_0000038 rdfs:subClassOf obo:BFO_0000008 .
+
+obo:BFO_0000142 rdfs:subClassOf obo:BFO_0000140 .
+
+obo:BFO_0000144 rdfs:subClassOf obo:BFO_0000015 .
+
+obo:BFO_0000145 rdfs:subClassOf obo:BFO_0000019 .
+
+obo:BFO_0000146 rdfs:subClassOf obo:BFO_0000140 .
+
+obo:BFO_0000147 rdfs:subClassOf obo:BFO_0000140 .
+
+obo:BFO_0000148 rdfs:subClassOf obo:BFO_0000008 .
+
+obo:BFO_0000182 rdfs:subClassOf obo:BFO_0000015 .
+
+obo:DUO_0000002 a owl:Class ;
+    rdfs:label "obsolete consent code primary category"^^xsd:string ;
+    obo:IAO_0000115 "A categorical data item indicating the primary category the consent code belongs to according to Dyke et al. 2016."^^xsd:string ;
+    obo:IAO_0000231 """This term was depreacted as it is not used to tag datasets but instead as patterns for DUO codes capture. This is an archive specific requirement, e.g. "one code from a primary category and one or more from a second category'
+This is better done by Schemablocks and constraining the pattern of usage of DUO terms at each archive level."""^^xsd:string ;
+    oboInOwl:id "DUO:0000002"^^xsd:string ;
+    rdfs:subClassOf oboInOwl:ObsoleteClass ;
+    owl:deprecated true .
+
+obo:DUO_0000003 a owl:Class ;
+    rdfs:label "obsolete consent code secondary category"^^xsd:string ;
+    obo:IAO_0000115 "A categorical data item indicating the secondary category the consent code belongs to according to Dyke et al. 2016."^^xsd:string ;
+    obo:IAO_0000231 """This term was depreacted as it is not used to tag datasets but instead as patterns for DUO codes capture. This is an archive specific requirement, e.g. "one code from a primary category and one or more from a second category'
+This is better done by Schemablocks and constraining the pattern of usage of DUO terms at each archive level."""^^xsd:string ;
+    oboInOwl:id "DUO:0000003"^^xsd:string ;
+    rdfs:subClassOf oboInOwl:ObsoleteClass ;
+    owl:deprecated true .
+
+obo:DUO_0000004 a owl:Class ;
+    rdfs:label "no restriction"@en ;
+    oboInOwl:id "DUO:0000004"^^xsd:string ;
+    oboInOwl:shorthand "NRES"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000001 .
+
+obo:DUO_00000044 a owl:Class ;
+    rdfs:label "population origins or ancestry research prohibited"@en ;
+    oboInOwl:id "DUO:0000044"^^xsd:string ;
+    oboInOwl:shorthand "NPOA"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000005 a owl:Class ;
+    rdfs:label "obsolete general research use and clinical care"@en ;
+    obo:IAO_0100001 """General Research Use, DUO_0000042
+Clinical Care USe, DUO_0000043"""@en ;
+    oboInOwl:id "DUO:0000005"^^xsd:string ;
+    oboInOwl:shorthand "GRU-CC"^^xsd:string ;
+    rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:DUO_0000007 a owl:Class ;
+    rdfs:label "disease specific research"@en ;
+    oboInOwl:id "DUO:0000007"^^xsd:string ;
+    oboInOwl:shorthand "DS"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:DUO_0000010 ;
+            owl:someValuesFrom obo:MONDO_0000001 ],
+        obo:DUO_0000006 .
+
+obo:DUO_0000011 a owl:Class ;
+    rdfs:label "population origins or ancestry research only"@en ;
+    obo:IAO_0000118 "population origins/ancestry research"^^xsd:string ;
+    oboInOwl:id "DUO:0000011"^^xsd:string ;
+    oboInOwl:shorthand "POA"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000001 .
+
+obo:DUO_0000012 a owl:Class ;
+    rdfs:label "research specific restrictions"@en ;
+    oboInOwl:id "DUO:0000012"^^xsd:string ;
+    oboInOwl:shorthand "RS"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:DUO_0000010 ;
+            owl:someValuesFrom obo:topic_0003 ],
+        obo:DUO_0000017 .
+
+obo:DUO_0000014 a owl:Class ;
+    rdfs:label "obsolete research use only"@en ;
+    oboInOwl:id "DUO:0000014"^^xsd:string ;
+    oboInOwl:shorthand "RU"^^xsd:string ;
+    rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:DUO_0000015 a owl:Class ;
+    rdfs:label "no general methods research"@en ;
+    oboInOwl:id "DUO:0000015"^^xsd:string ;
+    oboInOwl:shorthand "NMDS" ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000016 a owl:Class ;
+    rdfs:label "genetic studies only"@en ;
+    oboInOwl:id "DUO:0000016"^^xsd:string ;
+    oboInOwl:shorthand "GSO"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000019 a owl:Class ;
+    rdfs:label "publication required"@en ;
+    oboInOwl:id "DUO:0000019"^^xsd:string ;
+    oboInOwl:shorthand "PUB"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000020 a owl:Class ;
+    rdfs:label "collaboration required"@en ;
+    oboInOwl:id "DUO:0000020"^^xsd:string ;
+    oboInOwl:shorthand "COL"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000021 a owl:Class ;
+    rdfs:label "ethics approval required"@en ;
+    oboInOwl:id "DUO:0000021"^^xsd:string ;
+    oboInOwl:shorthand "IRB"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000022 a owl:Class ;
+    rdfs:label "geographical restriction"@en ;
+    oboInOwl:id "DUO:0000022"^^xsd:string ;
+    oboInOwl:shorthand "GS"^^xsd:string ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty obo:DUO_0000010 ;
+            owl:someValuesFrom obo:GAZ_00000448 ],
+        obo:DUO_0000017 .
+
+obo:DUO_0000024 a owl:Class ;
+    rdfs:label "publication moratorium"@en ;
+    obo:IAO_0000118 "publication embargo"@en ;
+    oboInOwl:id "DUO:0000024"^^xsd:string ;
+    oboInOwl:shorthand "MOR"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000025 a owl:Class ;
+    rdfs:label "time limit on use"@en ;
+    oboInOwl:id "DUO:0000025"^^xsd:string ;
+    oboInOwl:shorthand "TS"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000026 a owl:Class ;
+    rdfs:label "user specific restriction"@en ;
+    oboInOwl:id "DUO:0000026"^^xsd:string ;
+    oboInOwl:shorthand "US"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000027 a owl:Class ;
+    rdfs:label "project specific restriction"@en ;
+    oboInOwl:id "DUO:0000027"^^xsd:string ;
+    oboInOwl:shorthand "PS"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000028 a owl:Class ;
+    rdfs:label "institution specific restriction"@en ;
+    oboInOwl:id "DUO:0000028"^^xsd:string ;
+    oboInOwl:shorthand "IS"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000029 a owl:Class ;
+    rdfs:label "return to database or resource"@en ;
+    oboInOwl:id "DUO:0000029"^^xsd:string ;
+    oboInOwl:shorthand "RTN"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000031 a owl:Class ;
+    rdfs:label "method development"^^xsd:string ;
+    obo:DUO_0000041 "method development"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000031"^^xsd:string ;
+    rdfs:subClassOf obo:OBI_0000066 .
+
+obo:DUO_0000032 a owl:Class ;
+    rdfs:label "population research"^^xsd:string ;
+    obo:DUO_0000041 "population research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000032"^^xsd:string ;
+    rdfs:subClassOf obo:OBI_0000066 .
+
+obo:DUO_0000033 a owl:Class ;
+    rdfs:label "ancestry research"^^xsd:string ;
+    obo:DUO_0000041 "ancestry research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000033"^^xsd:string ;
+    rdfs:subClassOf obo:OBI_0000066 .
+
+obo:DUO_0000034 a owl:Class ;
+    rdfs:label "age category research"^^xsd:string ;
+    obo:DUO_0000041 "age category research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000034"^^xsd:string ;
+    rdfs:subClassOf obo:OBI_0000066 .
+
+obo:DUO_0000035 a owl:Class ;
+    rdfs:label "gender category research"^^xsd:string ;
+    obo:DUO_0000041 "gender category research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000035"^^xsd:string ;
+    rdfs:subClassOf obo:OBI_0000066 .
+
+obo:DUO_0000036 a owl:Class ;
+    rdfs:label "research control"^^xsd:string ;
+    obo:DUO_0000041 "research control"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000036"^^xsd:string ;
+    rdfs:subClassOf obo:OBI_0000066 .
+
+obo:DUO_0000038 a owl:Class ;
+    rdfs:label "genetic research"^^xsd:string ;
+    obo:DUO_0000041 "genetic research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000038"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000037 .
+
+obo:DUO_0000039 a owl:Class ;
+    rdfs:label "drug development research"^^xsd:string ;
+    obo:DUO_0000041 "drug development research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000039"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000037 .
+
+obo:DUO_0000040 a owl:Class ;
+    rdfs:label "disease category research"^^xsd:string ;
+    obo:DUO_0000041 "disease category research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000040"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000037 .
+
+obo:DUO_0000041 a owl:AnnotationProperty ;
+    rdfs:label "DUO_preferred_label"@en .
+
+obo:DUO_0000043 a owl:Class ;
+    rdfs:label "clinical care use"@en ;
+    oboInOwl:id "DUO:0000043"^^xsd:string ;
+    oboInOwl:shorthand "CC"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:DUO_0000045 a owl:Class ;
+    rdfs:label "not for profit organisation use only"@en ;
+    oboInOwl:id "DUO:0000045"^^xsd:string ;
+    oboInOwl:shorthand "NPU"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000018 .
+
+obo:DUO_0000046 a owl:Class ;
+    rdfs:label "non-commercial use only"@en ;
+    oboInOwl:id "DUO:0000046"^^xsd:string ;
+    oboInOwl:shorthand "NCU"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000018 .
+
+obo:IAO_0000005 rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000006 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000007 rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000008 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000012 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000013 rdfs:subClassOf obo:IAO_0000088,
+        obo:IAO_0000311 .
+
+obo:IAO_0000015 rdfs:subClassOf obo:BFO_0000019 .
+
+obo:IAO_0000017 rdfs:subClassOf obo:IAO_0000028 .
+
+obo:IAO_0000018 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000019 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000024 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000025 rdfs:subClassOf obo:IAO_0000104 .
+
+obo:IAO_0000031 rdfs:subClassOf obo:IAO_0000029 .
+
+obo:IAO_0000034 rdfs:subClassOf obo:IAO_0000001 .
+
+obo:IAO_0000035 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000037 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000047 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000055 rdfs:subClassOf obo:IAO_0000001 .
+
+obo:IAO_0000057 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000059 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000065 rdfs:subClassOf obo:IAO_0000064 .
+
+obo:IAO_0000078 rdfs:subClassOf obo:IAO_0000102 .
+
+obo:IAO_0000079 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000091 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000093 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000096 rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000097 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000098 rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000105 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000128 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000129 rdfs:subClassOf obo:IAO_0000028 .
+
+obo:IAO_0000131 rdfs:subClassOf obo:IAO_0000028 .
+
+obo:IAO_0000132 rdfs:subClassOf obo:IAO_0000028 .
+
+obo:IAO_0000140 rdfs:subClassOf obo:IAO_0000027 .
+
+obo:IAO_0000141 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000144 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000179 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000180 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000181 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000182 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000183 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000184 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000185 rdfs:subClassOf obo:IAO_0000101 .
+
+obo:IAO_0000186 rdfs:subClassOf obo:IAO_0000178 .
+
+obo:IAO_0000225 rdfs:subClassOf obo:IAO_0000102 .
+
+obo:IAO_0000301 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000302 rdfs:subClassOf obo:IAO_0000590 .
+
+obo:IAO_0000303 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000304 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000307 rdfs:subClassOf obo:IAO_0000306 .
+
+obo:IAO_0000312 rdfs:subClassOf obo:IAO_0000311 .
+
+obo:IAO_0000313 rdfs:subClassOf obo:IAO_0000310 .
+
+obo:IAO_0000316 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000319 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000320 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000321 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000322 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000323 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000324 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000325 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000326 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000327 rdfs:subClassOf obo:IAO_0000306 .
+
+obo:IAO_0000328 rdfs:subClassOf obo:IAO_0000306 .
+
+obo:IAO_0000329 rdfs:subClassOf obo:IAO_0000305 .
+
+obo:IAO_0000330 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000401 rdfs:subClassOf obo:IAO_0000400 .
+
+obo:IAO_0000402 rdfs:subClassOf obo:IAO_0000400 .
+
+obo:IAO_0000403 rdfs:subClassOf obo:IAO_0000400 .
+
+obo:IAO_0000408 rdfs:subClassOf obo:IAO_0000032 .
+
+obo:IAO_0000409 rdfs:subClassOf obo:IAO_0000102 .
+
+obo:IAO_0000414 rdfs:subClassOf obo:IAO_0000032 .
+
+obo:IAO_0000415 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000416 rdfs:subClassOf obo:IAO_0000032 .
+
+obo:IAO_0000422 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000429 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000442 rdfs:subClassOf obo:BFO_0000023 .
+
+obo:IAO_0000443 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000444 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000445 rdfs:subClassOf obo:IAO_0000310 .
+
+obo:IAO_0000572 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000573 rdfs:subClassOf obo:IAO_0000038 .
+
+obo:IAO_0000574 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000575 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000576 rdfs:subClassOf oboInOwl:ObsoleteClass .
+
+obo:IAO_0000577 rdfs:subClassOf obo:IAO_0000028 .
+
+obo:IAO_0000578 rdfs:subClassOf obo:IAO_0020000 .
+
+obo:IAO_0000579 rdfs:subClassOf obo:IAO_0000100 .
+
+obo:IAO_0000580 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000582 rdfs:subClassOf obo:IAO_0000109 .
+
+obo:IAO_0000584 rdfs:subClassOf obo:IAO_0000100 .
+
+obo:IAO_0000591 rdfs:subClassOf obo:IAO_0000010 .
+
+obo:IAO_0000592 rdfs:subClassOf obo:IAO_0000010 .
+
+obo:IAO_0000593 rdfs:subClassOf obo:IAO_0000010 .
+
+obo:IAO_0000594 rdfs:subClassOf obo:IAO_0000010 .
+
+obo:IAO_0000595 rdfs:subClassOf obo:IAO_0000010 .
+
+obo:IAO_0000605 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000606 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000607 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000608 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000609 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000610 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000611 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000612 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000613 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000614 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000615 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000616 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000617 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000618 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000619 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000620 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000621 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000622 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000623 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000624 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000625 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000626 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000627 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000628 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000629 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000630 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000632 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000633 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000634 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000635 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000636 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000637 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000638 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000639 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000640 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000641 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000642 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000643 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000644 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000645 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000647 rdfs:subClassOf obo:IAO_0000104 .
+
+obo:IAO_0000648 rdfs:subClassOf obo:IAO_0000646 .
+
+obo:IAO_0000650 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000701 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000702 rdfs:subClassOf obo:IAO_0000318 .
+
+obo:IAO_0000703 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000704 rdfs:subClassOf obo:IAO_0000317 .
+
+obo:IAO_0000705 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000706 rdfs:subClassOf obo:IAO_0000631 .
+
+obo:IAO_0000707 rdfs:subClassOf obo:IAO_0000315 .
+
+obo:IAO_8000001 rdfs:subClassOf obo:IAO_8000000 .
+
+obo:IAO_8000002 rdfs:subClassOf obo:IAO_8000000 .
+
+obo:IAO_8000003 rdfs:subClassOf obo:IAO_8000000 .
+
+obo:IAO_8000007 rdfs:subClassOf obo:IAO_8000006 .
+
+obo:IAO_8000008 rdfs:subClassOf obo:IAO_8000006 .
+
+obo:IAO_8000009 rdfs:subClassOf obo:IAO_8000006 .
+
+obo:IAO_8000010 rdfs:subClassOf obo:IAO_8000006 .
+
+obo:IAO_8000011 rdfs:subClassOf obo:IAO_8000005 .
+
+obo:IAO_8000012 rdfs:subClassOf obo:IAO_8000006 .
+
+obo:IAO_8000013 rdfs:subClassOf obo:IAO_8000000 .
+
+obo:IAO_8000015 rdfs:subClassOf obo:IAO_8000014 .
+
+obo:IAO_8000016 rdfs:subClassOf obo:IAO_8000004 .
+
+obo:IAO_8000018 rdfs:subClassOf obo:IAO_8000017 .
+
+obo:IAO_8000020 rdfs:subClassOf obo:IAO_8000019 .
+
+obo:OBI_0000471 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:OBI_0200000 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:OBI_0500000 rdfs:subClassOf obo:IAO_0000104 .
+
+obo:PATO_0000122 rdfs:subClassOf obo:PATO_0000051 .
+
+obo:PATO_0000125 rdfs:subClassOf obo:PATO_0001018 .
+
+obo:UO_0000001 rdfs:subClassOf obo:IAO_0000003 .
+
+obo:UO_0000002 rdfs:subClassOf obo:IAO_0000003 .
+
+obo:UO_0000003 rdfs:subClassOf obo:IAO_0000003 .
+
+obo:duo.owl a owl:Ontology ;
+    dc:contributor "Contributors to the GA4GH Data Use Ontology workstream are listed at https://github.com/EBISPOT/DUO/blob/master/README.md#contributions"^^xsd:string ;
+    dc:creator "Melanie Courtot"^^xsd:string ;
+    dcterms:license "http://creativecommons.org/licenses/by/4.0/" ;
+    owl:imports obo:iao.owl ;
+    owl:versionIRI <http://purl.obolibrary.org/obo/duo/releases/2021-02-23/duo.owl> .
+
+oboInOwl:hasDbXref a owl:AnnotationProperty .
+
+oboInOwl:hasExactSynonym a owl:AnnotationProperty .
+
+oboInOwl:id a owl:AnnotationProperty .
+
+oboInOwl:shorthand a owl:AnnotationProperty .
+
+skos:exactMatch a owl:AnnotationProperty .
+
+obo:APOLLO_SV_00000008 rdfs:subClassOf obo:OBI_0000011 .
+
+obo:BFO_0000023 rdfs:subClassOf obo:BFO_0000017 .
+
+obo:BFO_0000029 rdfs:subClassOf obo:BFO_0000141 .
+
+obo:BFO_0000031 rdfs:subClassOf obo:BFO_0000002 .
+
+obo:DUO_0000006 a owl:Class ;
+    rdfs:label "health or medical or biomedical research"@en ;
+    oboInOwl:id "DUO:0000006"^^xsd:string ;
+    oboInOwl:shorthand "HMB"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000042 .
+
+obo:DUO_0000042 a owl:Class ;
+    rdfs:label "general research use"@en ;
+    oboInOwl:id "DUO:0000042"^^xsd:string ;
+    oboInOwl:shorthand "GRU"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000001 .
+
+obo:GAZ_00000448 a owl:Class ;
+    rdfs:label "geographic location"^^xsd:string ;
+    oboInOwl:id "GAZ:00000448"^^xsd:string ;
+    rdfs:subClassOf obo:BFO_0000029 .
+
+obo:IAO_0000009 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000029 rdfs:subClassOf obo:IAO_0000028 .
+
+obo:IAO_0000064 rdfs:subClassOf obo:IAO_0000104 .
+
+obo:IAO_0000088 rdfs:subClassOf obo:IAO_0000310 .
+
+obo:IAO_0000101 rdfs:subClassOf obo:IAO_0000308 .
+
+obo:IAO_0000178 rdfs:subClassOf obo:BFO_0000040 .
+
+obo:IAO_0000305 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000309 rdfs:subClassOf obo:IAO_0000308 .
+
+obo:IAO_0000315 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000317 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000318 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000590 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000631 rdfs:subClassOf obo:IAO_0000314 .
+
+obo:IAO_0000646 rdfs:subClassOf obo:IAO_0020000 .
+
+obo:IAO_8000004 rdfs:subClassOf obo:IAO_8000000 .
+
+obo:IAO_8000005 rdfs:subClassOf obo:IAO_8000006 .
+
+obo:IAO_8000014 rdfs:subClassOf obo:IAO_8000000 .
+
+obo:IAO_8000019 rdfs:subClassOf obo:IAO_8000017 .
+
+obo:MONDO_0000001 a owl:Class ;
+    rdfs:label "disease or disorder"^^xsd:string ;
+    obo:IAO_0000115 "A disease is a disposition to undergo pathological processes that exists in an organism because of one or more disorders in that organism."^^xsd:string ;
+    oboInOwl:hasDbXref "DOID:4"^^xsd:string,
+        "EFO:0000408"^^xsd:string,
+        "ICD10:N18"^^xsd:string,
+        "ICD9:799.9"^^xsd:string,
+        "MESH:D004194"^^xsd:string,
+        "NCIT:C2991"^^xsd:string,
+        "OGMS:0000031"^^xsd:string,
+        "Orphanet:377788"^^xsd:string,
+        "SCTID:64572001"^^xsd:string,
+        "UMLS:C0012634"^^xsd:string ;
+    oboInOwl:hasExactSynonym "condition"^^xsd:string,
+        "disease"^^xsd:string,
+        "disease or disorder"^^xsd:string,
+        "disease or disorder, non-neoplastic"^^xsd:string,
+        "diseases"^^xsd:string,
+        "diseases and disorders"^^xsd:string,
+        "disorder"^^xsd:string,
+        "disorders"^^xsd:string,
+        "medical condition"^^xsd:string,
+        "other disease"^^xsd:string ;
+    oboInOwl:id "MONDO:0000001"^^xsd:string ;
+    rdfs:subClassOf obo:BFO_0000016 ;
+    skos:exactMatch <http://identifiers.org/mesh/D004194>,
+        <http://identifiers.org/snomedct/64572001>,
+        <http://linkedlifedata.com/resource/umls/id/C0012634>,
+        obo:DOID_4,
+        obo:NCIT_C2991,
+        <http://www.orpha.net/ORDO/Orphanet_377788> .
+
+obo:PATO_0000051 rdfs:subClassOf obo:PATO_0001241 .
+
+obo:PATO_0001018 rdfs:subClassOf obo:PATO_0001241 .
+
+obo:topic_0003 a owl:Class ;
+    rdfs:label "Topic"^^xsd:string ;
+    obo:IAO_0000115 "A category denoting a rather broad domain or field of interest, study, application, work, data, or technology. Topics have no clearly defined borders between each other."^^xsd:string ;
+    oboInOwl:id "topic:0003"^^xsd:string ;
+    rdfs:subClassOf obo:IAO_0000030 .
+
+obo:BFO_0000001 rdfs:subClassOf owl:Thing .
+
+obo:BFO_0000004 rdfs:subClassOf obo:BFO_0000002 .
+
+obo:BFO_0000008 rdfs:subClassOf obo:BFO_0000003 .
+
+obo:BFO_0000016 rdfs:subClassOf obo:BFO_0000017 .
+
+obo:BFO_0000017 rdfs:subClassOf obo:BFO_0000020 .
+
+obo:BFO_0000020 rdfs:subClassOf obo:BFO_0000002 .
+
+obo:DUO_0000018 a owl:Class ;
+    rdfs:label "not for profit, non commercial use only"@en ;
+    oboInOwl:id "DUO:0000018"^^xsd:string ;
+    oboInOwl:shorthand "NPUNCU"^^xsd:string ;
+    rdfs:subClassOf obo:DUO_0000017 .
+
+obo:IAO_0000001 rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000100 rdfs:subClassOf obo:IAO_0000027 .
+
+obo:IAO_0000308 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000311 rdfs:subClassOf obo:IAO_0000310 .
+
+obo:IAO_0020000 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_8000017 rdfs:subClassOf obo:IAO_8000006 .
+
+obo:PATO_0001241 rdfs:subClassOf obo:BFO_0000019 .
+
+obo:BFO_0000002 rdfs:subClassOf obo:BFO_0000001 .
+
+obo:BFO_0000015 rdfs:subClassOf obo:BFO_0000003 .
+
+obo:BFO_0000019 rdfs:subClassOf obo:BFO_0000020 .
+
+obo:BFO_0000140 rdfs:subClassOf obo:BFO_0000141 .
+
+obo:BFO_0000141 rdfs:subClassOf obo:BFO_0000004 .
+
+obo:DUO_0000001 a owl:Class ;
+    rdfs:label "data use permission"@en ;
+    obo:IAO_0000118 "consent code"^^xsd:string ;
+    oboInOwl:id "DUO:0000001"^^xsd:string ;
+    rdfs:subClassOf obo:IAO_0000027 .
+
+obo:DUO_0000010 a owl:ObjectProperty ;
+    rdfs:label "is restricted to"^^xsd:string ;
+    obo:DUO_0000041 "is_restricted_to"^^xsd:string ;
+    obo:IAO_0000115 "A is restricted to B iff A is a consent code and B is an investigation and A may only participate in instances of a class C, of which B is an instance."^^xsd:string ;
+    obo:IAO_0000117 "J. Neil Otte"^^xsd:string ;
+    obo:IAO_0000232 "E.g. A dataset is restricted to an instance of an investigation for a specific disease or at geographical location."^^xsd:string ;
+    oboInOwl:id "DUO:0000010"^^xsd:string .
+
+obo:DUO_0000037 a owl:Class ;
+    rdfs:label "biomedical research"^^xsd:string ;
+    obo:DUO_0000041 "biomedical research"^^xsd:string ;
+    obo:IAO_0000232 "This definition is a placeholder as a result of meetings at ICBO2018."^^xsd:string ;
+    oboInOwl:id "DUO:0000037"^^xsd:string ;
+    rdfs:subClassOf obo:OBI_0000066 .
+
+obo:IAO_0000003 rdfs:subClassOf obo:IAO_0000009 .
+
+obo:IAO_0000032 rdfs:subClassOf obo:IAO_0000109 .
+
+obo:IAO_0000109 rdfs:subClassOf obo:IAO_0000027 .
+
+obo:IAO_0000306 rdfs:subClassOf obo:IAO_0000300 .
+
+obo:IAO_0000400 rdfs:subClassOf obo:IAO_0000027 .
+
+obo:BFO_0000003 rdfs:subClassOf obo:BFO_0000001 .
+
+obo:BFO_0000006 rdfs:subClassOf obo:BFO_0000141 .
+
+obo:BFO_0000040 rdfs:subClassOf obo:BFO_0000004 .
+
+obo:IAO_0000102 rdfs:subClassOf obo:IAO_0000027 .
+
+obo:IAO_0000010 rdfs:subClassOf obo:IAO_0000104 .
+
+obo:IAO_0000104 rdfs:subClassOf obo:IAO_0000033 .
+
+obo:IAO_0000310 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000028 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000033 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000027 a owl:Class ;
+    rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_8000000 rdfs:subClassOf obo:IAO_0000102 .
+
+obo:IAO_8000006 rdfs:subClassOf obo:IAO_8000000 .
+
+obo:OBI_0000066 a owl:Class ;
+    rdfs:subClassOf obo:OBI_0000011 .
+
+obo:IAO_0000038 rdfs:subClassOf obo:IAO_0000309 .
+
+obo:IAO_0000030 a owl:Class ;
+    rdfs:subClassOf obo:BFO_0000031 .
+
+obo:OBI_0000011 rdfs:subClassOf obo:BFO_0000015 .
+
+obo:DUO_0000017 a owl:Class ;
+    rdfs:label "data use modifier"@en ;
+    oboInOwl:id "DUO:0000017"^^xsd:string ;
+    rdfs:subClassOf obo:IAO_0000027 .
+
+oboInOwl:ObsoleteClass rdfs:subClassOf owl:Thing .
+
+obo:IAO_0000300 rdfs:subClassOf obo:IAO_0000030 .
+
+obo:IAO_0000314 rdfs:subClassOf obo:IAO_0000030 .
+
