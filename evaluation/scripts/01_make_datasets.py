@@ -18,13 +18,19 @@ Tasks (each writes data/<task>/altered/, data/<task>/manifest/<ontology>.md and 
 * domainrange  held-out rdfs:domain (file <id>_domain.ttl) and rdfs:range (file <id>_range.ttl) of sampled own
                properties; the gold IRIs are recorded, and whether they are among the first 80 classes
                OntoReview's prompt lists.
+* generality   a stratified sample of class definitions (at most 15 per ontology of INTEROP), as OntoReview's
+               CDI loader reads them, in a blind annotation sheet (annotation.csv: item id and definition only)
+               for rating on the five specificity levels; the key (ontology, group, class) is in sample.json.
+               Ratings already entered are kept when the sheet is rebuilt.
+* cdi_si       the INTEROP ontologies with their group and own scientific domain (ontologies.json), for
+               scripts/07_cdi_si.py.
 * samedomainrange  consistency subset of domainrange: at most 10 held-out domains and 10 ranges per ontology,
                sampled from the domainrange items, on the same altered files (copied). Each is asked several
                times by scripts/04_consistency.py to check that the suggestion is the same in every run.
 
 Deterministic: random.Random(f"{SEED}:{task}:{ontology}").
 
-    uv run --project ~/Documents/ontology-docs --extra all python scripts/01_make_datasets.py [iri|definition|domainrange|samedomainrange]
+    uv run --project ~/Documents/ontology-docs --extra all python scripts/01_make_datasets.py [iri|definition|domainrange|samedomainrange|generality|cdi_si]
 """
 
 from __future__ import annotations
@@ -43,6 +49,7 @@ SEED = 42
 DATA = ROOT / "data"
 N_TYPO, N_DEPRECATED, N_REUSE = 5, 2, 3
 N_DEFINITIONS, N_DOMAIN, N_RANGE = 50, 30, 30
+N_GENERALITY = 15               # generality: definitions per ontology in the human annotation sample
 N_SAME, N_RUNS = 10, 3          # samedomainrange: properties per ontology and side, suggested runs per property
 PROMPT_CLASS_LIMIT = 80
 XSD = "http://www.w3.org/2001/XMLSchema#"
@@ -59,6 +66,17 @@ TASK_ONTOLOGIES = {
     "domainrange": ["dcat", "gufo", "iao", "org", "prov", "saref", "time"],
 }
 RAW = DATA / "raw"
+
+# CDI / SI evaluation: ontology -> (group, own OECD field D). Groups are the known groups of the
+# evaluation: upper-level, cross-domain (documented reuse across scientific fields), domain-specific.
+INTEROP = {
+    "bfo": ("upper", "6.3"), "dul": ("upper", "6.3"), "gufo": ("upper", "6.3"),
+    "prov": ("cross-domain", "1.2"), "sosa": ("cross-domain", "1.2"), "ssn": ("cross-domain", "1.2"),
+    "time": ("cross-domain", "1.2"), "dcat": ("cross-domain", "1.2"), "iao": ("cross-domain", "1.2"),
+    "duo": ("domain-specific", "3.3"), "ogms": ("domain-specific", "3.2"), "mf": ("domain-specific", "5.1"),
+    "obcs": ("domain-specific", "1.1"), "saref": ("domain-specific", "2.2"),
+}
+TASK_ONTOLOGIES["generality"] = TASK_ONTOLOGIES["cdi_si"] = sorted(INTEROP)
 
 
 def originals(task: str) -> list[Path]:
@@ -389,6 +407,118 @@ def make_samedomainrange(dr: dict) -> dict:
     return gt
 
 
+ANNOTATORS = ("annotator_1", "annotator_2", "annotator_3")
+
+
+def make_generality() -> None:
+    """Blind annotation sheet + key. Item ids are stable (hash of the class IRI), so ratings survive rebuilds."""
+    import csv
+    import hashlib
+    from ontoreview.quality_checks.cdi import core
+
+    from common import cdi_namespace
+    folder = DATA / "generality"
+    old = {}
+    sheet = folder / "annotation.csv"
+    if sheet.is_file():
+        with sheet.open() as f:
+            old = {r["item"]: r for r in csv.DictReader(f)}
+    items, sections = [], []
+    for src in originals("generality"):
+        oid = src.stem
+        o = core.load_ontology(src, cdi_namespace(src))
+        defs = sorted(o.definitions.items())
+        rng = random.Random(f"{SEED}:generality:{oid}")
+        picked = sorted(rng.sample(defs, min(N_GENERALITY, len(defs))))
+        rows = []
+        for iri, text in picked:
+            it = {"item": hashlib.sha256(iri.encode()).hexdigest()[:10], "ontology": oid, "group": INTEROP[oid][0],
+                  "iri": iri, "label": o.terms[iri].label, "definition": text.strip()}
+            items.append(it)
+            rows.append([it["item"], iri, it["label"], it["definition"]])
+        sections.append((f"{oid} ({INTEROP[oid][0]}): {len(picked)} of {len(defs)} defined classes",
+                         ["item", "class", "label", "definition"], rows))
+    order = sorted(items, key=lambda i: random.Random(f"{SEED}:order:{i['item']}").random())   # blind, mixed
+    folder.mkdir(parents=True, exist_ok=True)
+    with sheet.open("w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["item", "definition", *ANNOTATORS])
+        for it in order:
+            prev = old.get(it["item"], {})
+            w.writerow([it["item"], it["definition"], *(prev.get(a, "") for a in ANNOTATORS)])
+    save_json({"seed": SEED, "levels": list(core.SPECIFICITY_LEVELS), "items": items}, folder / "sample.json")
+    levels = "\n".join(f"{k}. {lv}" for k, lv in enumerate(core.SPECIFICITY_LEVELS, 1))
+    write_md(folder / "manifest.md", "Generality annotation sample",
+             f"At most {N_GENERALITY} definitions per ontology (seed {SEED}), the text OntoReview's generality "
+             f"score reads. Annotators rate each row of `annotation.csv` independently, without seeing the "
+             f"ontology, with the level (1–5) that best describes the definition:\n\n{levels}\n\n"
+             f"Enter the number in your column ({', '.join(ANNOTATORS)}); leave unused columns empty.", sections)
+
+
+EXPERTS = ("expert_1", "expert_2", "expert_3")
+# shown to experts when the ontology header has no title or description
+SHEET_TEXT = {
+    "duo": ("Data Use Ontology (DUO)", "Terms that describe the permitted uses of and restrictions on datasets (GA4GH)."),
+    "prov": ("W3C PROVenance Interchange Ontology (PROV-O)", "Classes and properties to represent and interchange "
+             "provenance information: entities, activities and agents."),
+    "time": ("OWL-Time", "An ontology of temporal concepts for describing the temporal properties of resources."),
+}
+
+
+def keep_csv(path: Path, key: str, head: list[str], rows: list[dict], keep: tuple[str, ...]) -> None:
+    """Write a sheet people fill in; values already entered in the ``keep`` columns survive a rebuild."""
+    import csv
+    old = {}
+    if path.is_file():
+        with path.open() as f:
+            old = {r[key]: r for r in csv.DictReader(f)}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="") as f:
+        w = csv.DictWriter(f, head)
+        w.writeheader()
+        for r in rows:
+            prev = old.get(r[key], {})
+            w.writerow(r | {c: prev.get(c, "") for c in keep})
+
+
+def make_cdi_si() -> None:
+    from ontoreview.quality_checks.cdi.core import read_ontology_header
+    from ontoreview.quality_checks.cdi.si import fos_label
+    rows = {}
+    for src in originals("cdi_si"):
+        group, home = INTEROP[src.stem]
+        h = read_ontology_header(src)
+        title, desc = (h.get("title") or "").strip(), " ".join((h.get("description") or "").split())[:300]
+        fb_title, fb_desc = SHEET_TEXT.get(src.stem, (src.stem, ""))
+        rows[src.stem] = {"file": src.name, "group": group, "home_domain": home,
+                          "title": title or fb_title, "description": desc or fb_desc}
+    save_json({"ontologies": rows}, DATA / "cdi_si" / "ontologies.json")
+    # blind expert ranking: no group, no score, mixed order
+    order = sorted(rows, key=lambda k: random.Random(f"{SEED}:rank:{k}").random())
+    keep_csv(DATA / "cdi_si" / "expert_ranking.csv", "ontology", ["ontology", "title", "description", *EXPERTS],
+             [{"ontology": k, "title": rows[k]["title"], "description": rows[k]["description"]} for k in order], EXPERTS)
+    # observed adoption, filled in by hand
+    keep_csv(DATA / "cdi_si" / "reuse.csv", "ontology",
+             ["ontology", "title", "reused_by_lov", "reused_by_ols", "source_note"],
+             [{"ontology": k, "title": rows[k]["title"]} for k in sorted(rows)],
+             ("reused_by_lov", "reused_by_ols", "source_note"))
+    write_md(DATA / "cdi_si" / "manifest.md", "CDI / SI ontologies",
+             "Known groups and each ontology's own scientific domain D (OECD field), set in `INTEROP` in "
+             "`scripts/01_make_datasets.py`. Upper-level: foundational ontologies. Cross-domain: documented "
+             "reuse across scientific fields. Domain-specific: built for one field.\n\n"
+             "Sheets to fill in (entries are kept when the datasets are rebuilt):\n\n"
+             "- `expert_ranking.csv`: each expert ranks all ontologies in their column, 1 = most usable outside "
+             "its own field, without seeing the groups or any score. Every rank 1–N once.\n"
+             "- `reuse.csv`: observed adoption, e.g. the number of vocabularies that reuse it in LOV "
+             "(`reused_by_lov`) and the number of OLS ontologies that import or reuse it (`reused_by_ols`), with "
+             "where and when it was counted (`source_note`).\n"
+             "- `si_domain_review.csv` (written by `scripts/07_cdi_si.py`): for each domain SI counts, an expert "
+             "answers `yes` or `no` in `verdict`: do the listed correspondences really link the ontology to that "
+             "field?",
+             [("Ontologies", ["ontology", "group", "own domain D"],
+               [[k, v["group"], fos_label(v["home_domain"])] for k, v in rows.items()])])
+
+
 def drop_bnode(g: Graph, b: BNode) -> None:
     """Remove a blank node's description and, recursively, the blank nodes it uses (lists, restrictions)."""
     for p, o in list(g.predicate_objects(b)):
@@ -501,12 +631,33 @@ def write_summary() -> None:
                 "processes and checks that the prompt and the suggested classes are the same in every run.", ""]
         out += _table(["ontology", "domains asked", "ranges asked", "gold not shown"], rows)
 
+    gen_p = DATA / "generality" / "sample.json"
+    if gen_p.is_file():
+        import csv
+        items = json.loads(gen_p.read_text())["items"]
+        with (DATA / "generality" / "annotation.csv").open() as f:
+            rated = Counter(a for r in csv.DictReader(f) for a in ANNOTATORS if (r.get(a) or "").strip())
+        by = Counter((i["group"], i["ontology"]) for i in items)
+        rows = [[o, g, n] for (g, o), n in sorted(by.items())] + [["**total**", "", f"**{len(items)}**"]]
+        out += ["## Generality annotation sample", "",
+                f"At most {N_GENERALITY} class definitions per ontology, rated blind on OntoReview's five "
+                "specificity levels in `data/generality/annotation.csv`. Ratings so far: "
+                + (", ".join(f"{a} {rated[a]}" for a in ANNOTATORS if rated[a]) or "none") + ".", ""]
+        out += _table(["ontology", "group", "definitions"], rows)
+    cdi_p = DATA / "cdi_si" / "ontologies.json"
+    if cdi_p.is_file():
+        from ontoreview.quality_checks.cdi.si import fos_label
+        rows = [[k, v["group"], fos_label(v["home_domain"])] for k, v in json.loads(cdi_p.read_text())["ontologies"].items()]
+        out += ["## CDI / SI known groups", "", "Scored by `scripts/07_cdi_si.py`; groups and own domains are set in "
+                "`INTEROP` in `scripts/01_make_datasets.py`.", ""]
+        out += _table(["ontology", "group", "own domain D"], rows)
+
     (DATA / "DATASET_SUMMARY.md").write_text("\n".join(out))
     print(f"wrote {DATA / 'DATASET_SUMMARY.md'}", flush=True)
 
 
 def main(tasks: list[str]) -> None:
-    tasks = tasks or ["iri", "definition", "domainrange", "samedomainrange"]
+    tasks = tasks or ["iri", "definition", "domainrange", "samedomainrange", "generality", "cdi_si"]
     if "iri" in tasks:
         validator = OfflineValidator()
         from ontoreview.quality_checks.iri import bundled_db
@@ -540,6 +691,12 @@ def main(tasks: list[str]) -> None:
         print("samedomainrange … from data/domainrange/", flush=True)
         save_json({"seed": SEED, "runs": N_RUNS, "ontologies": make_samedomainrange(json.loads(p.read_text())["ontologies"])},
                   DATA / "samedomainrange" / "ground_truth.json")
+    if "generality" in tasks:
+        print("generality …", flush=True)
+        make_generality()
+    if "cdi_si" in tasks:
+        print("cdi_si …", flush=True)
+        make_cdi_si()
     write_summary()
 
 

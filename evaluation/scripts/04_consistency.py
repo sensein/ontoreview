@@ -3,7 +3,7 @@
 Each property of data/samedomainrange/ (a sample of the domain/range dataset, built by 01_make_datasets.py)
 is asked R times (default 3). Every run is a separate Python process
 with a different PYTHONHASHSEED, so it checks both sources of variation: the prompt OntoReview builds (must be
-byte-identical) and the model's answer to it (temperature 0).
+byte-identical) and the model's answer to it (temperature 0, or the provider default for models without one).
 
 Two parts
   prompts      no model needed: the prompt is captured R times and compared (sha-256). Always run.
@@ -31,12 +31,13 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 from itertools import combinations
 from pathlib import Path
 
-from common import RESULTS, ROOT, VERSION
+from common import RESULTS, ROOT, VERSION, save_json
 
 sys.path.insert(0, str(Path(__file__).parent))
 repair = __import__("03_repair")
@@ -121,12 +122,14 @@ def jaccard(a: list, b: list) -> float:
     return len(a & b) / len(a | b) if a | b else 1.0
 
 
-def stats(runs: list[dict[str, dict]]) -> dict:
+def stats(runs: list[dict[str, dict]], expected: list[str] | None = None) -> dict:
     """runs: one {iri: record} per run. Only properties present and answered in every run are compared."""
-    common_ = set.intersection(*(set(r) for r in runs)) if runs else set()
+    targets = set(expected) if expected is not None else set().union(*(set(r) for r in runs))
+    common_ = targets.intersection(*(set(r) for r in runs)) if runs else set()
     ok = [i for i in common_ if all(r[i]["answered"] for r in runs)]
-    out = {"n": len(common_), "answered_all": len(ok)}
-    if not ok:
+    complete = sum(bool(targets) and targets <= set(r) for r in runs)
+    out = {"n": len(targets), "answered_all": len(ok), "complete_runs": complete}
+    if not ok or len(runs) < 2 or complete < 2:
         return out
     recs = [[r[i] for r in runs] for i in ok]
     out["same_prompt"] = sum(len({x.get("prompt_sha256") for x in rs}) == 1 for rs in recs)
@@ -146,24 +149,34 @@ def summarize() -> str:
     lines = ["# Consistency of domain/range suggestions", "", f"OntoReview {VERSION}.", "",
              "Each property is asked in separate runs (one process per run, different PYTHONHASHSEED). Counts are "
              "over properties answered in every run. *Same top-3* compares the ranked list; *Jaccard@3* ignores "
-             "order. For the prompts-only row, only *same prompt* applies.", "",
-             "| model | ontology | side | runs | properties | answered in all runs | same prompt | same top-1 "
+             "order. At least two completed runs are required. Run completion counts include failed answers; "
+             "agreement only uses properties answered in every requested run. For the prompts-only row, only "
+             "*same prompt* applies.", "",
+             "| model | ontology | side | runs | completion | properties | answered in all runs | same prompt | same top-1 "
              "| same top-3 | Jaccard@3 | hit@1 stable |",
-             "|---|---|---|---|---|---|---|---|---|---|---|"]
+             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     models = sorted((p.name for p in OUT.iterdir() if p.is_dir()), key=lambda n: (n != PROMPTS, n)) \
         if OUT.is_dir() else []
     for m in models:
-        rundirs = sorted(d for d in (OUT / m).iterdir() if d.is_dir() and d.name.startswith("run"))
+        plan_path = OUT / m / "plan.json"
+        plan = json.loads(plan_path.read_text()) if plan_path.is_file() else None
+        rundirs = ([OUT / m / f"run{k}" for k in range(plan["runs"])] if plan else
+                   sorted(d for d in (OUT / m).iterdir() if d.is_dir() and re.fullmatch(r"run\d+", d.name)))
         if not rundirs:
             continue
-        files = sorted({f.name for d in rundirs for f in d.glob("*.jsonl")})
+        if plan is None:
+            lines[4:4] = [f"**{m}:** requested run count unavailable for legacy results; completion below refers "
+                          "only to observed run folders.", ""]
+        files = sorted(plan["files"] if plan else {f.name for d in rundirs for f in d.glob("*.jsonl")})
         totals = {}
         for fn in files:
             oid, which = fn[:-6].rsplit("_", 1)
             runs = [{r["iri"]: r for r in repair.read(d / fn)} for d in rundirs]
-            st = stats(runs)
+            st = stats(runs, plan["files"][fn] if plan else None)
             for k, v in st.items():
-                if k != "jaccard":
+                if k == "complete_runs":
+                    totals[k] = min(totals.get(k, v), v)
+                elif k != "jaccard":
                     totals[k] = totals.get(k, 0) + v
             totals["_jac"] = totals.get("_jac", 0) + st.get("jaccard", 0) * st["answered_all"]
             lines.append(row(m, oid, which, len(rundirs), st))
@@ -176,9 +189,16 @@ def summarize() -> str:
 def row(m, oid, which, nruns, st) -> str:
     a = st["answered_all"]
     model_free = PROMPTS in m
-    cell = (lambda k: "–") if model_free else (lambda k: pct(st.get(k, 0), a))
-    jac = "–" if model_free or not a else f"{st['jaccard']:.2f}"
-    return (f"| {m} | {oid} | {which} | {nruns} | {st['n']} | {pct(a, st['n'])} | {pct(st.get('same_prompt', 0), a)} "
+    comparable = nruns >= 2 and st["complete_runs"] >= 2
+    def cell(k):
+        return pct(st[k], a) if comparable and k in st else "–"
+    prompt = cell("same_prompt")
+    if model_free:
+        def cell(k):
+            return "–"
+    jac = "–" if model_free or not a or not comparable else f"{st['jaccard']:.2f}"
+    completion = f"{st['complete_runs']}/{nruns} " + ("complete" if st["complete_runs"] == nruns else "INCOMPLETE")
+    return (f"| {m} | {oid} | {which} | {nruns} | {completion} | {st['n']} | {pct(a, st['n'])} | {prompt} "
             f"| {cell('same_top1')} | {cell('same_top3')} | {jac} | {cell('hit1_stable')} |")
 
 
@@ -197,6 +217,8 @@ def main() -> None:
     args = ap.parse_args()
     if args.worker:
         return worker(args)
+    if args.runs < 2:
+        ap.error("--runs must be at least 2 for a consistency comparison")
     if not args.summary_only:
         cfg = json.loads((ROOT / "models.json").read_text())["models"]
         unknown = sorted(set(args.models or []) - {m["name"] for m in cfg})
@@ -205,6 +227,9 @@ def main() -> None:
         names = [PROMPTS] + ([] if args.prompts_only else [m["name"] for m in cfg if (
             m["name"] in args.models if args.models else m.get("enabled", True))])
         for name in names:
+            save_json({"runs": args.runs, "files": {
+                f"{oid}_{which}.jsonl": [it["iri"] for it in its]
+                for oid, which, _, its in items(args.ontologies, args.limit)}}, OUT / name / "plan.json")
             print(f"== {name}", flush=True)
             for k in range(args.runs):
                 try:

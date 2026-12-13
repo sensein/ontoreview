@@ -110,5 +110,200 @@ def named_objects(g: Graph, iri: str, pred: URIRef) -> list[str]:
 
 
 def save_json(obj, path: Path) -> None:
+    import tempfile
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False, default=str))
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False, encoding="utf-8") as f:
+            tmp = Path(f.name)
+            json.dump(obj, f, indent=2, ensure_ascii=False, default=str)
+        tmp.replace(path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
+def review_sheet(path: Path, keys: tuple[str, ...], fields: list[str], rows: list[dict]) -> list[dict]:
+    """Keep verdicts only for unchanged evidence; archive changed and retired rows in the same sheet.
+
+    Returns current rows only. Historical verdicts remain visible but never enter current metrics.
+    """
+    import csv
+    import tempfile
+    old = []
+    if path.is_file():
+        with path.open(newline="") as f:
+            old = list(csv.DictReader(f))
+    def key(r):
+        return tuple(str(r[k]) for k in keys)
+    active = {key(r): r for r in old if r.get("status", "current") in ("current", "needs_review")}
+    history = [r for r in old if r.get("status", "current") not in ("current", "needs_review")]
+    current = []
+    for row in rows:
+        r = {c: str(row.get(c, "")) for c in fields}
+        prev = active.pop(key(r), None)
+        unchanged = prev is not None and all(r[c] == prev.get(c, "") for c in fields if c != "verdict")
+        if unchanged:
+            r["verdict"] = prev.get("verdict", "")
+            r["status"] = "current" if r["verdict"].strip() else prev.get("status", "current")
+        else:
+            r["verdict"] = ""
+            r["status"] = "needs_review" if prev else "current"
+            if prev:
+                history.append(prev | {"status": "superseded"})
+        current.append(r)
+    history.extend(r | {"status": "retired"} for r in active.values())
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", newline="", dir=path.parent, delete=False) as f:
+            tmp = Path(f.name)
+            w = csv.DictWriter(f, [*fields, "status"], extrasaction="ignore")
+            w.writeheader()
+            w.writerows(current + history)
+        tmp.replace(path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+    return current
+
+
+# ------------------------------------------------------------------------------------------------ CDI / SI helpers
+OBO = "http://purl.obolibrary.org/obo/"
+
+
+def cdi_namespace(path: Path) -> str:
+    """O_D's own IRI prefix for OntoReview's CDI loader: <OBO>ID_ for OBO files (named by their ID), else "auto"."""
+    from rdflib import OWL, RDF
+    g = Graph().parse(str(path))
+    heads = [str(s) for s in g.subjects(RDF.type, OWL.Ontology)]
+    if any(h.startswith(OBO) for h in heads):
+        return f"{OBO}{path.stem.upper()}_"
+    return "auto"
+
+
+class CachedNLI:
+    """OntoReview's zero-shot NLI backend with a disk cache: the same (model, hypothesis, labels, text) is
+    scored once, so reruns and parameter sweeps cost nothing. Same interface as ZeroShotNLIBackend."""
+
+    PATH = RESULTS / "nli_cache.json"
+
+    def __init__(self, inner):
+        self.inner, self.pipe, self.batch_size = inner, inner.pipe, inner.batch_size
+        name = getattr(inner.pipe.model, "name_or_path", "model")
+        self.key = json.dumps([name, inner.template, list(inner.levels)])
+        self.cache = json.loads(self.PATH.read_text()) if self.PATH.is_file() else {}
+
+    @classmethod
+    def load(cls, model: str | None = None, levels=None, template: str | None = None, share=None):
+        from ontoreview.quality_checks.cdi import core
+        if share is not None:                     # reuse a loaded pipeline with other labels/hypothesis
+            inner = core.ZeroShotNLIBackend.__new__(core.ZeroShotNLIBackend)
+            inner.pipe, inner.batch_size = share.pipe, share.batch_size
+            inner.levels, inner.template = list(levels), template
+        else:
+            inner = core.ZeroShotNLIBackend(model or core.DEFAULT_NLI_MODEL)
+        return cls(inner)
+
+    @property
+    def levels(self):
+        return self.inner.levels
+
+    def predict_proba(self, texts):
+        bucket = self._sync()
+        todo = sorted({t for t in texts if t not in bucket})
+        if todo:
+            for i in range(0, len(todo), 64):
+                chunk = todo[i:i + 64]
+                updates = dict(zip(chunk, self.inner.predict_proba(chunk), strict=True))
+                bucket = self._sync(updates)
+                print(f"    scored {min(i + 64, len(todo))}/{len(todo)} texts", flush=True)
+        return [bucket[t] for t in texts]
+
+    def _sync(self, updates=None):
+        """Merge only newly scored texts under a lock, preserving other instances' buckets."""
+        import fcntl
+        self.PATH.parent.mkdir(parents=True, exist_ok=True)
+        with self.PATH.with_suffix(".lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            self.cache = json.loads(self.PATH.read_text()) if self.PATH.is_file() else {}
+            bucket = self.cache.setdefault(self.key, {})
+            if updates:
+                bucket.update(updates)
+                save_json(self.cache, self.PATH)
+            return bucket
+
+
+def ranks(xs: list[float]) -> list[float]:
+    order = sorted(range(len(xs)), key=xs.__getitem__)
+    r = [0.0] * len(xs)
+    i = 0
+    while i < len(order):
+        j = i
+        while j + 1 < len(order) and xs[order[j + 1]] == xs[order[i]]:
+            j += 1
+        for k in range(i, j + 1):
+            r[order[k]] = (i + j) / 2 + 1
+        i = j + 1
+    return r
+
+
+def pearson(x: list[float], y: list[float]) -> float:
+    n = len(x)
+    if n < 3:
+        return float("nan")
+    mx, my = sum(x) / n, sum(y) / n
+    sxy = sum((a - mx) * (b - my) for a, b in zip(x, y))
+    sx = sum((a - mx) ** 2 for a in x) ** 0.5
+    sy = sum((b - my) ** 2 for b in y) ** 0.5
+    return sxy / (sx * sy) if sx and sy else float("nan")
+
+
+def spearman(x: list[float], y: list[float]) -> float:
+    return pearson(ranks(x), ranks(y))
+
+
+def kendall_tau_b(x: list[float], y: list[float]) -> float:
+    conc = disc = tx = ty = 0
+    for i in range(len(x)):
+        for j in range(i + 1, len(x)):
+            dx, dy = x[i] - x[j], y[i] - y[j]
+            if dx == 0 and dy == 0:
+                continue
+            if dx == 0:
+                tx += 1
+            elif dy == 0:
+                ty += 1
+            elif dx * dy > 0:
+                conc += 1
+            else:
+                disc += 1
+    den = ((conc + disc + tx) * (conc + disc + ty)) ** 0.5
+    return (conc - disc) / den if den else float("nan")
+
+
+def auc(pos: list[float], neg: list[float]) -> float:
+    """P(a random positive scores higher than a random negative), ties count half (= Mann–Whitney U / n1 n2)."""
+    if not pos or not neg:
+        return float("nan")
+    s = sum(1.0 if p > q else 0.5 if p == q else 0.0 for p in pos for q in neg)
+    return s / (len(pos) * len(neg))
+
+
+def bootstrap_ci(x: list[float], y: list[float], stat, n: int = 1000, seed: int = 42) -> tuple[float, float]:
+    """95% percentile bootstrap interval of stat(x, y) over resampled pairs."""
+    import random
+    rng = random.Random(seed)
+    idx = list(range(len(x)))
+    vals = []
+    for _ in range(n):
+        s = [rng.choice(idx) for _ in idx]
+        v = stat([x[i] for i in s], [y[i] for i in s])
+        if v == v:
+            vals.append(v)
+    vals.sort()
+    return (vals[int(0.025 * len(vals))], vals[int(0.975 * len(vals)) - 1]) if vals else (float("nan"),) * 2
+
+
+def fmt(v, d: int = 3) -> str:
+    return "–" if v is None or v != v else f"{v:.{d}f}"

@@ -168,15 +168,18 @@ def sim_of(r: dict) -> float | None:
 
 # ------------------------------------------------------------------------------------------------ runs
 def done_ids(path: Path) -> set[str]:
-    if not path.is_file():
-        return set()
-    return {json.loads(line)["iri"] for line in path.read_text().splitlines() if line.strip()}
+    return {r["iri"] for r in read(path)}
 
 
 def append(path: Path, rec: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a") as f:
-        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    read(path)  # recover an interrupted trailing write before appending
+    with path.open("a+b") as f:
+        if f.tell():
+            f.seek(-1, 2)
+            if f.read(1) != b"\n":
+                f.write(b"\n")
+        f.write((json.dumps(rec, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
 def session_for(path: Path, hide_definition: bool = False):
@@ -279,7 +282,40 @@ def run_ranking_baseline(only: list[str] | None, hide_definition: bool) -> None:
 
 # ------------------------------------------------------------------------------------------------ summary
 def read(path: Path) -> list[dict]:
-    return [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.is_file() else []
+    """Recover only an unterminated, malformed final record; other corruption remains an error."""
+    import tempfile
+    import warnings
+    if not path.is_file():
+        return []
+    lines = path.read_bytes().splitlines(keepends=True)
+    rows, offset = [], 0
+    for i, line in enumerate(lines):
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                if i != len(lines) - 1 or line.endswith(b"\n"):
+                    raise
+                with tempfile.NamedTemporaryFile(dir=path.parent, prefix=path.name + ".incomplete-",
+                                                 suffix=".bak", delete=False) as backup:
+                    backup.write(line)
+                with path.open("r+b") as f:
+                    f.truncate(offset)
+                warnings.warn(f"Recovered incomplete final record in {path}; saved fragment to {backup.name}",
+                              RuntimeWarning, stacklevel=2)
+                break
+        offset += len(line)
+    return rows
+
+
+def similarity_bands() -> list[tuple[str, float, float]]:
+    """Disjoint bins for any cosine threshold, retaining standard cutoffs below it."""
+    if not -1 <= SIM_THRESHOLD <= 1:
+        raise ValueError("similarity threshold must be between -1 and 1")
+    bounds = [SIM_THRESHOLD, *(b for b in SIM_BANDS if b < SIM_THRESHOLD)]
+    return ([(f"≥ {SIM_THRESHOLD:.2f}", SIM_THRESHOLD, float("inf"))]
+            + [(f"{lo:.2f}–{hi:.2f}", lo, hi) for hi, lo in zip(bounds, bounds[1:])]
+            + [(f"< {bounds[-1]:.2f}", -float("inf"), bounds[-1])])
 
 
 def mean(xs) -> float:
@@ -293,7 +329,7 @@ def summarize() -> str:
     if SIM is not None:
         SIM.prepare([(r["gold"], r["text"]) for m in models for f in (OUT / m / "definition").glob("*.jsonl")
                      for r in read(f) if r.get("answered")])
-    hi, lo = SIM_BANDS
+    bands = similarity_bands()
     thr = f"{SIM_THRESHOLD:.2f}"
     note = (f"Semantic similarity: cosine of `{SIM.model_name}` embeddings between the generated and the gold "
             f"definition (1 = same meaning). **≥ {thr}** is the share of answered terms at or above the threshold; "
@@ -301,8 +337,8 @@ def summarize() -> str:
             f"Semantic similarity unavailable ({SIM.error if SIM else 'disabled'}); run with OntoReview's `cdi` extra.")
     lines += ["## Definitions", "", note, "",
               f"| model | ontology | n | answered | genus–differentia form | gold parent in head | similarity (mean) | "
-              f"≥ {thr} | {hi:.2f}–{thr} | {lo:.2f}–{hi:.2f} | < {lo:.2f} | ROUGE-L | token F1 | s/term |",
-              "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+              + " | ".join(label for label, _, _ in bands) + " | ROUGE-L | token F1 | s/term |",
+              "|" + "---|" * (10 + len(bands))]
     for m in models:
         rows_all = []
         for f in sorted((OUT / m / "definition").glob("*.jsonl")):
@@ -336,15 +372,13 @@ def _pct(xs) -> str:
 def _def_row(m, oid, rows) -> str:
     ok = [r for r in rows if r.get("answered")]
     sims = [x for x in (sim_of(r) for r in ok) if x is not None]
-    hi, lo = SIM_BANDS
-
     def band(a, b):
         return _pct([a <= x < b for x in sims]) if sims else "—"
+    distribution = " | ".join(band(a, b) for _, a, b in similarity_bands())
     return (f"| {m} | {oid} | {len(rows)} | {_pct([r.get('answered') for r in rows])} | "
             f"{_pct([bool(FORM.match(r['text'])) for r in ok])} | "
             f"{_pct([genus_in_head(r['text'], r['parents']) for r in ok])} | "
-            f"{(f'{mean(sims):.2f}' if sims else '—')} | {band(SIM_THRESHOLD, 9)} | {band(hi, SIM_THRESHOLD)} | "
-            f"{band(lo, hi)} | {band(-9, lo)} | "
+            f"{(f'{mean(sims):.2f}' if sims else '—')} | {distribution} | "
             f"{mean(rouge_l(r['text'], r['gold']) for r in ok):.2f} | {mean(token_f1(r['text'], r['gold']) for r in ok):.2f} | "
             f"{mean(r['seconds'] for r in rows):.1f} |")
 
@@ -408,6 +442,8 @@ def main() -> None:
                     help=f"similarity counted as a match (default {SIM_THRESHOLD})")
     ap.add_argument("--no-similarity", action="store_true", help="skip semantic similarity")
     args = ap.parse_args()
+    if not -1 <= args.sim_threshold <= 1:
+        ap.error("--sim-threshold must be between -1 and 1")
     SIM_THRESHOLD = args.sim_threshold
     SIM = None if args.no_similarity else Similarity(args.sim_model)
     if not args.summary_only:
