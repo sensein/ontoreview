@@ -10,6 +10,14 @@ import os
 
 os.environ.setdefault("DO_NOT_TRACK", "1")      # no OntoReview usage telemetry from evaluation runs
 
+import ontoreview  # noqa: E402
+
+MIN_VERSION = (1, 0, 12)          # stable prompts and ranked domain/range candidates
+VERSION = ontoreview.__version__
+if tuple(int(x) for x in VERSION.split(".")[:3]) < MIN_VERSION:
+    raise SystemExit(f"OntoReview {VERSION} is too old for this evaluation; install 1.0.12 or later "
+                     f"(pip install --upgrade 'ontoreview[all]').")
+
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -26,7 +34,11 @@ RDFS_COMMENT = URIRef("http://www.w3.org/2000/01/rdf-schema#comment")
 RDFS_SUBCLASS = URIRef("http://www.w3.org/2000/01/rdf-schema#subClassOf")
 RDFS_DOMAIN = URIRef("http://www.w3.org/2000/01/rdf-schema#domain")
 RDFS_RANGE = URIRef("http://www.w3.org/2000/01/rdf-schema#range")
-DEF_PROPS = (SKOS_DEF, IAO_DEF, RDFS_COMMENT)   # the order OntoReview reads definitions in
+PROV_DEF = URIRef("http://www.w3.org/ns/prov#definition")
+PROV_EDITORS_DEF = URIRef("http://www.w3.org/ns/prov#editorsDefinition")
+# definition properties, most specific first: the first one present gives the gold text, and all of them are
+# removed for a held-out class (PROV-O uses its own prov:definition / prov:editorsDefinition)
+DEF_PROPS = (SKOS_DEF, IAO_DEF, PROV_DEF, PROV_EDITORS_DEF, RDFS_COMMENT)
 
 
 @dataclass
@@ -44,6 +56,12 @@ def load(path: Path, **overrides) -> Loaded:
     cfg = resolve_config(str(path), None, **overrides)
     lo = or_load(cfg)
     return Loaded(path, lo, extract(lo, cfg), cfg)
+
+
+def prompt_classes(onto, term, which: str) -> list[str]:
+    """The classes OntoReview's domain/range prompt lists for ``term``, in order (its own ranking and limit)."""
+    from ontoreview.fixes.ai import MAX_LISTED, ranked_classes
+    return [c.iri for c in ranked_classes(onto, term, which)][:MAX_LISTED]
 
 
 def iri_references(L: Loaded) -> tuple[dict[str, set[str]], list[str]]:

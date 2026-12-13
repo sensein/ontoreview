@@ -23,7 +23,7 @@ import json
 import time
 from collections import Counter, defaultdict
 
-from common import EVAL_DB, RESULTS, ROOT, OfflineValidator, iri_references, load, save_json
+from common import EVAL_DB, RESULTS, ROOT, VERSION, OfflineValidator, iri_references, load, save_json
 
 DATA = ROOT / "data" / "iri"
 TYPES = ["typo", "class_as_property", "property_as_class", "deprecated"]
@@ -105,7 +105,7 @@ def summarize(res: dict, mode: str) -> str:
     prec = tp / (tp + fp) if tp + fp else 0
     rec = tp / (tp + fn) if tp + fn else 0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0
-    lines = [f"# IRI validation and missed reuse ({mode})", "",
+    lines = [f"# IRI validation and missed reuse ({mode})", "", f"OntoReview {VERSION}.", "",
              "## External-reference defects", "",
              "| defect | expected status | detected (expected status) | flagged (not valid) |", "|---|---|---|---|"]
     expected = {"typo": "unverified", "class_as_property": "type_not_declared",

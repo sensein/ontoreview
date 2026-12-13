@@ -18,10 +18,13 @@ Tasks (each writes data/<task>/altered/, data/<task>/manifest/<ontology>.md and 
 * domainrange  held-out rdfs:domain (file <id>_domain.ttl) and rdfs:range (file <id>_range.ttl) of sampled own
                properties; the gold IRIs are recorded, and whether they are among the first 80 classes
                OntoReview's prompt lists.
+* samedomainrange  consistency subset of domainrange: at most 10 held-out domains and 10 ranges per ontology,
+               sampled from the domainrange items, on the same altered files (copied). Each is asked several
+               times by scripts/04_consistency.py to check that the suggestion is the same in every run.
 
 Deterministic: random.Random(f"{SEED}:{task}:{ontology}").
 
-    uv run --project ~/Documents/ontology-docs --extra all python scripts/01_make_datasets.py [iri|definition|domainrange]
+    uv run --project ~/Documents/ontology-docs --extra all python scripts/01_make_datasets.py [iri|definition|domainrange|samedomainrange]
 """
 
 from __future__ import annotations
@@ -31,15 +34,16 @@ import sqlite3
 import sys
 from pathlib import Path
 
-from rdflib import OWL, RDF, RDFS, Graph, Literal, URIRef
+from rdflib import OWL, RDF, RDFS, BNode, Graph, Literal, URIRef
 
 from common import (DEF_PROPS, RDFS_DOMAIN, RDFS_RANGE, RDFS_SUBCLASS, ROOT, OfflineValidator, gold_definition,
-                    iri_references, load, named_objects, save_json)
+                    VERSION, iri_references, load, named_objects, prompt_classes, save_json)
 
 SEED = 42
 DATA = ROOT / "data"
 N_TYPO, N_DEPRECATED, N_REUSE = 5, 2, 3
 N_DEFINITIONS, N_DOMAIN, N_RANGE = 50, 30, 30
+N_SAME, N_RUNS = 10, 3          # samedomainrange: properties per ontology and side, suggested runs per property
 PROMPT_CLASS_LIMIT = 80
 XSD = "http://www.w3.org/2001/XMLSchema#"
 XSD_CHOICES = {f"{XSD}{x}" for x in ("string", "boolean", "integer", "decimal", "double", "dateTime", "date", "anyURI")}
@@ -48,7 +52,7 @@ PROP_TYPES = {str(OWL.ObjectProperty), str(OWL.DatatypeProperty), str(RDF.Proper
 OBO = "http://purl.obolibrary.org/obo/"
 
 
-# which ontologies of data/raw/ each task uses (chosen with the survey, results/survey.md)
+# which ontologies of data/raw/ each task uses (chosen from the statistics in data/ontologies.json)
 TASK_ONTOLOGIES = {
     "iri": ["adms", "dcat", "locn", "org", "saref", "sosa", "ssn", "time", "void"],
     "definition": ["duo", "gufo", "iao", "ogms", "org", "prov", "saref", "time"],
@@ -237,9 +241,12 @@ def make_iri(src: Path, validator: OfflineValidator, registry: sqlite3.Connectio
     head = ["original IRI", "altered IRI / injected", "triples changed / added triple", "expected"]
     write_md(DATA / "iri" / "manifest" / f"{onto_id}.md", f"IRI dataset: {onto_id}",
              f"Original: `data/iri/original/{src.name}` · altered: `data/iri/altered/{onto_id}.ttl` · seed {SEED}. "
-             f"{len(refs)} external references, {len(valid)} valid in the original (offline, bundled registry); "
-             f"only valid references were altered. {len(untouched)} valid references were left unchanged and serve "
-             f"as negatives (expected: still `valid`).",
+             f"{len(refs)} external references, {len(valid)} valid in the original (offline, bundled registry). "
+             f"{len(valid) - len(untouched)} of the valid references were altered (misspelled, used in the wrong "
+             f"role, or re-created locally) and {sum(i['type'] == 'deprecated' for i in items)} deprecated "
+             f"references were added; each defect involves a different reference, so no reference carries more "
+             f"than one. The other {len(untouched)} valid references were left unchanged and serve as negatives "
+             f"(expected: still `valid`).",
              [("Misspelled external IRIs (typo)", head, rows("typo")),
               ("External class used as a property", head, rows("class_as_property")),
               ("External property used as a class", head, rows("property_as_class")),
@@ -280,7 +287,8 @@ def make_definition(src: Path) -> dict:
              f"Original: `data/definition/original/{src.name}` · altered: `data/definition/altered/{onto_id}.ttl` · "
              f"seed {SEED}. {len(picked)} of {len(cands)} own classes with a definition were held out "
              f"(own = {'IRI prefix ' + pre if pre.startswith(OBO) else 'ontology namespace'}). All their definition "
-             f"literals (skos:definition, IAO:0000115, rdfs:comment) were removed.",
+             f"literals (skos:definition, IAO:0000115, prov:definition, prov:editorsDefinition, rdfs:comment) were "
+             f"removed; the gold text is the first of these present, in that order.",
              [("Held-out definitions", ["class", "label", "parents (gold genus)", "gold property", "gold definition",
                                         "literals removed"],
                [[i["iri"], i["label"], "; ".join(p["label"] for p in i["parents"]) or "—", short(i["gold_property"]),
@@ -294,8 +302,7 @@ def make_domainrange(src: Path) -> dict:
     L = load(src)
     g0 = L.loaded.graph
     pre = own_prefix(onto_id, L.onto.namespace)
-    listed_all = [c.iri for c in L.onto.terms.values() if c.kind == "class" and not c.imported]
-    listed = set(listed_all[:PROMPT_CLASS_LIMIT])
+    listed_all = [c.iri for c in L.onto.terms.values() if c.kind == "class" and not c.imported]   # eligible
     own_classes = set(listed_all)
     props = [t for t in L.onto.terms.values() if t.kind in ("object_property", "datatype_property")
              and not t.imported and not t.deprecated and t.iri.startswith(pre)]
@@ -317,35 +324,189 @@ def make_domainrange(src: Path) -> dict:
         items = []
         for p in picked:
             gold = gold_ok(p)
-            removed = named_objects(g, p.iri, pred)
-            for o in removed:
-                g.remove((URIRef(p.iri), pred, URIRef(o)))
-            in_list = any(x in listed or x in XSD_CHOICES for x in gold)
+            # remove every assertion of the held-out predicate, anonymous class expressions included (with
+            # their blank-node structure), so nothing about the answer is left for the prompt
+            removed = []
+            for o in sorted(g.objects(URIRef(p.iri), pred), key=lambda x: (isinstance(x, BNode), str(x))):
+                g.remove((URIRef(p.iri), pred, o))
+                removed.append(str(o) if isinstance(o, URIRef) else "(anonymous class expression)")
+                if isinstance(o, BNode):
+                    drop_bnode(g, o)
             items.append({"iri": p.iri, "label": label_of(g0, p.iri), "kind": p.kind,
-                          "gold": [{"iri": x, "label": label_of(g0, x)} for x in gold],
-                          "removed": removed, "gold_in_prompt_list": in_list})
+                          "gold": [{"iri": x, "label": label_of(g0, x)} for x in gold], "removed": removed})
         out = DATA / "domainrange" / "altered" / f"{onto_id}_{which}.ttl"
         out.parent.mkdir(parents=True, exist_ok=True)
         g.serialize(destination=str(out), format="turtle")
+        # is the gold among the classes OntoReview's prompt lists (its ranking, on the altered ontology)?
+        A = load(out)
+        for it in items:
+            gold = {x["iri"] for x in it["gold"]}
+            it["gold_in_prompt_list"] = bool(gold & XSD_CHOICES) or bool(
+                gold & set(prompt_classes(A.onto, A.onto.terms[it["iri"]], which)))
         result[which] = {"altered": out.name, "candidates": len(cands), "items": items}
         sections.append((f"Held-out {which}s (altered: `data/domainrange/altered/{out.name}`)",
-                         ["property", "label", "kind", f"gold {which}", "triples removed", "gold in prompt list (≤80)"],
+                         ["property", "label", "kind", f"gold {which}", f"{which} assertions removed",
+                          "gold shown in prompt"],
                          [[i["iri"], i["label"], i["kind"].replace("_property", ""),
-                           "; ".join(f"{x['label']} <{x['iri']}>" for x in i["gold"]), len(i["removed"]),
+                           "; ".join(f"{x['label']} <{x['iri']}>" for x in i["gold"]), "; ".join(i["removed"]),
                            "yes" if i["gold_in_prompt_list"] else "**no**"] for i in items]))
     write_md(DATA / "domainrange" / "manifest" / f"{onto_id}.md", f"Domain/range dataset: {onto_id}",
              f"Original: `data/domainrange/original/{src.name}` · seed {SEED}. Domains and ranges are held out in "
-             f"separate files, so the other one stays available as context. The gold value is a named own class "
-             f"(or one of the 8 XSD types for datatype ranges). OntoReview's prompt lists the first "
-             f"{PROMPT_CLASS_LIMIT} of {len(listed_all)} classes; rows marked **no** cannot be answered correctly. "
-             f"Which classes are listed can change between runs when there are more than {PROMPT_CLASS_LIMIT}, so "
-             f"03_repair.py decides this again for every call; this column is only indicative.",
+             f"separate files, so the other one stays available as context. For a held-out property every "
+             f"`rdfs:{{domain,range}}` assertion is removed, anonymous class expressions included. The gold value is "
+             f"the named class (or one of the 8 XSD types for datatype ranges). OntoReview's prompt lists at most "
+             f"{PROMPT_CLASS_LIMIT} of the {len(listed_all)} eligible classes, ranked by relevance to the property "
+             f"(the same in every run). Rows marked **no** have a gold class that is not shown; OntoReview still "
+             f"accepts it if the model names its IRI unprompted, so these items are reported separately.",
              sections)
     return result
 
 
+def make_samedomainrange(dr: dict) -> dict:
+    """A sample of the domain/range items for the consistency check, on copies of the same altered files."""
+    import shutil
+    gt = {}
+    for oid, o in dr.items():
+        result, sections = {"original": o["original"]}, []
+        for which in ("domain", "range"):
+            part = o[which]
+            rng = random.Random(f"{SEED}:same:{which}:{oid}")
+            picked = sorted(rng.sample(part["items"], min(N_SAME, len(part["items"]))), key=lambda i: i["iri"])
+            dst = DATA / "samedomainrange" / "altered" / part["altered"]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(DATA / "domainrange" / "altered" / part["altered"], dst)
+            result[which] = {"altered": part["altered"], "candidates": len(part["items"]), "items": picked}
+            sections.append((f"Properties asked for a {which} (altered: `data/samedomainrange/altered/{dst.name}`)",
+                             ["property", "label", f"gold {which}", "gold shown in prompt"],
+                             [[i["iri"], i["label"], "; ".join(f"{x['label']} <{x['iri']}>" for x in i["gold"]),
+                               "yes" if i["gold_in_prompt_list"] else "**no**"] for i in picked]))
+        write_md(DATA / "samedomainrange" / "manifest" / f"{oid}.md", f"Same-suggestion dataset: {oid}",
+                 f"A sample of at most {N_SAME} domains and {N_SAME} ranges from `data/domainrange/manifest/{oid}.md` "
+                 f"(seed {SEED}), on the same altered files. `scripts/04_consistency.py` asks each property "
+                 f"{N_RUNS} times (default), each run in a new process, and checks that the prompt and the "
+                 f"suggested classes are the same every time.", sections)
+        gt[oid] = result
+    return gt
+
+
+def drop_bnode(g: Graph, b: BNode) -> None:
+    """Remove a blank node's description and, recursively, the blank nodes it uses (lists, restrictions)."""
+    for p, o in list(g.predicate_objects(b)):
+        g.remove((b, p, o))
+        if isinstance(o, BNode) and not any(True for _ in g.subjects(None, o)):
+            drop_bnode(g, o)
+
+
+# ------------------------------------------------------------------------------------------------ summary
+def _table(head: list[str], rows: list[list]) -> list[str]:
+    return ["| " + " | ".join(head) + " |", "|" + "|".join("---" if i == 0 else "---:" for i in range(len(head))) + "|",
+            *("| " + " | ".join(str(c) for c in r) + " |" for r in rows), ""]
+
+
+def write_summary() -> None:
+    """data/DATASET_SUMMARY.md: what each task hides or injects, per ontology, from the ground-truth files."""
+    import json
+    from collections import Counter
+
+    def gt(task):
+        p = DATA / task / "ground_truth.json"
+        return json.loads(p.read_text())["ontologies"] if p.is_file() else None
+
+    out = ["# Dataset summary", "",
+           f"Generated by `scripts/01_make_datasets.py` with OntoReview {VERSION} (seed {SEED}). Every number below is something that was "
+           "**changed or hidden and will be evaluated**; the \"available\" columns show how many existed in the "
+           "original ontology. Each change is listed individually in `data/<task>/manifest/<ontology>.md`.", ""]
+
+    iri = gt("iri")
+    if iri:
+        altered_kinds = [("typo", "misspelled"), ("class_as_property", "class used as property"),
+                         ("property_as_class", "property used as class"), ("missed_reuse", "re-created locally")]
+        rows, tot = [], Counter()
+        for oid, o in iri.items():
+            c = Counter(i["type"] for i in o["items"])
+            n = [c[k] for k, _ in altered_kinds]
+            row = {"ext": o["external_refs"], "valid": o["valid_in_original"], "altered": sum(n),
+                   "neg": len(o["negatives"]), "dep": c["deprecated"]}
+            row["total"] = row["altered"] + row["dep"]
+            assert row["altered"] + row["neg"] == row["valid"], oid      # every valid reference is counted once
+            tot.update({k: c[k] for k, _ in altered_kinds})
+            tot.update(row)
+            rows.append([oid, row["ext"], row["valid"], *n, row["altered"], row["neg"], row["dep"], row["total"]])
+        rows.append(["**total**", tot["ext"], tot["valid"], *(tot[k] for k, _ in altered_kinds), tot["altered"],
+                     tot["neg"], tot["dep"], f"**{tot['total']}**"])
+        out += ["## IRI validation and missed reuse", "",
+                f"Per ontology, at most {N_TYPO} misspelled IRIs, 1 class used as a property, 1 property used as a "
+                f"class, {N_REUSE} terms re-created locally (missed reuse) and {N_DEPRECATED} deprecated terms; fewer "
+                "when an ontology has too few suitable references.", "",
+                "How the columns relate:", "",
+                "- The first four defect types each **alter a different reference that was valid in the original**; "
+                "no reference carries more than one defect. **Valid in original = valid references altered + "
+                "negatives.**",
+                "- **Deprecated terms are references added** to the ontology, not changes to an existing reference, "
+                "so they are not part of \"valid in original\".",
+                "- **Defects injected = valid references altered + deprecated references added.**",
+                "- **Negatives** are the valid references left unchanged; they should still be reported as valid.", ""]
+        out += _table(["ontology", "external refs", "valid in original", *(t for _, t in altered_kinds),
+                       "valid refs altered", "negatives (unchanged)", "deprecated refs added", "defects injected"],
+                      rows)
+
+    defs = gt("definition")
+    if defs:
+        rows = [[oid, o["candidates"], len(o["items"]), sum(not i["parents"] for i in o["items"])]
+                for oid, o in defs.items()]
+        rows.append(["**total**", sum(r[1] for r in rows), f"**{sum(r[2] for r in rows)}**", sum(r[3] for r in rows)])
+        out += ["## Definitions", "",
+                f"Held-out class definitions, at most {N_DEFINITIONS} per ontology (sampled when there are more). "
+                "**Available** = own classes with a definition in the original. Classes without a parent have no gold "
+                "genus, so the genus check skips them.", ""]
+        out += _table(["ontology", "classes with a definition (available)", "definitions held out",
+                       "held out without a parent"], rows)
+
+    dr = gt("domainrange")
+    if dr:
+        rows = []
+        for oid, o in dr.items():
+            d, r = o["domain"], o["range"]
+            hidden = lambda part: sum(not i["gold_in_prompt_list"] for i in part["items"])  # noqa: E731
+            rows.append([oid, o["prompt_classes"], min(o["prompt_classes"], PROMPT_CLASS_LIMIT), d["candidates"],
+                         len(d["items"]), hidden(d), r["candidates"], len(r["items"]), hidden(r)])
+        rows.append(["**total**", "", "", sum(r[3] for r in rows), f"**{sum(r[4] for r in rows)}**",
+                     sum(r[5] for r in rows), sum(r[6] for r in rows), f"**{sum(r[7] for r in rows)}**",
+                     sum(r[8] for r in rows)])
+        out += ["## Domains and ranges", "",
+                f"Held-out `rdfs:domain` and `rdfs:range` values, at most {N_DOMAIN} domains and {N_RANGE} ranges per "
+                "ontology, in separate files. **Available** = own properties with a named domain (or range) in the "
+                f"original. **Eligible classes** are all classes OntoReview could offer the model (its own classes and "
+                f"the external classes it declares), counted before truncation; the prompt then shows the "
+                f"{PROMPT_CLASS_LIMIT} most relevant to the property (**shown in prompt**), ranked the same way in "
+                f"every run. Where eligible exceeds {PROMPT_CLASS_LIMIT}, some gold answers are not shown; OntoReview "
+                "still accepts them if the model names the IRI unprompted, so they are reported separately "
+                "(**gold not shown**). Held out = every domain (or range) assertion of the property removed, "
+                "anonymous class expressions included.", ""]
+        out += _table(["ontology", "eligible classes (before truncation)", "shown in prompt (max 80)",
+                       "domains (available)", "domains held out", "domains: gold not shown",
+                       "ranges (available)", "ranges held out",
+                       "ranges: gold not shown"], rows)
+
+    same = gt("samedomainrange")
+    if same:
+        rows = [[oid, len(o["domain"]["items"]), len(o["range"]["items"]),
+                 sum(not i["gold_in_prompt_list"] for w in ("domain", "range") for i in o[w]["items"])]
+                for oid, o in same.items()]
+        rows.append(["**total**", f"**{sum(r[1] for r in rows)}**", f"**{sum(r[2] for r in rows)}**",
+                     sum(r[3] for r in rows)])
+        out += ["## Same suggestion across runs (samedomainrange)", "",
+                f"A sample of the held-out domains and ranges above (at most {N_SAME} each per ontology, same altered "
+                f"files). `scripts/04_consistency.py` asks each property {N_RUNS} times (default) in separate "
+                "processes and checks that the prompt and the suggested classes are the same in every run.", ""]
+        out += _table(["ontology", "domains asked", "ranges asked", "gold not shown"], rows)
+
+    (DATA / "DATASET_SUMMARY.md").write_text("\n".join(out))
+    print(f"wrote {DATA / 'DATASET_SUMMARY.md'}", flush=True)
+
+
 def main(tasks: list[str]) -> None:
-    tasks = tasks or ["iri", "definition", "domainrange"]
+    tasks = tasks or ["iri", "definition", "domainrange", "samedomainrange"]
     if "iri" in tasks:
         validator = OfflineValidator()
         from ontoreview.quality_checks.iri import bundled_db
@@ -371,6 +532,15 @@ def main(tasks: list[str]) -> None:
             print(f"domainrange … {src.stem}", flush=True)
             gt[src.stem] = make_domainrange(src)
         save_json({"seed": SEED, "ontologies": gt}, DATA / "domainrange" / "ground_truth.json")
+    if "samedomainrange" in tasks:
+        import json
+        p = DATA / "domainrange" / "ground_truth.json"
+        if not p.is_file():
+            raise SystemExit("samedomainrange is a sample of domainrange: build domainrange first")
+        print("samedomainrange … from data/domainrange/", flush=True)
+        save_json({"seed": SEED, "runs": N_RUNS, "ontologies": make_samedomainrange(json.loads(p.read_text())["ontologies"])},
+                  DATA / "samedomainrange" / "ground_truth.json")
+    write_summary()
 
 
 if __name__ == "__main__":
