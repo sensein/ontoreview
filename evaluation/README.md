@@ -177,6 +177,26 @@ For API models, set the key in the environment variable named by `api_key_env` b
 fields are `url` (Ollama server), `base_url` (custom OpenAI-compatible endpoint), and `timeout` (seconds per
 request, default 300). Models that are not available are skipped with a message.
 
+**Using another models file.** Instead of editing `models.json`, you can keep a model list in any JSON file
+and pass it with `--models-file` (to `03_repair.py` and `04_consistency.py`). The file needs a top-level
+`"models"` list with entries as above, and every `name` must be unique:
+
+```json
+{"models": [
+  {"name": "gpt-4o-mini", "provider": "api", "api_provider": "openrouter", "model": "openai/gpt-4o-mini",
+   "api_key_env": "OPENROUTER_API_KEY", "enabled": true}
+]}
+```
+
+```bash
+$P scripts/03_repair.py --models-file ~/my_models.json                      # all enabled models in that file
+$P scripts/03_repair.py --models-file ~/my_models.json --models gpt-4o-mini  # selected models from that file
+$P scripts/04_consistency.py --models-file ~/my_models.json
+```
+
+Without `--models-file`, the scripts read `models.json` in this folder. `--models` always selects by `name`
+from the file in use. Results go to `results/<task>/<name>/`, so use a different `name` for a different model.
+
 #### Using OpenRouter
 
 With an [OpenRouter](https://openrouter.ai) key, one key gives access to models from several providers. Use
