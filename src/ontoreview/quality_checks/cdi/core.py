@@ -365,9 +365,9 @@ def _infer_namespace(g, classes: list[str]) -> tuple[str, ...]:
 
 def read_ontology_header(path: str | Path, lang: str = "en") -> dict[str, str]:
     """IRI, title and description from the owl:Ontology header of a file (empty strings when the
-    file has no header or cannot be read). The description is used to classify O_d into a domain."""
+    file has no header or cannot be read). The description is used to classify O_d into a domain.
+    A file with several headers is read from the one with the most statements, as the loader does."""
     from rdflib import Graph, Literal, URIRef
-    from rdflib.namespace import OWL, RDF
     empty = {"iri": "", "title": "", "description": ""}
     try:
         g = Graph()
@@ -387,9 +387,11 @@ def read_ontology_header(path: str | Path, lang: str = "en") -> dict[str, str]:
                 return str(pref[0]).strip()
         return ""
 
-    for subj in g.subjects(RDF.type, OWL.Ontology):
-        return {"iri": str(subj), "title": first(subj, title_p), "description": first(subj, desc_p)}
-    return empty
+    from ...loader import ontology_iri
+    subj = ontology_iri(g)      # the most complete header when a file declares several (e.g. PROV-O)
+    if subj is None:
+        return empty
+    return {"iri": str(subj), "title": first(subj, title_p), "description": first(subj, desc_p)}
 
 
 def load_ontology(

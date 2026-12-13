@@ -40,6 +40,7 @@ from urllib.parse import urlsplit
 from rdflib import Graph, URIRef
 from rdflib.namespace import OWL, RDF
 
+from ...loader import ontology_iri as loader_ontology_iri
 from ...report.models import ExternalReport
 from . import core, termdb
 
@@ -321,7 +322,7 @@ def _score(graph, ev, source, onto, work: Path, deadline: float, stores, backend
                              exclude=set(SECRET_SETTINGS)) | {"used_for": used_for or ["cdi"]}
     run_id = None
     if cache is not None:
-        ontology_iri = next((str(s) for s in graph.subjects(RDF.type, OWL.Ontology)), None)
+        ontology_iri = str(_onto) if (_onto := loader_ontology_iri(graph)) is not None else None
         run_id = cache.start_cdi_run(source, ontology_iri, settings)
     why_no_gen = ""
     try:
@@ -386,7 +387,7 @@ def _align_only(graph, ev, refs: list[str], onto, work: Path, deadline: float, s
                                                               "references": refs}
     run_id = None
     if cache is not None:
-        ontology_iri = next((str(x) for x in graph.subjects(RDF.type, OWL.Ontology)), None)
+        ontology_iri = str(_onto) if (_onto := loader_ontology_iri(graph)) is not None else None
         run_id = cache.start_cdi_run(source, ontology_iri, settings)
     why_no_gen = ""
     try:

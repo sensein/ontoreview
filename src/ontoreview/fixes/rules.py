@@ -37,10 +37,12 @@ def fixer(code: str):
 
 
 def ontology_node(g, onto) -> tuple[URIRef, list]:
-    """The owl:Ontology node, and the triple that creates it when the file has none."""
-    for s in g.subjects(RDF.type, OWL.Ontology):
-        if isinstance(s, URIRef):
-            return s, []
+    """The owl:Ontology node (the most complete one when there are several), and the triple that
+    creates it when the file has none."""
+    from ..loader import ontology_iri
+    s = ontology_iri(g)
+    if s is not None:
+        return s, []
     ns = onto.namespace or "urn:ontology:"
     node = URIRef(ns.rstrip("#/") or ns)
     return node, [n3((node, RDF.type, OWL.Ontology))]
