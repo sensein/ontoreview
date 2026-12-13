@@ -79,13 +79,16 @@ Write a 1–2 sentence description of what this ontology covers and who it is fo
 ## domain_range
 
 Up to three ranked domain (or range) candidates for a property (issues OR012, OR013). Answer:
-`{"choices": [{"iri": "...", "reason": "..."}]}`. Only IRIs from `{listing}` are kept.
+`{"choices": [{"iri": "...", "reason": "..."}]}`. Only IRIs of the ontology's classes (or of the listed XSD types
+for a datatype range) are kept, including classes the listing did not show.
 
 - `{context}`: the term context block
 - `{definition}`: the property's definition, or `(none)`
 - `{which}`: `domain` or `range`
 - `{role}`: `role_domain` or `role_range` below
-- `{listing}`: candidate classes (or XSD types), one `IRI | label` per line, at most 80
+- `{listing}`: candidate classes (or XSD types), one `IRI | label` per line, at most 80, most relevant first
+  (classes whose labels share words with the property's label, local name and definition; then own classes
+  before external ones, then by label), in the same order in every run
 
 ```text
 {context}

@@ -254,13 +254,20 @@ class Extractor:
         return self.curie(iri) or iri
 
     def pick(self, values: Iterable) -> str | None:
-        lits = [v for v in values if isinstance(v, Literal)]
+        """The literal in the preferred language: an exact tag first (``en``), then a regional variant of it
+        (``en-US``, ``en-GB``), then an untagged literal, then any. Ties are broken by sorting (language tag,
+        text), never by graph order, so the same ontology gives the same text in every run."""
+        lits = sorted((v for v in values if isinstance(v, Literal)), key=lambda v: ((v.language or "").lower(), str(v)))
         if not lits:
-            vals = list(values) if not isinstance(values, list) else values
+            vals = sorted(values, key=str) if not isinstance(values, list) else values
             return str(vals[0]) if vals else None
         for lang in self.lang_prefs:
+            lang = (lang or "").lower()
             for v in lits:
-                if v.language == lang:
+                if (v.language or "").lower() == lang:
+                    return str(v)
+            for v in lits:
+                if lang and (v.language or "").lower().startswith(lang + "-"):
                     return str(v)
         for v in lits:
             if not v.language:

@@ -44,17 +44,28 @@ def _ask(source, user: str, schema: dict, key: str) -> tuple[dict, dict]:
     raise AIError(f"The model's answer was not usable ({last}); nothing was suggested.")
 
 
+def _expr_label(expr) -> str:
+    """A class expression as readable text with labels ("Delegation or Derivation"), not the token list."""
+    return "".join(v.label if k == "ref" else str(v) for k, v in expr).strip()
+
+
+def _by_label(refs):
+    return sorted(refs, key=lambda r: (r.label.lower(), r.iri))
+
+
 def _context(onto, t) -> str:
+    """The term's context for a prompt. Everything is listed in a fixed order (by label), so the same
+    ontology gives the same prompt in every run."""
     lines = [f"Term: {t.label} ({t.kind_label})", f"IRI: {t.iri}"]
     if t.superclasses:
-        lines.append("Parents: " + ", ".join(r.label for r in t.superclasses[:5]))
+        lines.append("Parents: " + ", ".join(r.label for r in _by_label(t.superclasses)[:5]))
     if t.subclasses:
-        lines.append("Children: " + ", ".join(r.label for r in t.subclasses[:5]))
+        lines.append("Children: " + ", ".join(r.label for r in _by_label(t.subclasses)[:5]))
     if getattr(t, "domain", None):
-        lines.append("Domain: " + ", ".join(str(getattr(d, "label", d)) for d in t.domain[:3]))
+        lines.append("Domain: " + "; ".join(sorted(_expr_label(d) for d in t.domain)[:3]))
     if getattr(t, "range", None):
-        lines.append("Range: " + ", ".join(str(getattr(r, "label", r)) for r in t.range[:3]))
-    syn = [x for v in t.labels.values() for x in v if x != t.label][:5]
+        lines.append("Range: " + "; ".join(sorted(_expr_label(r) for r in t.range)[:3]))
+    syn = sorted({x for v in t.labels.values() for x in v if x != t.label})[:5]
     if syn:
         lines.append("Other labels: " + ", ".join(syn))
     if onto.metadata.title:
@@ -112,19 +123,42 @@ CHOICE_SCHEMA = {"type": "object", "properties": {"choices": {"type": "array", "
 XSD = "http://www.w3.org/2001/XMLSchema#"
 
 
+MAX_LISTED = 80          # candidate classes shown in a domain/range prompt
+
+
+def _words(text: str | None) -> set[str]:
+    import re
+    return {w[:-1] if len(w) > 4 and w.endswith("s") else w for w in re.findall(r"[a-z]{3,}", (text or "").lower())}
+
+
+def ranked_classes(onto, t, which: str) -> list:
+    """The ontology's classes in the order a domain/range prompt lists them: most relevant first.
+
+    Relevance = words a class label shares with the property's label, local name and definition. (The
+    property's other side is not used: a range is rarely the domain class, so it would push the wrong classes
+    up.) Ties: the ontology's own classes before external ones, then label and IRI. The order never depends on graph or set order, so the
+    same ontology lists the same classes in every run, and with more than MAX_LISTED classes the relevant ones
+    are the ones shown."""
+    query = _words(" ".join([t.label, t.local_name or "", t.definition or ""]))
+    classes = [c for c in onto.terms.values() if c.kind == "class" and not c.imported]
+    return sorted(classes, key=lambda c: (-len(_words(c.label) & query), c.external, c.label.lower(), c.iri))
+
+
 def suggest_domain_range(session, iri: str, which: str, source) -> Suggestion:
     """Up to three ranked domain (or range) candidates for a property, each with a reason. Only IRIs of the
-    ontology's own classes (or XSD types for a datatype range) are kept; anything else is discarded."""
+    ontology's own classes (or XSD types for a datatype range) are kept; anything else is discarded. The prompt
+    lists at most MAX_LISTED classes, most relevant first (:func:`ranked_classes`); a class the prompt did not
+    list is still accepted."""
     from rdflib.namespace import RDFS as _RDFS
     t = session.onto.terms[iri]
     if which == "range" and t.kind == "datatype_property":
         cands = {f"{XSD}{x}": f"xsd:{x}" for x in ("string", "boolean", "integer", "decimal", "double", "dateTime",
                                                    "date", "anyURI")}
     else:
-        cands = {c.iri: c.label for c in session.onto.terms.values() if c.kind == "class" and not c.imported}
+        cands = {c.iri: c.label for c in ranked_classes(session.onto, t, which)}
     if not cands:
         raise AIError("No classes to choose from.")
-    listing = "\n".join(f"{k} | {v}" for k, v in list(cands.items())[:80])
+    listing = "\n".join(f"{k} | {v}" for k, v in list(cands.items())[:MAX_LISTED])
     user = prompt("domain_range", context=_context(session.onto, t), definition=t.definition or "(none)",
                   which=which, role=prompt(f"role_{which}"), listing=listing)
     ans, prov = _ask(source, user, CHOICE_SCHEMA, "choices")
