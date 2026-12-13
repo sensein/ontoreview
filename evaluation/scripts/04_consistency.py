@@ -37,7 +37,7 @@ import sys
 from itertools import combinations
 from pathlib import Path
 
-from common import RESULTS, ROOT, VERSION, save_json
+from common import load_models, RESULTS, ROOT, VERSION, save_json
 
 sys.path.insert(0, str(Path(__file__).parent))
 repair = __import__("03_repair")
@@ -77,7 +77,7 @@ def worker(args) -> None:
     if args.model == PROMPTS:
         model, src = {"name": PROMPTS}, None
     else:
-        model = next(m for m in json.loads((ROOT / "models.json").read_text())["models"] if m["name"] == args.model)
+        model = next(m for m in load_models(args.models_file) if m["name"] == args.model)
         src = repair.make_source(model)
     for oid, which, altered, its in items(args.ontologies, args.limit):
         path = OUT / model["name"] / f"run{args.run}" / f"{oid}_{which}.jsonl"
@@ -109,6 +109,8 @@ def worker(args) -> None:
 
 def launch(model: str, run: int, args) -> None:
     cmd = [sys.executable, __file__, "--worker", "--model", model, "--run", str(run)]
+    if args.models_file:
+        cmd += ["--models-file", str(Path(args.models_file).expanduser().resolve())]
     if args.ontologies:
         cmd += ["--ontologies", *args.ontologies]
     if args.limit:
@@ -205,7 +207,8 @@ def row(m, oid, which, nruns, st) -> str:
 # ------------------------------------------------------------------------------------------------ main
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="*", help="model names from models.json (default: all enabled)")
+    ap.add_argument("--models-file", help="JSON file with the model list (default: models.json here)")
+    ap.add_argument("--models", nargs="*", help="model names from the models file (default: all enabled)")
     ap.add_argument("--runs", type=int, default=3, help="repeats per property (default 3)")
     ap.add_argument("--ontologies", nargs="*", help="limit to these ontology ids")
     ap.add_argument("--limit", type=int, help="at most this many properties per ontology and side (by IRI)")
@@ -220,10 +223,10 @@ def main() -> None:
     if args.runs < 2:
         ap.error("--runs must be at least 2 for a consistency comparison")
     if not args.summary_only:
-        cfg = json.loads((ROOT / "models.json").read_text())["models"]
+        cfg = load_models(args.models_file)
         unknown = sorted(set(args.models or []) - {m["name"] for m in cfg})
         if unknown:
-            print(f"Not in models.json: {', '.join(unknown)} (names: {', '.join(m['name'] for m in cfg)})", flush=True)
+            print(f"Not in the models file: {', '.join(unknown)} (names: {', '.join(m['name'] for m in cfg)})", flush=True)
         names = [PROMPTS] + ([] if args.prompts_only else [m["name"] for m in cfg if (
             m["name"] in args.models if args.models else m.get("enabled", True))])
         for name in names:

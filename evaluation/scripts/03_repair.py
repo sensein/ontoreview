@@ -36,7 +36,7 @@ import time
 from pathlib import Path
 from types import SimpleNamespace
 
-from common import RESULTS, ROOT, VERSION, load, prompt_classes
+from common import load_models, RESULTS, ROOT, VERSION, load, prompt_classes
 
 DATA = ROOT / "data"
 OUT = RESULTS / "repair"
@@ -432,7 +432,8 @@ def rating_sheets() -> None:
 def main() -> None:
     global SIM, SIM_THRESHOLD
     ap = argparse.ArgumentParser()
-    ap.add_argument("--models", nargs="*", help="model names from models.json (default: all enabled)")
+    ap.add_argument("--models-file", help="JSON file with the model list (default: models.json here)")
+    ap.add_argument("--models", nargs="*", help="model names from the models file (default: all enabled)")
     ap.add_argument("--tasks", nargs="*", default=["definition", "domainrange"], choices=["definition", "domainrange"])
     ap.add_argument("--ontologies", nargs="*", help="limit to these ontology ids")
     ap.add_argument("--hide-definition", action="store_true", help="domain/range without the property's definition")
@@ -447,11 +448,11 @@ def main() -> None:
     SIM_THRESHOLD = args.sim_threshold
     SIM = None if args.no_similarity else Similarity(args.sim_model)
     if not args.summary_only:
-        cfg = json.loads((ROOT / "models.json").read_text())["models"]
+        cfg = load_models(args.models_file)
         chosen = [m for m in cfg if (m["name"] in args.models if args.models else m.get("enabled", True))]
         unknown = sorted(set(args.models or []) - {m["name"] for m in cfg})
         if unknown:
-            print(f"Not in models.json: {', '.join(unknown)} (names: {', '.join(m['name'] for m in cfg)})", flush=True)
+            print(f"Not in the models file: {', '.join(unknown)} (names: {', '.join(m['name'] for m in cfg)})", flush=True)
         for m in chosen:
             print(f"== {m['name']} ({m['provider']}: {m['model']})", flush=True)
             try:

@@ -206,6 +206,7 @@ their default.
 ```bash
 $P scripts/03_repair.py                                    # all enabled models, both tasks
 $P scripts/03_repair.py --models qwen2.5-3b gpt-4o-mini    # selected models
+$P scripts/03_repair.py --models-file my_models.json     # another models file (same format as models.json)
 $P scripts/03_repair.py --tasks definition                 # one task
 $P scripts/03_repair.py --ontologies prov time             # selected ontologies
 $P scripts/03_repair.py --hide-definition                  # domain/range without the property's definition
@@ -275,6 +276,7 @@ Checks that OntoReview gives the same domain/range suggestion every time. Each p
 ```bash
 $P scripts/04_consistency.py                               # prompt check + all enabled models, 3 runs
 $P scripts/04_consistency.py --models gpt-6.3-astra        # selected models
+$P scripts/04_consistency.py --models-file my_models.json  # another models file
 $P scripts/04_consistency.py --runs 5                      # more runs
 $P scripts/04_consistency.py --prompts-only                # prompt check only, no model (seconds)
 $P scripts/04_consistency.py --summary-only                # rebuild the summary
@@ -349,18 +351,9 @@ looking at the results.
 
 The known-group AUCs are a sanity check only (6 vs 5 ontologies).
 
-## Tests
-
-`tests/test_evaluation_regressions.py` checks the scripts' bookkeeping (review sheets, cache merging,
-incomplete runs, recovery of interrupted writes, similarity bands). It runs no model:
-
-```bash
-$P -m pytest -q tests
-```
-
 ## Current limitations
 
-Status as of OntoReview 1.0.12 and the datasets in `data/`:
+Status as of OntoReview 1.0.13 and the datasets in `data/`:
 
 - **Human input still missing.** The generality ratings, expert ranking, observed reuse and the two review
   sheets are empty, so only the automatic parts of the interoperability evaluation have results. The
@@ -383,12 +376,9 @@ Status as of OntoReview 1.0.12 and the datasets in `data/`:
   0.70), but cross-domain and domain-specific ones do not separate (AUC 0.48).
 - **Small samples.** 14 ontologies for CDI/SI and 193 definitions for generality: correlations and AUCs
   are indicative only.
-- **Headers without a title.** OntoReview reads the ontology title from Dublin Core and similar
-  properties, not `rdfs:label`, so PROV-O gets no title when its own domain is classified; the expert sheet
-  uses hand-written titles for PROV-O, DUO and OWL-Time instead.
 - **Not evaluated here:** alignment quality (it reuses OntoAligner), documentation generation and
-  publication, and the IRI evaluation on OBO ontologies (see below).
-
+  publication, and the IRI evaluation on OBO ontologies (OntoReview treats the shared OBO namespace as local, so
+  references between OBO ontologies are not validated).
 
 ## Changing the datasets
 

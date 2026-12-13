@@ -456,7 +456,8 @@ def make_generality() -> None:
 
 
 EXPERTS = ("expert_1", "expert_2", "expert_3")
-# shown to experts when the ontology header has no title or description
+# shown to experts instead of the ontology header (missing, or not a description: PROV-O's comment is a
+# publication notice)
 SHEET_TEXT = {
     "duo": ("Data Use Ontology (DUO)", "Terms that describe the permitted uses of and restrictions on datasets (GA4GH)."),
     "prov": ("W3C PROVenance Interchange Ontology (PROV-O)", "Classes and properties to represent and interchange "
@@ -489,9 +490,10 @@ def make_cdi_si() -> None:
         group, home = INTEROP[src.stem]
         h = read_ontology_header(src)
         title, desc = (h.get("title") or "").strip(), " ".join((h.get("description") or "").split())[:300]
-        fb_title, fb_desc = SHEET_TEXT.get(src.stem, (src.stem, ""))
+        if src.stem in SHEET_TEXT:
+            title, desc = SHEET_TEXT[src.stem]
         rows[src.stem] = {"file": src.name, "group": group, "home_domain": home,
-                          "title": title or fb_title, "description": desc or fb_desc}
+                          "title": title or src.stem, "description": desc}
     save_json({"ontologies": rows}, DATA / "cdi_si" / "ontologies.json")
     # blind expert ranking: no group, no score, mixed order
     order = sorted(rows, key=lambda k: random.Random(f"{SEED}:rank:{k}").random())

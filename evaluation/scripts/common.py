@@ -307,3 +307,21 @@ def bootstrap_ci(x: list[float], y: list[float], stat, n: int = 1000, seed: int 
 
 def fmt(v, d: int = 3) -> str:
     return "–" if v is None or v != v else f"{v:.{d}f}"
+
+
+MODELS_FILE = ROOT / "models.json"
+
+
+def load_models(path: Path | str | None = None) -> list[dict]:
+    """The model list of a models file (default: models.json in the evaluation folder)."""
+    p = Path(path).expanduser() if path else MODELS_FILE
+    if not p.is_file():
+        raise SystemExit(f"models file not found: {p}")
+    try:
+        models = json.loads(p.read_text())["models"]
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        raise SystemExit(f"{p}: not a models file with a \"models\" list ({type(e).__name__}: {e})") from None
+    names = [m.get("name") for m in models]
+    if None in names or len(set(names)) != len(names):
+        raise SystemExit(f"{p}: every model needs a unique \"name\"")
+    return models
