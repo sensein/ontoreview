@@ -188,23 +188,6 @@ The default run includes the property's definition in the prompt, as OntoReview 
 name the domain or range, so `--hide-definition` measures how much the model relies on them. Both conditions
 are reported in separate sections of the summary.
 
-## Things to keep in mind when reporting
-
-- **Training-data contamination.** All ontologies are public, so models may have seen their definitions,
-  domains, and ranges during training. Scores may be higher than on a new ontology.
-- **OBO ontologies in the IRI evaluation.** OntoReview treats the shared OBO namespace
-  (`http://purl.obolibrary.org/obo/`) as local to every OBO ontology, so references between OBO
-  ontologies (e.g., OBI using BFO terms) are not validated. OBO ontologies are therefore not used in the
-  IRI evaluation.
-- **Missed reuse on mature vocabularies.** Besides the injected terms, OR029 reports many name collisions
-  between standard vocabularies (e.g., `adms:Asset` and `odrl:Asset`). These are listed in `details.md` and
-  should be judged by hand before reporting precision.
-- **The 80-class limit.** In iao and saref, some gold classes are not among the classes the prompt lists.
-  Which 80 classes are listed is not stable between runs when an ontology has more, so `03_repair.py`
-  decides this for every call from the list actually shown; the column in the manifests is only indicative.
-- **Telemetry.** The scripts set `DO_NOT_TRACK=1`, so evaluation runs send no OntoReview usage data.
-- **Private term cache.** The scripts use their own cache databases under `results/`, so your OntoReview
-  term cache is neither read nor changed.
 
 ## Changing the datasets
 
@@ -223,4 +206,4 @@ file name must be the ontology's ID (e.g., `iao.owl`), because it is used as the
 ontology's own terms.
 
 Results from an earlier dataset are not valid for a regenerated one: delete `results/iri/` and
-`results/repair/` before rerunning (keep `results/survey.md`).
+`results/repair/` before rerunning.
