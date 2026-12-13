@@ -27,8 +27,8 @@ The IRI evaluation needs no network: it uses only the term registry bundled with
 ## Quick start
 
 ```bash
-$P scripts/02_iri.py          # IRI validation and missed reuse (about a minute, offline)
-$P scripts/03_repair.py       # AI-assisted repair with every enabled model in models.json
+python scripts/02_iri.py          # IRI validation and missed reuse (about a minute, offline)
+python scripts/03_repair.py       # AI-assisted repair with every enabled model in models.json
 ```
 
 Results are written to `results/iri/offline/summary.md` and `results/repair/summary.md`.
@@ -93,8 +93,8 @@ ontology are held out for each.
 ## Running the IRI evaluation
 
 ```bash
-$P scripts/02_iri.py              # offline: bundled registry only (deterministic)
-$P scripts/02_iri.py --online     # also OLS, BioPortal, and direct downloads
+python scripts/02_iri.py              # offline: bundled registry only (deterministic)
+python scripts/02_iri.py --online     # also OLS, BioPortal, and direct downloads
 ```
 
 The online mode sends external IRIs and term labels (never the ontology files) to those services, and its
@@ -149,12 +149,12 @@ All providers run at temperature 0 (greedy decoding for Hugging Face models).
 ### Commands
 
 ```bash
-$P scripts/03_repair.py                                    # all enabled models, both tasks
-$P scripts/03_repair.py --models qwen2.5-3b gpt-4o-mini    # selected models
-$P scripts/03_repair.py --tasks definition                 # one task
-$P scripts/03_repair.py --ontologies prov time             # selected ontologies
-$P scripts/03_repair.py --hide-definition                  # domain/range without the property's definition
-$P scripts/03_repair.py --summary-only                     # rebuild the summary from saved results
+python scripts/03_repair.py                                    # all enabled models, both tasks
+python scripts/03_repair.py --models qwen2.5-3b gpt-4o-mini    # selected models
+python scripts/03_repair.py --tasks definition                 # one task
+python scripts/03_repair.py --ontologies prov time             # selected ontologies
+python scripts/03_repair.py --hide-definition                  # domain/range without the property's definition
+python scripts/03_repair.py --summary-only                     # rebuild the summary from saved results
 ```
 
 Runs can be interrupted and resumed: items already in a results file are skipped. To rerun a model from
@@ -196,8 +196,8 @@ Missing files are copied from `data/raw/` into `data/<task>/original/`; a file a
 it is, so you can also add or replace an ontology there by hand. Then run:
 
 ```bash
-$P scripts/01_make_datasets.py                 # all tasks
-$P scripts/01_make_datasets.py definition      # one task: iri, definition, or domainrange
+python scripts/01_make_datasets.py                 # all tasks
+python scripts/01_make_datasets.py definition      # one task: iri, definition, or domainrange
 ```
 
 This rewrites `altered/`, `manifest/`, and `ground_truth.json` for the tasks given. The sample sizes
