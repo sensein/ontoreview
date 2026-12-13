@@ -1,0 +1,2446 @@
+{
+  "adms": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "https://schema.org/affiliatiion",
+        "original": "https://schema.org/affiliation",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/licene",
+        "original": "http://purl.org/dc/terms/license",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/iReplacedBy",
+        "original": "http://purl.org/dc/terms/isReplacedBy",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/2004/02/skos/core#Cnocept",
+        "original": "http://www.w3.org/2004/02/skos/core#Concept",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/isssued",
+        "original": "http://purl.org/dc/terms/issued",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://xmlns.com/foaf/0.1/mbox",
+        "original": "http://xmlns.com/foaf/0.1/mbox",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/mediator",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/lastName",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/maker",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/name",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "http://www.w3.org/ns/adms#homepage",
+        "original": "http://xmlns.com/foaf/0.1/homepage",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/homepage",
+          "https://openminds.om-i.org/props/homepage"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/adms#Person",
+        "original": "http://xmlns.com/foaf/0.1/Person",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/Person",
+          "http://dbpedia.org/ontology/Person",
+          "http://id.loc.gov/ontologies/bibframe/Person"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/adms#firstName",
+        "original": "http://xmlns.com/foaf/0.1/firstName",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/firstName",
+          "http://rdfs.org/sioc/ns#first_name"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "http://www.w3.org/ns/adms#Asset",
+        [
+          "http://www.w3.org/ns/odrl/2/Asset"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/adms#Identifier",
+        [
+          "http://dbpedia.org/ontology/Identifier",
+          "http://edamontology.org/data_0842",
+          "http://id.loc.gov/ontologies/bibframe/Identifier"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/adms#identifier",
+        [
+          "http://purl.org/dc/elements/1.1/identifier",
+          "http://purl.org/dc/terms/identifier",
+          "http://id.loc.gov/ontologies/bibframe/identifiedBy"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/adms#last",
+        [
+          "http://www.w3.org/ns/dcat#last"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/adms#prev",
+        [
+          "http://www.w3.org/ns/dcat#prev"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/adms#sample",
+        [
+          "http://semanticscience.org/resource/SIO_001050",
+          "http://www.cidoc-crm.org/extensions/crmsci/S13_Sample",
+          "https://w3id.org/biolink/vocab/ResponseTargetEnum#sample"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/adms#status",
+        [
+          "http://xmlns.com/foaf/0.1/status",
+          "http://dbpedia.org/ontology/status",
+          "http://id.loc.gov/ontologies/bibframe/status"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/adms#translation",
+        [
+          "http://id.loc.gov/ontologies/bibframe/translation"
+        ]
+      ]
+    ],
+    "seconds": 0.04
+  },
+  "dcat": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://xmlns.com/foaf/0.1/Docuemnt",
+        "original": "http://xmlns.com/foaf/0.1/Document",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/Loctaion",
+        "original": "http://purl.org/dc/terms/Location",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://xmlns.com/foaf/0.1/workInfoHHomepage",
+        "original": "http://xmlns.com/foaf/0.1/workInfoHomepage",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/MedaiType",
+        "original": "http://purl.org/dc/terms/MediaType",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/dcmitype/Srevice",
+        "original": "http://purl.org/dc/dcmitype/Service",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "class_as_property",
+        "iri": "http://www.w3.org/2004/02/skos/core#Concept",
+        "original": "http://www.w3.org/2004/02/skos/core#Concept",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://purl.org/dc/terms/description",
+        "original": "http://purl.org/dc/terms/description",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "deprecated",
+        "iri": "http://www.w3.org/2006/vcard/ns#extended-address",
+        "original": "http://www.w3.org/2006/vcard/ns#extended-address",
+        "expected": "deprecated",
+        "got": "deprecated",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "deprecated",
+        "iri": "http://www.w3.org/2006/vcard/ns#Modem",
+        "original": "http://www.w3.org/2006/vcard/ns#Modem",
+        "expected": "deprecated",
+        "got": "deprecated",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/contributor",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/created",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/creator",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/format",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/hasPart",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/hasVersion",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/isPartOf",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/license",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/modified",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/publisher",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/relation",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/subject",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/title",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/ontology/bibo/editor",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/ontology/bibo/translator",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/pav/hasCurrentVersion",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/pav/hasVersion",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/pav/previousVersion",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/pav/version",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#altLabel",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#changeNote",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#definition",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#scopeNote",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2006/vcard/ns#Kind",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/adms#versionNotes",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#Organization",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/org#memberOf",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/Person",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/depiction",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/name",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/page",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/primaryTopic",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "http://www.w3.org/ns/dcat#wasRevisionOf",
+        "original": "http://www.w3.org/ns/prov#wasRevisionOf",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://www.w3.org/ns/prov#wasRevisionOf"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/dcat#PeriodOfTime",
+        "original": "http://purl.org/dc/terms/PeriodOfTime",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://purl.org/dc/terms/PeriodOfTime"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/dcat#homepage",
+        "original": "http://xmlns.com/foaf/0.1/homepage",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/homepage",
+          "https://openminds.om-i.org/props/homepage"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "http://www.w3.org/ns/dcat#Catalog",
+        [
+          "http://semanticscience.org/resource/SIO_001241"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#DataService",
+        [
+          "http://purl.obolibrary.org/obo/OBI_0001530"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#Dataset",
+        [
+          "http://purl.org/dc/dcmitype/Dataset",
+          "http://id.loc.gov/ontologies/bibframe/Dataset",
+          "http://semanticscience.org/resource/SIO_000089"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#Distribution",
+        [
+          "http://id.loc.gov/ontologies/bibframe/Distribution"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#Relationship",
+        [
+          "http://dbpedia.org/ontology/Relationship",
+          "http://id.loc.gov/ontologies/bibframe/Relationship",
+          "https://w3id.org/dpv/pd/owl#Relationship"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#Resource",
+        [
+          "http://uri.neuinfo.org/nif/nifstd/nlx_res_20090101",
+          "http://www.cognitiveatlas.org/ontology/cogat.owl#CAO_01581"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#Role",
+        [
+          "http://id.loc.gov/ontologies/bibframe/Role",
+          "http://purl.obolibrary.org/obo/BFO_0000023",
+          "http://purl.org/nemo/gufo#Role"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#accessService",
+        [
+          "http://purl.obolibrary.org/obo/OBI_0001551"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#bbox",
+        [
+          "http://purl.obolibrary.org/obo/SO_0000620"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#catalog",
+        [
+          "https://schema.org/catalog"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#contactPoint",
+        [
+          "https://schema.org/contactPoint"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#dataset",
+        [
+          "http://purl.org/linked-data/cube#dataSet",
+          "https://schema.org/dataset"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#distribution",
+        [
+          "https://schema.org/distribution"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#downloadURL",
+        [
+          "https://w3id.org/biolink/vocab/download_url",
+          "https://schema.org/downloadUrl"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#endDate",
+        [
+          "http://dbpedia.org/ontology/endDate",
+          "http://www.loc.gov/premis/rdf/v3/endDate",
+          "https://openminds.om-i.org/props/endDate"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#hadRole",
+        [
+          "http://www.w3.org/ns/prov#hadRole"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#hasVersion",
+        [
+          "http://www.loc.gov/premis/rdf/v3/version",
+          "https://openminds.om-i.org/props/hasVersion"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#inSeries",
+        [
+          "http://id.loc.gov/ontologies/bibframe/hasSeries"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#keyword",
+        [
+          "https://openminds.om-i.org/props/keyword"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#landingPage",
+        [
+          "http://www.europeana.eu/schemas/edm/landingPage"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#last",
+        [
+          "http://www.w3.org/ns/adms#last"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#mediaType",
+        [
+          "http://dbpedia.org/ontology/mediaType",
+          "http://edamontology.org/media_type",
+          "http://id.loc.gov/ontologies/bibframe/media"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#prev",
+        [
+          "http://www.w3.org/ns/adms#prev"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#previousVersion",
+        [
+          "http://rdfs.org/sioc/ns#previous_version"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#record",
+        [
+          "http://semanticscience.org/resource/SIO_000088",
+          "https://w3id.org/dpv/owl#Record",
+          "https://www.ica.org/standards/RiC/ontology#Record"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#resource",
+        [
+          "http://dbpedia.org/ontology/victim"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#service",
+        [
+          "http://dbpedia.org/ontology/service",
+          "https://openminds.om-i.org/props/service"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#startDate",
+        [
+          "http://dbpedia.org/ontology/startDate",
+          "http://www.loc.gov/premis/rdf/v3/startDate",
+          "https://openminds.om-i.org/props/startDate"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#theme",
+        [
+          "http://xmlns.com/foaf/0.1/theme"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/dcat#version",
+        [
+          "http://dbpedia.org/ontology/version",
+          "http://id.loc.gov/ontologies/bibframe/version",
+          "http://www.loc.gov/premis/rdf/v3/version"
+        ]
+      ]
+    ],
+    "seconds": 0.09
+  },
+  "locn": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/meiator",
+        "original": "http://purl.org/dc/terms/mediator",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/vocab/vann/preferredNamespacceUri",
+        "original": "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/vocab/vann/preferredNamespacePrefxi",
+        "original": "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/ns/dcat#mediayTpe",
+        "original": "http://www.w3.org/ns/dcat#mediaType",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/vocab/vann/exapmle",
+        "original": "http://purl.org/vocab/vann/example",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://purl.org/dc/terms/hasFormat",
+        "original": "http://purl.org/dc/terms/hasFormat",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/abstract",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/conformsTo",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/format",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/identifier",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/issued",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/license",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/modified",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/rights",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/title",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/changes",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/usageNote",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/homepage",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/mbox",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/name",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "http://www.w3.org/ns/locn#Location",
+        "original": "http://purl.org/dc/terms/Location",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://purl.org/dc/terms/Location",
+          "http://purl.org/goodrelations/v1#Location",
+          "http://www.w3.org/2006/vcard/ns#Location"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/locn#maker",
+        "original": "http://xmlns.com/foaf/0.1/maker",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/maker",
+          "http://dbpedia.org/ontology/creator"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/locn#depiction",
+        "original": "http://xmlns.com/foaf/0.1/depiction",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/depiction"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "http://www.w3.org/ns/locn#Address",
+        [
+          "http://semanticscience.org/resource/SIO_000172",
+          "http://www.w3.org/2006/vcard/ns#Address"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/locn#Geometry",
+        [
+          "http://www.opengis.net/ont/geosparql#Geometry"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/locn#address",
+        [
+          "http://dbpedia.org/ontology/address",
+          "http://www.w3.org/2006/vcard/ns#adr",
+          "https://openminds.om-i.org/props/address"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/locn#geometry",
+        [
+          "http://www.opengis.net/ont/geosparql#Geometry"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/locn#location",
+        [
+          "http://dbpedia.org/ontology/location",
+          "http://www.w3.org/2003/01/geo/wgs84_pos#location",
+          "https://openminds.om-i.org/props/location"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/locn#postCode",
+        [
+          "http://dbpedia.org/ontology/postalCode",
+          "http://dbpedia.org/ontology/zipCode"
+        ]
+      ]
+    ],
+    "seconds": 0.03
+  },
+  "org": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/licnese",
+        "original": "http://purl.org/dc/terms/license",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/creeated",
+        "original": "http://purl.org/dc/terms/created",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/titlle",
+        "original": "http://purl.org/dc/terms/title",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/contribuotr",
+        "original": "http://purl.org/dc/terms/contributor",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/mdified",
+        "original": "http://purl.org/dc/terms/modified",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "class_as_property",
+        "iri": "http://www.w3.org/ns/prov#Activity",
+        "original": "http://www.w3.org/ns/prov#Activity",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://www.w3.org/2004/02/skos/core#notation",
+        "original": "http://www.w3.org/2004/02/skos/core#notation",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "deprecated",
+        "iri": "http://purl.org/goodrelations/v1#LocationOfSalesOrServiceProvisioning",
+        "original": "http://purl.org/goodrelations/v1#LocationOfSalesOrServiceProvisioning",
+        "expected": "deprecated",
+        "got": "deprecated",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "deprecated",
+        "iri": "http://purl.org/goodrelations/v1#N-Ary-Relations",
+        "original": "http://purl.org/goodrelations/v1#N-Ary-Relations",
+        "expected": "deprecated",
+        "got": "deprecated",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/goodrelations/v1#BusinessEntity",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#Concept",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/prov#used",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/Agent",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/Organization",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/Person",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/member",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/name",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "http://www.w3.org/ns/org#mbox",
+        "original": "http://xmlns.com/foaf/0.1/mbox",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/mbox"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/org#homepage",
+        "original": "http://xmlns.com/foaf/0.1/homepage",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/homepage",
+          "https://openminds.om-i.org/props/homepage"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/org#wasGeneratedBy",
+        "original": "http://www.w3.org/ns/prov#wasGeneratedBy",
+        "detected": true,
+        "rank": 2,
+        "candidates": [
+          "http://www.cidoc-crm.org/extensions/crmsci/O17i_was_generated_by",
+          "http://www.w3.org/ns/prov#wasGeneratedBy"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "http://www.w3.org/ns/org#Membership",
+        [
+          "https://openminds.om-i.org/types/Membership"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#Organization",
+        [
+          "http://id.loc.gov/ontologies/bibframe/Organization",
+          "http://purl.obolibrary.org/obo/OBI_0000245",
+          "http://qudt.org/schema/qudt/Organization"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#Post",
+        [
+          "http://rdfs.org/sioc/ns#Post"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#Role",
+        [
+          "http://www.w3.org/ns/dcat#Role",
+          "http://id.loc.gov/ontologies/bibframe/Role",
+          "http://purl.obolibrary.org/obo/BFO_0000023"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#Site",
+        [
+          "http://purl.obolibrary.org/obo/BFO_0000029",
+          "http://rdfs.org/sioc/ns#Site",
+          "http://semanticscience.org/resource/SIO_000019"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#classification",
+        [
+          "http://dbpedia.org/ontology/classification",
+          "http://id.loc.gov/ontologies/bibframe/classification",
+          "https://www.ica.org/standards/RiC/ontology#classification"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#hasMember",
+        [
+          "http://iflastandards.info/ns/lrm/lrmoo/R10i_has_member",
+          "http://purl.obolibrary.org/obo/RO_0002351",
+          "http://purl.obolibrary.org/obo/STATO_0000115"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#hasMembership",
+        [
+          "http://dbpedia.org/ontology/membership",
+          "https://openminds.om-i.org/props/membership"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#hasPost",
+        [
+          "http://www.w3.org/ns/dcat#record"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#hasUnit",
+        [
+          "http://qudt.org/schema/qudt/hasUnit",
+          "http://semanticscience.org/resource/SIO_000221",
+          "http://www.cidoc-crm.org/cidoc-crm/P91_has_unit"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#heldBy",
+        [
+          "http://id.loc.gov/ontologies/bibframe/heldBy"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#identifier",
+        [
+          "http://purl.org/dc/elements/1.1/identifier",
+          "http://purl.org/dc/terms/identifier",
+          "http://id.loc.gov/ontologies/bibframe/identifiedBy"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#linkedTo",
+        [
+          "http://dbpedia.org/ontology/linkedTo"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#location",
+        [
+          "http://dbpedia.org/ontology/location",
+          "http://www.w3.org/2003/01/geo/wgs84_pos#location",
+          "http://www.w3.org/ns/locn#location"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#member",
+        [
+          "http://xmlns.com/foaf/0.1/member",
+          "http://dbpedia.org/ontology/member",
+          "https://openminds.om-i.org/props/member"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#memberOf",
+        [
+          "http://purl.obolibrary.org/obo/RO_0002350",
+          "http://rdfs.org/sioc/ns#member_of",
+          "https://openminds.om-i.org/props/memberOf"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#organization",
+        [
+          "http://www.w3.org/2006/vcard/ns#org",
+          "https://openminds.om-i.org/props/organization"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#purpose",
+        [
+          "http://dbpedia.org/ontology/purpose",
+          "http://www.loc.gov/premis/rdf/v3/purpose"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#resultedFrom",
+        [
+          "http://www.cidoc-crm.org/cidoc-crm/P123i_resulted_from"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#resultingOrganization",
+        [
+          "http://www.cidoc-crm.org/cidoc-crm/P123_resulted_in"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/org#role",
+        [
+          "http://dbpedia.org/ontology/role",
+          "http://id.loc.gov/ontologies/bibframe/role",
+          "http://www.w3.org/2006/vcard/ns#role"
+        ]
+      ]
+    ],
+    "seconds": 0.06
+  },
+  "saref": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/descritpion",
+        "original": "http://purl.org/dc/terms/description",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/2004/02/skos/core#exampel",
+        "original": "http://www.w3.org/2004/02/skos/core#example",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/modfiied",
+        "original": "http://purl.org/dc/terms/modified",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/2004/02/skos/core#ntoe",
+        "original": "http://www.w3.org/2004/02/skos/core#note",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/creatro",
+        "original": "http://purl.org/dc/terms/creator",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://purl.org/dc/terms/publisher",
+        "original": "http://purl.org/dc/terms/publisher",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "deprecated",
+        "iri": "http://www.w3.org/2006/time#inXSDDateTime",
+        "original": "http://www.w3.org/2006/time#inXSDDateTime",
+        "expected": "deprecated",
+        "got": "deprecated",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "deprecated",
+        "iri": "http://www.w3.org/2006/time#Year",
+        "original": "http://www.w3.org/2006/time#Year",
+        "expected": "deprecated",
+        "got": "deprecated",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/issued",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/license",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/source",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/title",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#historyNote",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#scopeNote",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "https://saref.etsi.org/core/narrower",
+        "original": "http://www.w3.org/2004/02/skos/core#narrower",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://www.w3.org/2004/02/skos/core#narrower"
+        ]
+      },
+      {
+        "local": "https://saref.etsi.org/core/TemporalEntity",
+        "original": "http://www.w3.org/2006/time#TemporalEntity",
+        "detected": true,
+        "rank": 2,
+        "candidates": [
+          "http://www.cidoc-crm.org/cidoc-crm/E2_Temporal_Entity",
+          "http://www.w3.org/2006/time#TemporalEntity"
+        ]
+      },
+      {
+        "local": "https://saref.etsi.org/core/broader",
+        "original": "http://www.w3.org/2004/02/skos/core#broader",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://www.w3.org/2004/02/skos/core#broader"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "https://saref.etsi.org/core/Actuation",
+        [
+          "http://www.w3.org/ns/sosa/Actuation"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Actuator",
+        [
+          "http://www.w3.org/ns/sosa/Actuator"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Command",
+        [
+          "http://dbpedia.org/ontology/command"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Device",
+        [
+          "http://dbpedia.org/ontology/Device",
+          "http://ontologies.atb-bremen.de/smashHitCore#Device",
+          "http://purl.obolibrary.org/obo/COB_0001300"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/FeatureOfInterest",
+        [
+          "http://www.w3.org/ns/sosa/FeatureOfInterest"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Function",
+        [
+          "http://purl.obolibrary.org/obo/BFO_0000034",
+          "http://semanticscience.org/resource/SIO_000017",
+          "http://www.ontology-of-units-of-measure.org/resource/om-2/Function"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Meter",
+        [
+          "http://purl.obolibrary.org/obo/UO_0000008"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Observation",
+        [
+          "http://www.cidoc-crm.org/extensions/crmsci/S27_Observation",
+          "https://w3id.org/biolink/vocab/KnowledgeLevelEnum#observation",
+          "http://purl.org/linked-data/cube#Observation"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Operation",
+        [
+          "http://edamontology.org/operation_0004"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Profile",
+        [
+          "https://w3id.org/dpv/pd/owl#Profile"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Property",
+        [
+          "https://schema.org/Property",
+          "http://www.w3.org/ns/ssn/Property"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/PropertyValue",
+        [
+          "https://schema.org/PropertyValue"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Sensor",
+        [
+          "http://www.w3.org/ns/sosa/Sensor"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Service",
+        [
+          "http://purl.org/dc/dcmitype/Service",
+          "http://purl.obolibrary.org/obo/OBI_0001173",
+          "https://openminds.om-i.org/types/Service"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/State",
+        [
+          "http://dbpedia.org/ontology/State",
+          "http://semanticscience.org/resource/SIO_000662",
+          "http://www.w3.org/ns/oa#State"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/Task",
+        [
+          "http://purl.org/nidash/nidm#Task",
+          "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#Task"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/UnitOfMeasure",
+        [
+          "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#UnitOfMeasure"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/consistsOf",
+        [
+          "http://www.cidoc-crm.org/cidoc-crm/P45_consists_of",
+          "http://www.cidoc-crm.org/cidoc-crm/P5_consists_of",
+          "http://www.cidoc-crm.org/cidoc-crm/P9_consists_of"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/consumes",
+        [
+          "https://w3id.org/biolink/vocab/consumes"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasFunction",
+        [
+          "http://edamontology.org/has_function",
+          "http://purl.obolibrary.org/obo/RO_0000085",
+          "http://rdfs.org/sioc/ns#has_function"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasIdentifier",
+        [
+          "http://edamontology.org/has_identifier",
+          "http://semanticscience.org/resource/SIO_000671",
+          "http://www.loc.gov/premis/rdf/v3/identifier"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasInput",
+        [
+          "http://dbpedia.org/ontology/hasInput",
+          "http://edamontology.org/has_input",
+          "http://purl.obolibrary.org/obo/RO_0002233"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasManufacturer",
+        [
+          "http://purl.org/goodrelations/v1#hasManufacturer",
+          "https://w3id.org/dpv/tech/owl#hasManufacturer"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasModel",
+        [
+          "http://purl.obolibrary.org/obo/RO_0002615",
+          "https://w3id.org/dpv/tech/owl#hasModel"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasOutput",
+        [
+          "http://edamontology.org/has_output",
+          "http://purl.obolibrary.org/obo/MFOEM_000213",
+          "http://purl.obolibrary.org/obo/RO_0002234"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasProperty",
+        [
+          "http://semanticscience.org/resource/SIO_000223",
+          "http://www.w3.org/ns/ssn/hasProperty"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasResult",
+        [
+          "http://www.w3.org/ns/sosa/hasResult"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasState",
+        [
+          "http://www.w3.org/ns/oa#hasState"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasTimestamp",
+        [
+          "http://purl.obolibrary.org/obo/IAO_0000581"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/hasValue",
+        [
+          "http://purl.obolibrary.org/obo/STATO_0000129",
+          "http://purl.org/goodrelations/v1#hasValue",
+          "http://semanticscience.org/resource/SIO_000300"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/isFunctionOf",
+        [
+          "http://edamontology.org/is_function_of",
+          "http://semanticscience.org/resource/SIO_000226"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/isObservedBy",
+        [
+          "http://www.w3.org/ns/sosa/isObservedBy"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/isProducedBy",
+        [
+          "http://www.cidoc-crm.org/cidoc-crm/P186i_is_produced_by"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/isPropertyOf",
+        [
+          "http://semanticscience.org/resource/SIO_000224",
+          "http://www.w3.org/ns/ssn/isPropertyOf"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/observes",
+        [
+          "http://www.w3.org/ns/sosa/observes"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/offers",
+        [
+          "http://purl.org/goodrelations/v1#offers",
+          "https://schema.org/offers"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/produces",
+        [
+          "http://dbpedia.org/ontology/produces",
+          "http://purl.obolibrary.org/obo/RO_0003000",
+          "https://w3id.org/biolink/vocab/produces"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/represents",
+        [
+          "http://semanticscience.org/resource/SIO_000210",
+          "http://www.cidoc-crm.org/cidoc-crm/P138_represents"
+        ]
+      ],
+      [
+        "https://saref.etsi.org/core/stores",
+        [
+          "http://www.cidoc-crm.org/extensions/crmdig/L19_stores"
+        ]
+      ]
+    ],
+    "seconds": 0.11
+  },
+  "sosa": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/desciption",
+        "original": "http://purl.org/dc/terms/description",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/2004/02/skos/core#dfeinition",
+        "original": "http://www.w3.org/2004/02/skos/core#definition",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/titlle",
+        "original": "http://purl.org/dc/terms/title",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/creaated",
+        "original": "http://purl.org/dc/terms/created",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/2004/02/skos/core#nte",
+        "original": "http://www.w3.org/2004/02/skos/core#note",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://purl.org/dc/terms/rights",
+        "original": "http://purl.org/dc/terms/rights",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/creator",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/license",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#example",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "http://www.w3.org/ns/sosa/Agent",
+        "original": "http://xmlns.com/foaf/0.1/Agent",
+        "detected": true,
+        "rank": 2,
+        "candidates": [
+          "http://purl.org/dc/terms/Agent",
+          "http://xmlns.com/foaf/0.1/Agent",
+          "http://dbpedia.org/ontology/Agent"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/sosa/name",
+        "original": "http://xmlns.com/foaf/0.1/name",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/name",
+          "http://dbpedia.org/ontology/book",
+          "http://dbpedia.org/ontology/name"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "http://www.w3.org/ns/sosa/Observation",
+        [
+          "http://www.cidoc-crm.org/extensions/crmsci/S27_Observation",
+          "https://w3id.org/biolink/vocab/KnowledgeLevelEnum#observation",
+          "http://purl.org/linked-data/cube#Observation"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/sosa/Platform",
+        [
+          "https://w3id.org/dpv/tech/owl#Platform"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/sosa/Procedure",
+        [
+          "http://semanticscience.org/resource/SIO_000999",
+          "https://w3id.org/biolink/vocab/Procedure"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/sosa/Result",
+        [
+          "http://dbpedia.org/ontology/result",
+          "https://schema.org/result"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/sosa/Sample",
+        [
+          "http://semanticscience.org/resource/SIO_001050",
+          "http://www.cidoc-crm.org/extensions/crmsci/S13_Sample",
+          "https://w3id.org/biolink/vocab/ResponseTargetEnum#sample"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/sosa/Sampling",
+        [
+          "http://semanticscience.org/resource/SIO_001049"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/sosa/isResultOf",
+        [
+          "http://semanticscience.org/resource/SIO_001157"
+        ]
+      ]
+    ],
+    "seconds": 0.04
+  },
+  "ssn": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/ns/sosa/Paltform",
+        "original": "http://www.w3.org/ns/sosa/Platform",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/creaetd",
+        "original": "http://purl.org/dc/terms/created",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/ns/sosa/hoss",
+        "original": "http://www.w3.org/ns/sosa/hosts",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/ns/sosa/isHosteddBy",
+        "original": "http://www.w3.org/ns/sosa/isHostedBy",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/vocab/vann/preferredNamespacUeri",
+        "original": "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "class_as_property",
+        "iri": "http://www.w3.org/ns/sosa/Actuator",
+        "original": "http://www.w3.org/ns/sosa/Actuator",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://www.w3.org/ns/sosa/hasSample",
+        "original": "http://www.w3.org/ns/sosa/hasSample",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/creator",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/description",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/license",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/rights",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/title",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#definition",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#example",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/ActuatableProperty",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Actuation",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Observation",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Procedure",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Result",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sample",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sampler",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sampling",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/Sensor",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/actsOnProperty",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/hasResult",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/isActedOnBy",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/isObservedBy",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/isResultOf",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/isSampleOf",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/madeActuation",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/madeByActuator",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/madeBySampler",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/madeBySensor",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/madeObservation",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/madeSampling",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/observedProperty",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/observes",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/phenomenonTime",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/ns/sosa/resultTime",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/Agent",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/name",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "http://www.w3.org/ns/ssn/usedProcedure",
+        "original": "http://www.w3.org/ns/sosa/usedProcedure",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://www.w3.org/ns/sosa/usedProcedure"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/ssn/FeatureOfInterest",
+        "original": "http://www.w3.org/ns/sosa/FeatureOfInterest",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://www.w3.org/ns/sosa/FeatureOfInterest"
+        ]
+      },
+      {
+        "local": "http://www.w3.org/ns/ssn/ObservableProperty",
+        "original": "http://www.w3.org/ns/sosa/ObservableProperty",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://www.w3.org/ns/sosa/ObservableProperty"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "http://www.w3.org/ns/ssn/Input",
+        [
+          "https://w3id.org/dpv/tech/owl#Input"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/Output",
+        [
+          "https://w3id.org/dpv/tech/owl#Output"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/Property",
+        [
+          "https://schema.org/Property"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/Stimulus",
+        [
+          "https://openminds.om-i.org/props/stimulus"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/System",
+        [
+          "http://purl.obolibrary.org/obo/RO_0002577",
+          "https://w3id.org/dpv/tech/owl#System"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/hasInput",
+        [
+          "http://dbpedia.org/ontology/hasInput",
+          "http://edamontology.org/has_input",
+          "http://purl.obolibrary.org/obo/RO_0002233"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/hasOutput",
+        [
+          "http://edamontology.org/has_output",
+          "http://purl.obolibrary.org/obo/MFOEM_000213",
+          "http://purl.obolibrary.org/obo/RO_0002234"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/hasProperty",
+        [
+          "http://semanticscience.org/resource/SIO_000223"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/implements",
+        [
+          "https://openminds.om-i.org/props/implements"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/isPropertyOf",
+        [
+          "http://semanticscience.org/resource/SIO_000224"
+        ]
+      ],
+      [
+        "http://www.w3.org/ns/ssn/isProxyFor",
+        [
+          "http://purl.obolibrary.org/obo/OBI_0000314"
+        ]
+      ]
+    ],
+    "seconds": 0.04
+  },
+  "time": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/2004/02/skos/core#cangeNote",
+        "original": "http://www.w3.org/2004/02/skos/core#changeNote",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/rigts",
+        "original": "http://purl.org/dc/terms/rights",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/contribuor",
+        "original": "http://purl.org/dc/terms/contributor",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://www.w3.org/2004/02/skos/core#noet",
+        "original": "http://www.w3.org/2004/02/skos/core#note",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/moified",
+        "original": "http://purl.org/dc/terms/modified",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "original": "http://www.w3.org/2004/02/skos/core#prefLabel",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/created",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/creator",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/isVersionOf",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/license",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#definition",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#editorialNote",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#historyNote",
+        "got": "valid"
+      },
+      {
+        "iri": "http://www.w3.org/2004/02/skos/core#scopeNote",
+        "got": "valid"
+      }
+    ],
+    "reuse": [],
+    "other_or029": [
+      [
+        "http://www.w3.org/2006/time#DayOfWeek",
+        [
+          "http://purl.org/goodrelations/v1#DayOfWeek",
+          "https://schema.org/DayOfWeek"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#Duration",
+        [
+          "http://purl.obolibrary.org/obo/PATO_0001309",
+          "http://uri.neuinfo.org/nif/nifstd/birnlex_2052",
+          "http://www.ebi.ac.uk/efo/EFO_0000433"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#Instant",
+        [
+          "http://semanticscience.org/resource/SIO_000418"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#Interval",
+        [
+          "http://semanticscience.org/resource/SIO_000417",
+          "http://semanticscience.org/resource/SIO_000944",
+          "http://semanticscience.org/resource/SIO_001246"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#TemporalDuration",
+        [
+          "https://w3id.org/dpv/owl#TemporalDuration"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#TemporalEntity",
+        [
+          "http://www.cidoc-crm.org/cidoc-crm/E2_Temporal_Entity"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#TimeZone",
+        [
+          "http://dbpedia.org/ontology/timeZone",
+          "http://www.w3.org/2006/vcard/ns#tz"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#before",
+        [
+          "http://purl.obolibrary.org/obo/RO_0002083"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#dayOfWeek",
+        [
+          "https://schema.org/dayOfWeek"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#hasDuration",
+        [
+          "http://purl.obolibrary.org/obo/ICO_0000183",
+          "https://w3id.org/dpv/owl#hasDuration"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#hour",
+        [
+          "http://purl.obolibrary.org/obo/UO_0000032",
+          "http://semanticscience.org/resource/SIO_000433"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#inside",
+        [
+          "http://www.opengis.net/ont/geosparql#ehInside"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#minute",
+        [
+          "http://purl.obolibrary.org/obo/UO_0000031",
+          "http://semanticscience.org/resource/SIO_000434"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#month",
+        [
+          "http://dbpedia.org/ontology/month"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#second",
+        [
+          "http://dbpedia.org/ontology/second"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#timeZone",
+        [
+          "http://dbpedia.org/ontology/timeZone",
+          "http://www.w3.org/2006/vcard/ns#tz"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#week",
+        [
+          "http://purl.obolibrary.org/obo/UO_0000034",
+          "http://semanticscience.org/resource/SIO_001354"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#year",
+        [
+          "http://dbpedia.org/ontology/year",
+          "http://www.europeana.eu/schemas/edm/year",
+          "https://openminds.om-i.org/props/year"
+        ]
+      ],
+      [
+        "http://www.w3.org/2006/time#years",
+        [
+          "http://dbpedia.org/ontology/years"
+        ]
+      ]
+    ],
+    "seconds": 0.08
+  },
+  "void": {
+    "rows": [
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/tyype",
+        "original": "http://purl.org/dc/terms/type",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/elements/1.1/creeator",
+        "original": "http://purl.org/dc/elements/1.1/creator",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/pbulisher",
+        "original": "http://purl.org/dc/terms/publisher",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://purl.org/dc/terms/desciption",
+        "original": "http://purl.org/dc/terms/description",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "typo",
+        "iri": "http://xmlns.com/foaf/0.1/hommepage",
+        "original": "http://xmlns.com/foaf/0.1/homepage",
+        "expected": "unverified",
+        "got": "unverified",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "class_as_property",
+        "iri": "http://xmlns.com/foaf/0.1/Person",
+        "original": "http://xmlns.com/foaf/0.1/Person",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "property_as_class",
+        "iri": "http://www.w3.org/ns/adms#status",
+        "original": "http://www.w3.org/ns/adms#status",
+        "expected": "type_not_declared",
+        "got": "type_not_declared",
+        "detected": true,
+        "flagged": true
+      },
+      {
+        "type": "deprecated",
+        "iri": "http://www.w3.org/ns/adms#schemeAgency",
+        "original": "http://www.w3.org/ns/adms#schemeAgency",
+        "expected": "deprecated",
+        "got": "deprecated",
+        "detected": true,
+        "flagged": true
+      }
+    ],
+    "negatives": [
+      {
+        "iri": "http://purl.org/dc/terms/Agent",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/created",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/modified",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/dc/terms/title",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespacePrefix",
+        "got": "valid"
+      },
+      {
+        "iri": "http://purl.org/vocab/vann/preferredNamespaceUri",
+        "got": "valid"
+      },
+      {
+        "iri": "http://xmlns.com/foaf/0.1/mbox",
+        "got": "valid"
+      }
+    ],
+    "reuse": [
+      {
+        "local": "http://rdfs.org/ns/void#Document",
+        "original": "http://xmlns.com/foaf/0.1/Document",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/Document",
+          "http://dbpedia.org/ontology/Document",
+          "http://purl.obolibrary.org/obo/IAO_0000310"
+        ]
+      },
+      {
+        "local": "http://rdfs.org/ns/void#name",
+        "original": "http://xmlns.com/foaf/0.1/name",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/name",
+          "http://dbpedia.org/ontology/book",
+          "http://dbpedia.org/ontology/name"
+        ]
+      },
+      {
+        "local": "http://rdfs.org/ns/void#member",
+        "original": "http://xmlns.com/foaf/0.1/member",
+        "detected": true,
+        "rank": 1,
+        "candidates": [
+          "http://xmlns.com/foaf/0.1/member",
+          "http://dbpedia.org/ontology/member",
+          "https://openminds.om-i.org/props/member"
+        ]
+      }
+    ],
+    "other_or029": [
+      [
+        "http://rdfs.org/ns/void#Dataset",
+        [
+          "http://www.w3.org/ns/dcat#Dataset",
+          "http://purl.org/dc/dcmitype/Dataset",
+          "http://id.loc.gov/ontologies/bibframe/Dataset"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#class",
+        [
+          "http://dbpedia.org/ontology/class"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#classes",
+        [
+          "http://dbpedia.org/ontology/classes"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#documents",
+        [
+          "http://www.cidoc-crm.org/cidoc-crm/P70_documents",
+          "https://www.ica.org/standards/RiC/ontology#documents"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#feature",
+        [
+          "http://dbpedia.org/ontology/feature",
+          "https://openminds.om-i.org/props/feature"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#properties",
+        [
+          "http://dbpedia.org/ontology/numberOfProperties"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#property",
+        [
+          "https://schema.org/Property",
+          "http://www.w3.org/ns/ssn/Property"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#target",
+        [
+          "http://www.w3.org/ns/odrl/2/target",
+          "https://schema.org/target"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#triples",
+        [
+          "http://dbpedia.org/ontology/numberOfTriples"
+        ]
+      ],
+      [
+        "http://rdfs.org/ns/void#vocabulary",
+        [
+          "http://semanticscience.org/resource/SIO_001080"
+        ]
+      ]
+    ],
+    "seconds": 0.03
+  }
+}
