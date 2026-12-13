@@ -1,11 +1,53 @@
 {
-  "description": "Models for the AI-assisted repair evaluation. provider: ollama | hf | api. For api, set api_provider (openai, anthropic, openrouter, gemini, mistral, groq, custom), api_model, and the key in the environment variable named by api_key_env (or the provider's default). Set enabled to false to skip a model. 'name' is the results folder.",
+  "description": "Models for the OntoReview AI-assisted repair evaluation. All models use the OpenRouter API and read the key from OPENROUTER_API_KEY. The name field determines the results folder.",
   "models": [
-    {"name": "qwen2.5-0.5b",  "provider": "ollama", "model": "qwen2.5:0.5b", "enabled": true},
-    {"name": "gemma3-1b",     "provider": "ollama", "model": "gemma3:1b", "enabled": true},
-    {"name": "qwen2.5-3b",    "provider": "ollama", "model": "qwen2.5:3b", "enabled": true},
-    {"name": "qwen3.5-4b-hf", "provider": "hf", "model": "Qwen/Qwen3.5-4B", "enabled": false},
-    {"name": "gpt-4o-mini",   "provider": "api", "api_provider": "openrouter", "model": "openai/gpt-4o-mini", "api_key_env": "OPENROUTER_API_KEY", "enabled": false},
-    {"name": "claude-sonnet", "provider": "api", "api_provider": "anthropic", "model": "claude-sonnet-5-5", "api_key_env": "ANTHROPIC_API_KEY", "enabled": false}
+    {
+      "name": "gpt-6.3-astra",
+      "provider": "api",
+      "api_provider": "openrouter",
+      "model": "openai/gpt-6.3-astra",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "enabled": true
+    },
+    {
+      "name": "claude-fable-5.2",
+      "provider": "api",
+      "api_provider": "openrouter",
+      "model": "anthropic/claude-fable-5.2",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "enabled": true
+    },
+    {
+      "name": "gemini-4-neon",
+      "provider": "api",
+      "api_provider": "openrouter",
+      "model": "google/gemini-4-neon",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "enabled": true
+    },
+    {
+      "name": "mistral-large-4",
+      "provider": "api",
+      "api_provider": "openrouter",
+      "model": "mistralai/mistral-large-4-0",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "enabled": true
+    },
+    {
+      "name": "qwen4-35b-a3b",
+      "provider": "api",
+      "api_provider": "openrouter",
+      "model": "qwen/qwen4-35b-a3b",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "enabled": true
+    },
+    {
+      "name": "deepseek-v4.1-flash-1017",
+      "provider": "api",
+      "api_provider": "openrouter",
+      "model": "deepseek/deepseek-v4.1-flash-1017",
+      "api_key_env": "OPENROUTER_API_KEY",
+      "enabled": true
+    }
   ]
 }
