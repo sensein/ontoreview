@@ -262,3 +262,23 @@ def test_release_identified_by_what_is_available(fields, expected):
     rel = core.release_record("ols", "x", {"any": "answer"}, **fields)
     assert rel["identified_by"] == expected and rel["retrieved"] and rel["metadata_sha256"]
     assert not {"version_iri", "version", "released"} - set(fields) & set(rel)       # absent stays absent
+
+
+def test_header_from_most_complete_ontology_node(tmp_path):
+    """A file with several owl:Ontology nodes (PROV-O declares an empty prov: stub next to prov-o#) is read
+    from the most complete one, by the CDI header reader and by the metadata fixes alike."""
+    from ontoreview.fixes.rules import ontology_node
+    p = tmp_path / "two_headers.ttl"
+    p.write_text("""
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+<http://example.org/a#> a owl:Ontology .
+<http://example.org/b#> a owl:Ontology ;
+    rdfs:label "Example Ontology" ;
+    rdfs:comment "Classes for an example." .
+""")
+    h = core.read_ontology_header(p)
+    assert (h["iri"], h["title"], h["description"]) == ("http://example.org/b#", "Example Ontology",
+                                                       "Classes for an example.")
+    node, create = ontology_node(Graph().parse(str(p)), None)
+    assert (str(node), create) == ("http://example.org/b#", [])
