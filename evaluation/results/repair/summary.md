@@ -48,11 +48,11 @@ Semantic similarity: cosine of `sentence-transformers/all-mpnet-base-v2` embeddi
 | mistral-large-4 | gufo | 49 | 100% | 100% | 87% | 0.57 | 0% | 0% | 8% | 92% | 0.16 | 0.14 | 25.3 |
 | mistral-large-4 | iao | 50 | 100% | 100% | 100% | 0.73 | 4% | 28% | 32% | 36% | 0.40 | 0.37 | 15.5 |
 | mistral-large-4 | ogms | 50 | 100% | 100% | 100% | 0.73 | 6% | 28% | 30% | 36% | 0.34 | 0.31 | 17.7 |
-| mistral-large-4 | org | 1 | 100% | 100% | 100% | 0.60 | 0% | 0% | 0% | 100% | 0.12 | 0.10 | 15.3 |
-| mistral-large-4 | prov | 0 | — | — | — | — | — | — | — | — | nan | nan | nan |
-| mistral-large-4 | saref | 0 | — | — | — | — | — | — | — | — | nan | nan | nan |
-| mistral-large-4 | time | 0 | — | — | — | — | — | — | — | — | nan | nan | nan |
-| mistral-large-4 | **all** | 187 | 100% | 100% | 90% | 0.68 | 3% | 18% | 28% | 52% | 0.31 | 0.30 | 19.4 |
+| mistral-large-4 | org | 9 | 100% | 100% | 100% | 0.67 | 0% | 11% | 44% | 44% | 0.17 | 0.17 | 18.0 |
+| mistral-large-4 | prov | 30 | 100% | 100% | 91% | 0.60 | 0% | 3% | 13% | 83% | 0.40 | 0.39 | 25.4 |
+| mistral-large-4 | saref | 29 | 100% | 100% | 100% | 0.58 | 3% | 0% | 14% | 83% | 0.20 | 0.15 | 28.8 |
+| mistral-large-4 | time | 18 | 100% | 100% | 86% | 0.71 | 0% | 28% | 17% | 56% | 0.26 | 0.26 | 25.7 |
+| mistral-large-4 | **all** | 272 | 100% | 100% | 90% | 0.66 | 2% | 15% | 25% | 58% | 0.30 | 0.29 | 21.4 |
 | qwen4-35b-a3b | duo | 37 | 100% | 100% | 68% | 0.66 | 3% | 3% | 38% | 57% | 0.30 | 0.34 | 14.8 |
 | qwen4-35b-a3b | gufo | 49 | 100% | 100% | 70% | 0.57 | 0% | 0% | 2% | 98% | 0.16 | 0.13 | 11.0 |
 | qwen4-35b-a3b | iao | 50 | 100% | 100% | 100% | 0.70 | 0% | 22% | 32% | 46% | 0.29 | 0.28 | 13.2 |
@@ -99,21 +99,22 @@ Semantic similarity: cosine of `sentence-transformers/all-mpnet-base-v2` embeddi
 | deepseek-v4.1-flash-1017 | time | range | 30 | 100% | 90% | 93% | 93% | 0 | — | 5.8 |
 | deepseek-v4.1-flash-1017 | **all** | domain | 174 | 100% | 91% | 93% | 93% | 0 | — | 6.9 |
 | deepseek-v4.1-flash-1017 | **all** | range | 163 | 100% | 93% | 93% | 94% | 2 | 0% | 2.9 |
-| gemini-4-neon | dcat | domain | 5 | 100% | 100% | 100% | 100% | 0 | — | 9.4 |
-| gemini-4-neon | dcat | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | gufo | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | gufo | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | iao | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | iao | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | org | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | org | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | prov | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | prov | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | saref | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | saref | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | time | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | time | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | **all** | domain | 5 | 100% | 100% | 100% | 100% | 0 | — | 9.4 |
+| gemini-4-neon | dcat | domain | 17 | 100% | 100% | 100% | 100% | 0 | — | 9.6 |
+| gemini-4-neon | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 9.8 |
+| gemini-4-neon | gufo | domain | 30 | 100% | 100% | 100% | 100% | 0 | — | 9.1 |
+| gemini-4-neon | gufo | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 7.7 |
+| gemini-4-neon | iao | domain | 12 | 100% | 92% | 100% | 100% | 0 | — | 15.0 |
+| gemini-4-neon | iao | range | 8 | 100% | 75% | 88% | 100% | 1 | 0% | 19.5 |
+| gemini-4-neon | org | domain | 25 | 100% | 100% | 100% | 100% | 0 | — | 8.2 |
+| gemini-4-neon | org | range | 24 | 100% | 100% | 100% | 100% | 0 | — | 8.0 |
+| gemini-4-neon | prov | domain | 30 | 100% | 100% | 100% | 100% | 0 | — | 9.2 |
+| gemini-4-neon | prov | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 9.0 |
+| gemini-4-neon | saref | domain | 30 | 100% | 93% | 100% | 100% | 0 | — | 9.8 |
+| gemini-4-neon | saref | range | 30 | 100% | 93% | 97% | 100% | 1 | 0% | 14.0 |
+| gemini-4-neon | time | domain | 30 | 100% | 100% | 100% | 100% | 0 | — | 8.5 |
+| gemini-4-neon | time | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 8.4 |
+| gemini-4-neon | **all** | domain | 174 | 100% | 98% | 100% | 100% | 0 | — | 9.5 |
+| gemini-4-neon | **all** | range | 163 | 100% | 98% | 99% | 100% | 2 | 0% | 10.0 |
 | gpt-6.3-astra | dcat | domain | 17 | 100% | 100% | 100% | 100% | 0 | — | 2.2 |
 | gpt-6.3-astra | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 2.4 |
 | gpt-6.3-astra | gufo | domain | 30 | 100% | 100% | 100% | 100% | 0 | — | 2.2 |
@@ -130,20 +131,22 @@ Semantic similarity: cosine of `sentence-transformers/all-mpnet-base-v2` embeddi
 | gpt-6.3-astra | time | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 2.4 |
 | gpt-6.3-astra | **all** | domain | 174 | 100% | 98% | 98% | 98% | 0 | — | 2.3 |
 | gpt-6.3-astra | **all** | range | 163 | 100% | 96% | 98% | 99% | 2 | 0% | 2.3 |
-| mistral-large-4 | dcat | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | dcat | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | gufo | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | gufo | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | iao | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | iao | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | org | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | org | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | prov | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | prov | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | saref | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | saref | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | time | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | time | range | 0 | — | — | — | — | 0 | — | nan |
+| mistral-large-4 | dcat | domain | 17 | 100% | 100% | 100% | 100% | 0 | — | 13.9 |
+| mistral-large-4 | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 11.1 |
+| mistral-large-4 | gufo | domain | 30 | 100% | 97% | 97% | 97% | 0 | — | 20.1 |
+| mistral-large-4 | gufo | range | 30 | 100% | 93% | 97% | 97% | 0 | — | 14.5 |
+| mistral-large-4 | iao | domain | 12 | 100% | 83% | 100% | 100% | 0 | — | 22.0 |
+| mistral-large-4 | iao | range | 8 | 100% | 62% | 75% | 86% | 1 | 0% | 34.8 |
+| mistral-large-4 | org | domain | 25 | 100% | 92% | 96% | 96% | 0 | — | 18.4 |
+| mistral-large-4 | org | range | 24 | 100% | 96% | 96% | 96% | 0 | — | 13.9 |
+| mistral-large-4 | prov | domain | 30 | 100% | 90% | 90% | 90% | 0 | — | 13.8 |
+| mistral-large-4 | prov | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 10.0 |
+| mistral-large-4 | saref | domain | 30 | 100% | 93% | 93% | 93% | 0 | — | 13.3 |
+| mistral-large-4 | saref | range | 30 | 100% | 90% | 90% | 93% | 1 | 0% | 9.8 |
+| mistral-large-4 | time | domain | 30 | 100% | 70% | 83% | 83% | 0 | — | 21.9 |
+| mistral-large-4 | time | range | 30 | 100% | 97% | 97% | 97% | 0 | — | 13.5 |
+| mistral-large-4 | **all** | domain | 174 | 100% | 89% | 93% | 93% | 0 | — | 17.4 |
+| mistral-large-4 | **all** | range | 163 | 100% | 94% | 95% | 96% | 2 | 0% | 13.3 |
 | qwen4-35b-a3b | dcat | domain | 17 | 94% | 88% | 88% | 88% | 0 | — | 2.7 |
 | qwen4-35b-a3b | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 4.6 |
 | qwen4-35b-a3b | gufo | domain | 30 | 100% | 87% | 93% | 93% | 0 | — | 4.7 |
@@ -197,22 +200,22 @@ Semantic similarity: cosine of `sentence-transformers/all-mpnet-base-v2` embeddi
 | claude-fable-5.2 | time | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 3.9 |
 | claude-fable-5.2 | **all** | domain | 174 | 100% | 92% | 95% | 97% | 4 | 0% | 4.5 |
 | claude-fable-5.2 | **all** | range | 163 | 99% | 93% | 96% | 98% | 4 | 0% | 4.1 |
-| deepseek-v4.1-flash-1017 | dcat | domain | 17 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | dcat | range | 11 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | gufo | domain | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | gufo | range | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | iao | domain | 12 | 0% | 0% | 0% | 0% | 3 | 0% | 0.2 |
-| deepseek-v4.1-flash-1017 | iao | range | 8 | 0% | 0% | 0% | 0% | 2 | 0% | 0.2 |
-| deepseek-v4.1-flash-1017 | org | domain | 25 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | org | range | 24 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | prov | domain | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | prov | range | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | saref | domain | 30 | 0% | 0% | 0% | 0% | 1 | 0% | 0.2 |
-| deepseek-v4.1-flash-1017 | saref | range | 30 | 0% | 0% | 0% | 0% | 2 | 0% | 0.2 |
-| deepseek-v4.1-flash-1017 | time | domain | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | time | range | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| deepseek-v4.1-flash-1017 | **all** | domain | 174 | 0% | 0% | 0% | 0% | 4 | 0% | 0.2 |
-| deepseek-v4.1-flash-1017 | **all** | range | 163 | 0% | 0% | 0% | 0% | 4 | 0% | 0.2 |
+| deepseek-v4.1-flash-1017 | dcat | domain | 17 | 100% | 100% | 100% | 100% | 0 | — | 2.9 |
+| deepseek-v4.1-flash-1017 | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 1.7 |
+| deepseek-v4.1-flash-1017 | gufo | domain | 30 | 100% | 53% | 53% | 53% | 0 | — | 29.9 |
+| deepseek-v4.1-flash-1017 | gufo | range | 30 | 97% | 70% | 70% | 70% | 0 | — | 47.0 |
+| deepseek-v4.1-flash-1017 | iao | domain | 1 | 100% | 100% | 100% | 100% | 0 | — | 6.7 |
+| deepseek-v4.1-flash-1017 | iao | range | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | org | domain | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | org | range | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | prov | domain | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | prov | range | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | saref | domain | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | saref | range | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | time | domain | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | time | range | 0 | — | — | — | — | 0 | — | nan |
+| deepseek-v4.1-flash-1017 | **all** | domain | 48 | 100% | 71% | 71% | 71% | 0 | — | 19.9 |
+| deepseek-v4.1-flash-1017 | **all** | range | 41 | 98% | 78% | 78% | 78% | 0 | — | 34.9 |
 | gemini-4-neon | dcat | domain | 17 | 100% | 100% | 100% | 100% | 0 | — | 10.4 |
 | gemini-4-neon | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 9.8 |
 | gemini-4-neon | gufo | domain | 30 | 100% | 100% | 100% | 100% | 0 | — | 10.7 |
@@ -221,14 +224,14 @@ Semantic similarity: cosine of `sentence-transformers/all-mpnet-base-v2` embeddi
 | gemini-4-neon | iao | range | 8 | 100% | 62% | 75% | 100% | 2 | 0% | 24.5 |
 | gemini-4-neon | org | domain | 25 | 100% | 100% | 100% | 100% | 0 | — | 8.5 |
 | gemini-4-neon | org | range | 24 | 100% | 100% | 100% | 100% | 0 | — | 8.4 |
-| gemini-4-neon | prov | domain | 2 | 100% | 100% | 100% | 100% | 0 | — | 13.5 |
-| gemini-4-neon | prov | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | saref | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | saref | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | time | domain | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | time | range | 0 | — | — | — | — | 0 | — | nan |
-| gemini-4-neon | **all** | domain | 86 | 100% | 95% | 97% | 100% | 3 | 0% | 11.9 |
-| gemini-4-neon | **all** | range | 73 | 100% | 96% | 97% | 100% | 2 | 0% | 11.0 |
+| gemini-4-neon | prov | domain | 30 | 100% | 100% | 100% | 100% | 0 | — | 10.2 |
+| gemini-4-neon | prov | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 8.4 |
+| gemini-4-neon | saref | domain | 30 | 100% | 93% | 97% | 100% | 1 | 0% | 17.1 |
+| gemini-4-neon | saref | range | 30 | 100% | 87% | 93% | 100% | 2 | 0% | 10.8 |
+| gemini-4-neon | time | domain | 30 | 100% | 100% | 100% | 100% | 0 | — | 8.7 |
+| gemini-4-neon | time | range | 30 | 100% | 100% | 100% | 100% | 0 | — | 8.5 |
+| gemini-4-neon | **all** | domain | 174 | 100% | 97% | 98% | 100% | 4 | 0% | 11.9 |
+| gemini-4-neon | **all** | range | 163 | 100% | 96% | 98% | 100% | 4 | 0% | 10.0 |
 | gpt-6.3-astra | dcat | domain | 17 | 100% | 100% | 100% | 100% | 0 | — | 1.9 |
 | gpt-6.3-astra | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 2.0 |
 | gpt-6.3-astra | gufo | domain | 30 | 100% | 93% | 100% | 100% | 0 | — | 2.8 |
@@ -247,36 +250,20 @@ Semantic similarity: cosine of `sentence-transformers/all-mpnet-base-v2` embeddi
 | gpt-6.3-astra | **all** | range | 163 | 99% | 95% | 96% | 98% | 4 | 0% | 2.1 |
 | mistral-large-4 | dcat | domain | 17 | 100% | 82% | 82% | 82% | 0 | — | 16.2 |
 | mistral-large-4 | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 13.7 |
-| mistral-large-4 | gufo | domain | 12 | 100% | 25% | 25% | 25% | 0 | — | 34.1 |
-| mistral-large-4 | gufo | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | iao | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | iao | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | org | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | org | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | prov | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | prov | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | saref | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | saref | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | time | domain | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | time | range | 0 | — | — | — | — | 0 | — | nan |
-| mistral-large-4 | **all** | domain | 29 | 100% | 59% | 59% | 59% | 0 | — | 23.6 |
-| mistral-large-4 | **all** | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 13.7 |
-| qwen4-35b-a3b | dcat | domain | 17 | 100% | 82% | 88% | 88% | 0 | — | 4.7 |
-| qwen4-35b-a3b | dcat | range | 11 | 100% | 100% | 100% | 100% | 0 | — | 4.6 |
-| qwen4-35b-a3b | gufo | domain | 30 | 13% | 7% | 7% | 7% | 0 | — | 13.3 |
-| qwen4-35b-a3b | gufo | range | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| qwen4-35b-a3b | iao | domain | 12 | 0% | 0% | 0% | 0% | 3 | 0% | 0.2 |
-| qwen4-35b-a3b | iao | range | 8 | 0% | 0% | 0% | 0% | 2 | 0% | 0.2 |
-| qwen4-35b-a3b | org | domain | 25 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| qwen4-35b-a3b | org | range | 24 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| qwen4-35b-a3b | prov | domain | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| qwen4-35b-a3b | prov | range | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| qwen4-35b-a3b | saref | domain | 30 | 0% | 0% | 0% | 0% | 1 | 0% | 0.2 |
-| qwen4-35b-a3b | saref | range | 30 | 0% | 0% | 0% | 0% | 2 | 0% | 0.2 |
-| qwen4-35b-a3b | time | domain | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| qwen4-35b-a3b | time | range | 30 | 0% | 0% | 0% | 0% | 0 | — | 0.2 |
-| qwen4-35b-a3b | **all** | domain | 174 | 12% | 9% | 10% | 10% | 4 | 0% | 2.9 |
-| qwen4-35b-a3b | **all** | range | 163 | 7% | 7% | 7% | 7% | 4 | 0% | 0.5 |
+| mistral-large-4 | gufo | domain | 30 | 100% | 53% | 57% | 57% | 0 | — | 28.3 |
+| mistral-large-4 | gufo | range | 30 | 100% | 80% | 80% | 80% | 0 | — | 26.4 |
+| mistral-large-4 | iao | domain | 12 | 100% | 50% | 58% | 78% | 3 | 0% | 34.3 |
+| mistral-large-4 | iao | range | 8 | 100% | 50% | 50% | 67% | 2 | 0% | 24.5 |
+| mistral-large-4 | org | domain | 25 | 100% | 84% | 92% | 92% | 0 | — | 24.5 |
+| mistral-large-4 | org | range | 24 | 100% | 88% | 92% | 92% | 0 | — | 14.5 |
+| mistral-large-4 | prov | domain | 30 | 100% | 77% | 80% | 80% | 0 | — | 24.3 |
+| mistral-large-4 | prov | range | 30 | 100% | 97% | 97% | 97% | 0 | — | 10.3 |
+| mistral-large-4 | saref | domain | 30 | 100% | 60% | 63% | 66% | 1 | 0% | 27.0 |
+| mistral-large-4 | saref | range | 30 | 100% | 73% | 77% | 82% | 2 | 0% | 16.6 |
+| mistral-large-4 | time | domain | 30 | 100% | 60% | 70% | 70% | 0 | — | 23.6 |
+| mistral-large-4 | time | range | 30 | 100% | 80% | 80% | 80% | 0 | — | 16.9 |
+| mistral-large-4 | **all** | domain | 174 | 100% | 67% | 72% | 74% | 4 | 0% | 25.3 |
+| mistral-large-4 | **all** | range | 163 | 100% | 83% | 84% | 86% | 4 | 0% | 17.2 |
 | ranking-only (no model) | dcat | domain | 17 | 100% | 24% | 53% | 53% | 0 | — | 0.0 |
 | ranking-only (no model) | dcat | range | 11 | 100% | 73% | 73% | 73% | 0 | — | 0.0 |
 | ranking-only (no model) | gufo | domain | 30 | 100% | 0% | 0% | 0% | 0 | — | 0.0 |
