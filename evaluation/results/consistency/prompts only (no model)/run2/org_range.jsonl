@@ -1,0 +1,10 @@
+{"iri": "http://www.w3.org/ns/org#basedAt", "which": "range", "gold": ["http://www.w3.org/ns/org#Site"], "answered": true, "chosen": [], "prompt_sha256": "aaf5296147d23805"}
+{"iri": "http://www.w3.org/ns/org#hasMembership", "which": "range", "gold": ["http://www.w3.org/ns/org#Membership"], "answered": true, "chosen": [], "prompt_sha256": "53ff9f46903e441a"}
+{"iri": "http://www.w3.org/ns/org#hasPrimarySite", "which": "range", "gold": ["http://www.w3.org/ns/org#Site"], "answered": true, "chosen": [], "prompt_sha256": "9de951644addb8c5"}
+{"iri": "http://www.w3.org/ns/org#hasRegisteredSite", "which": "range", "gold": ["http://www.w3.org/ns/org#Site"], "answered": true, "chosen": [], "prompt_sha256": "29c60ece5ee68604"}
+{"iri": "http://www.w3.org/ns/org#hasSubOrganization", "which": "range", "gold": ["http://www.w3.org/ns/org#Organization"], "answered": true, "chosen": [], "prompt_sha256": "8e80960ad73c6c94"}
+{"iri": "http://www.w3.org/ns/org#hasUnit", "which": "range", "gold": ["http://www.w3.org/ns/org#OrganizationalUnit"], "answered": true, "chosen": [], "prompt_sha256": "63b9c2e9ae42ccdd"}
+{"iri": "http://www.w3.org/ns/org#headOf", "which": "range", "gold": ["http://www.w3.org/ns/org#Organization"], "answered": true, "chosen": [], "prompt_sha256": "d1278b0e727324ce"}
+{"iri": "http://www.w3.org/ns/org#resultedFrom", "which": "range", "gold": ["http://www.w3.org/ns/org#ChangeEvent"], "answered": true, "chosen": [], "prompt_sha256": "49fb6b6a8ca18e84"}
+{"iri": "http://www.w3.org/ns/org#subOrganizationOf", "which": "range", "gold": ["http://www.w3.org/ns/org#Organization"], "answered": true, "chosen": [], "prompt_sha256": "ea9ac13a282185e9"}
+{"iri": "http://www.w3.org/ns/org#transitiveSubOrganizationOf", "which": "range", "gold": ["http://www.w3.org/ns/org#Organization"], "answered": true, "chosen": [], "prompt_sha256": "d6a35a27cfbbfbf2"}
