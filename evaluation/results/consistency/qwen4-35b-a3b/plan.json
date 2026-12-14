@@ -1,0 +1,171 @@
+{
+  "runs": 3,
+  "files": {
+    "dcat_domain.jsonl": [
+      "http://www.w3.org/ns/dcat#accessURL",
+      "http://www.w3.org/ns/dcat#catalog",
+      "http://www.w3.org/ns/dcat#dataset",
+      "http://www.w3.org/ns/dcat#distribution",
+      "http://www.w3.org/ns/dcat#downloadURL",
+      "http://www.w3.org/ns/dcat#endpointDescription",
+      "http://www.w3.org/ns/dcat#mediaType",
+      "http://www.w3.org/ns/dcat#packageFormat",
+      "http://www.w3.org/ns/dcat#resource",
+      "http://www.w3.org/ns/dcat#service"
+    ],
+    "dcat_range.jsonl": [
+      "http://www.w3.org/ns/dcat#accessService",
+      "http://www.w3.org/ns/dcat#catalog",
+      "http://www.w3.org/ns/dcat#dataset",
+      "http://www.w3.org/ns/dcat#distribution",
+      "http://www.w3.org/ns/dcat#hadRole",
+      "http://www.w3.org/ns/dcat#qualifiedRelation",
+      "http://www.w3.org/ns/dcat#record",
+      "http://www.w3.org/ns/dcat#resource",
+      "http://www.w3.org/ns/dcat#servesDataset",
+      "http://www.w3.org/ns/dcat#spatialResolutionInMeters"
+    ],
+    "gufo_domain.jsonl": [
+      "http://purl.org/nemo/gufo#broughtAbout",
+      "http://purl.org/nemo/gufo#concernsRelatedEndurant",
+      "http://purl.org/nemo/gufo#concernsRelationshipType",
+      "http://purl.org/nemo/gufo#hasEndPoint",
+      "http://purl.org/nemo/gufo#hasQualityValue",
+      "http://purl.org/nemo/gufo#isEventProperPartOf",
+      "http://purl.org/nemo/gufo#isSituationProperPartOf",
+      "http://purl.org/nemo/gufo#isSubQuantityOf",
+      "http://purl.org/nemo/gufo#mediates",
+      "http://purl.org/nemo/gufo#wasTerminatedIn"
+    ],
+    "gufo_range.jsonl": [
+      "http://purl.org/nemo/gufo#concernsNonRigidType",
+      "http://purl.org/nemo/gufo#constitutes",
+      "http://purl.org/nemo/gufo#inheresIn",
+      "http://purl.org/nemo/gufo#isDerivedFrom",
+      "http://purl.org/nemo/gufo#isEventProperPartOf",
+      "http://purl.org/nemo/gufo#manifestedIn",
+      "http://purl.org/nemo/gufo#standsIn",
+      "http://purl.org/nemo/gufo#standsInQualifiedRelationship",
+      "http://purl.org/nemo/gufo#wasCreatedIn",
+      "http://purl.org/nemo/gufo#wasTerminatedIn"
+    ],
+    "iao_domain.jsonl": [
+      "http://purl.obolibrary.org/obo/IAO_0000004",
+      "http://purl.obolibrary.org/obo/IAO_0000219",
+      "http://purl.obolibrary.org/obo/IAO_0000221",
+      "http://purl.obolibrary.org/obo/IAO_0000235",
+      "http://purl.obolibrary.org/obo/IAO_0000404",
+      "http://purl.obolibrary.org/obo/IAO_0000405",
+      "http://purl.obolibrary.org/obo/IAO_0000406",
+      "http://purl.obolibrary.org/obo/IAO_0000407",
+      "http://purl.obolibrary.org/obo/IAO_0000581",
+      "http://purl.obolibrary.org/obo/IAO_0000583"
+    ],
+    "iao_range.jsonl": [
+      "http://purl.obolibrary.org/obo/IAO_0000004",
+      "http://purl.obolibrary.org/obo/IAO_0000039",
+      "http://purl.obolibrary.org/obo/IAO_0000219",
+      "http://purl.obolibrary.org/obo/IAO_0000221",
+      "http://purl.obolibrary.org/obo/IAO_0000235",
+      "http://purl.obolibrary.org/obo/IAO_0000407",
+      "http://purl.obolibrary.org/obo/IAO_0000413",
+      "http://purl.obolibrary.org/obo/IAO_0000581"
+    ],
+    "org_domain.jsonl": [
+      "http://www.w3.org/ns/org#changedBy",
+      "http://www.w3.org/ns/org#classification",
+      "http://www.w3.org/ns/org#hasMember",
+      "http://www.w3.org/ns/org#hasSite",
+      "http://www.w3.org/ns/org#hasSubOrganization",
+      "http://www.w3.org/ns/org#linkedTo",
+      "http://www.w3.org/ns/org#organization",
+      "http://www.w3.org/ns/org#postIn",
+      "http://www.w3.org/ns/org#subOrganizationOf",
+      "http://www.w3.org/ns/org#unitOf"
+    ],
+    "org_range.jsonl": [
+      "http://www.w3.org/ns/org#basedAt",
+      "http://www.w3.org/ns/org#hasMembership",
+      "http://www.w3.org/ns/org#hasPrimarySite",
+      "http://www.w3.org/ns/org#hasRegisteredSite",
+      "http://www.w3.org/ns/org#hasSubOrganization",
+      "http://www.w3.org/ns/org#hasUnit",
+      "http://www.w3.org/ns/org#headOf",
+      "http://www.w3.org/ns/org#resultedFrom",
+      "http://www.w3.org/ns/org#subOrganizationOf",
+      "http://www.w3.org/ns/org#transitiveSubOrganizationOf"
+    ],
+    "prov_domain.jsonl": [
+      "http://www.w3.org/ns/prov#hadActivity",
+      "http://www.w3.org/ns/prov#hadMember",
+      "http://www.w3.org/ns/prov#qualifiedDerivation",
+      "http://www.w3.org/ns/prov#qualifiedInvalidation",
+      "http://www.w3.org/ns/prov#qualifiedPrimarySource",
+      "http://www.w3.org/ns/prov#specializationOf",
+      "http://www.w3.org/ns/prov#used",
+      "http://www.w3.org/ns/prov#value",
+      "http://www.w3.org/ns/prov#wasAssociatedWith",
+      "http://www.w3.org/ns/prov#wasStartedBy"
+    ],
+    "prov_range.jsonl": [
+      "http://www.w3.org/ns/prov#atLocation",
+      "http://www.w3.org/ns/prov#generated",
+      "http://www.w3.org/ns/prov#hadMember",
+      "http://www.w3.org/ns/prov#hadRole",
+      "http://www.w3.org/ns/prov#qualifiedCommunication",
+      "http://www.w3.org/ns/prov#qualifiedEnd",
+      "http://www.w3.org/ns/prov#qualifiedStart",
+      "http://www.w3.org/ns/prov#used",
+      "http://www.w3.org/ns/prov#wasInformedBy",
+      "http://www.w3.org/ns/prov#wasInvalidatedBy"
+    ],
+    "saref_domain.jsonl": [
+      "https://saref.etsi.org/core/hasFunctionOfInterest",
+      "https://saref.etsi.org/core/hasResult",
+      "https://saref.etsi.org/core/hasStateOfInterest",
+      "https://saref.etsi.org/core/isAccomplishedBy",
+      "https://saref.etsi.org/core/isCommandOfInterestOf",
+      "https://saref.etsi.org/core/isFunctionOf",
+      "https://saref.etsi.org/core/isStateOfInterestOf",
+      "https://saref.etsi.org/core/offers",
+      "https://saref.etsi.org/core/profileHasPrice",
+      "https://saref.etsi.org/core/whenPropertyValue"
+    ],
+    "saref_range.jsonl": [
+      "https://saref.etsi.org/core/hasFunctionKind",
+      "https://saref.etsi.org/core/hasFunctionOfInterest",
+      "https://saref.etsi.org/core/hasProperty",
+      "https://saref.etsi.org/core/hasPropertyKind",
+      "https://saref.etsi.org/core/hasPropertyOfInterest",
+      "https://saref.etsi.org/core/hasStateKind",
+      "https://saref.etsi.org/core/isCommandOfInterestOf",
+      "https://saref.etsi.org/core/isFunctionOfInterestOf",
+      "https://saref.etsi.org/core/isPropertyOfInterestOf",
+      "https://saref.etsi.org/core/madeExecution"
+    ],
+    "time_domain.jsonl": [
+      "http://www.w3.org/2006/time#after",
+      "http://www.w3.org/2006/time#hour",
+      "http://www.w3.org/2006/time#inXSDgYear",
+      "http://www.w3.org/2006/time#intervalAfter",
+      "http://www.w3.org/2006/time#intervalFinishedBy",
+      "http://www.w3.org/2006/time#intervalFinishes",
+      "http://www.w3.org/2006/time#intervalMeets",
+      "http://www.w3.org/2006/time#intervalStarts",
+      "http://www.w3.org/2006/time#numericDuration",
+      "http://www.w3.org/2006/time#timeZone"
+    ],
+    "time_range.jsonl": [
+      "http://www.w3.org/2006/time#hasDateTimeDescription",
+      "http://www.w3.org/2006/time#hasDuration",
+      "http://www.w3.org/2006/time#inTemporalPosition",
+      "http://www.w3.org/2006/time#inTimePosition",
+      "http://www.w3.org/2006/time#intervalContains",
+      "http://www.w3.org/2006/time#intervalDuring",
+      "http://www.w3.org/2006/time#monthOfYear",
+      "http://www.w3.org/2006/time#numericDuration",
+      "http://www.w3.org/2006/time#timeZone",
+      "http://www.w3.org/2006/time#weeks"
+    ]
+  }
+}
