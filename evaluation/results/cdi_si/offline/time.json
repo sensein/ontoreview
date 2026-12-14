@@ -1,0 +1,677 @@
+{
+  "ontology": "time",
+  "summary": {
+    "align": 0.23307692307692307,
+    "gen": 0.33194026219878353,
+    "cdi": 0.2738593337506615,
+    "interoperable": false,
+    "definition_coverage": 0.95,
+    "mean_definition_generality": 0.349410802314509,
+    "n_entities": 78,
+    "n_aligned_entities": 22,
+    "n_classes": 20,
+    "n_defined_classes": 19,
+    "reference_ontologies": [
+      "db:http://dbpedia.org/ontology/",
+      "db:http://purl.obolibrary.org/obo/ico.owl",
+      "db:http://purl.obolibrary.org/obo/ro.owl",
+      "db:http://purl.obolibrary.org/obo/uo.owl",
+      "db:http://purl.org/goodrelations/v1",
+      "db:http://semanticscience.org/ontology/sio.owl",
+      "db:http://www.cidoc-crm.org/cidoc-crm/",
+      "db:http://www.ontologydesignpatterns.org/ont/dul/DUL.owl",
+      "db:https://openminds.om-i.org/",
+      "db:https://w3id.org/dpv/owl"
+    ],
+    "params": {
+      "tau": 0.5,
+      "c_lex": 0.9,
+      "rho_sub": 0.8,
+      "gamma": 0.8,
+      "k_max": 3,
+      "top_n": 10,
+      "beta": 1.0,
+      "theta": 0.5,
+      "domains": [],
+      "namespace": [
+        "http://www.w3.org/2006/time"
+      ]
+    }
+  },
+  "per_ontology": [
+    {
+      "id": "db:http://semanticscience.org/ontology/sio.owl",
+      "source": "termdb",
+      "title": "Semanticscience Integrated Ontology (SIO)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.1282051282051282,
+      "n_correspondences": 10,
+      "status": "selected",
+      "align_d": 0.12276923076923077
+    },
+    {
+      "id": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "source": "termdb",
+      "title": "Units of measurement ontology",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.10256410256410256,
+      "n_correspondences": 8,
+      "status": "selected",
+      "align_d": 0.09230769230769231
+    },
+    {
+      "id": "db:http://dbpedia.org/ontology/",
+      "source": "termdb",
+      "title": "The DBpedia Ontology",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.07692307692307693,
+      "n_correspondences": 8,
+      "status": "selected",
+      "align_d": 0.06923076923076923
+    },
+    {
+      "id": "db:http://purl.org/goodrelations/v1",
+      "source": "termdb",
+      "title": "The GoodRelations Vocabulary for Semantic Web-based E-Commerce",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.02564102564102564,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.023076923076923078
+    },
+    {
+      "id": "db:https://openminds.om-i.org/",
+      "source": "termdb",
+      "title": "openMINDS (types and properties)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.02564102564102564,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.023076923076923078
+    },
+    {
+      "id": "db:https://w3id.org/dpv/owl",
+      "source": "termdb",
+      "title": "Data Privacy Vocabulary (DPV)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.02564102564102564,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.045230769230769234
+    },
+    {
+      "id": "db:http://purl.obolibrary.org/obo/ico.owl",
+      "source": "termdb",
+      "title": "Informed Consent Ontology (ICO)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.01282051282051282,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.011538461538461539
+    },
+    {
+      "id": "db:http://purl.obolibrary.org/obo/ro.owl",
+      "source": "termdb",
+      "title": "OBO Relations Ontology",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.01282051282051282,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.018923076923076924
+    },
+    {
+      "id": "db:http://www.cidoc-crm.org/cidoc-crm/",
+      "source": "termdb",
+      "title": "http://www.cidoc-crm.org/cidoc-crm/",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.01282051282051282,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.02630769230769231
+    },
+    {
+      "id": "db:http://www.ontologydesignpatterns.org/ont/dul/DUL.owl",
+      "source": "termdb",
+      "title": "DOLCE+DnS Ultralite",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.01282051282051282,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.018923076923076924
+    },
+    {
+      "id": "db:http://www.w3.org/2006/vcard/ns",
+      "source": "termdb",
+      "title": "Ontology for vCard",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.01282051282051282,
+      "n_correspondences": 1,
+      "status": "below-top-N",
+      "align_d": 0.0
+    }
+  ],
+  "correspondences": [
+    {
+      "source": "http://www.w3.org/2006/time#DayOfWeek",
+      "target": "http://purl.org/goodrelations/v1#DayOfWeek",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.org/goodrelations/v1",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Instant",
+      "target": "http://semanticscience.org/resource/SIO_000418",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Interval",
+      "target": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.ontologydesignpatterns.org/ont/dul/DUL.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Interval",
+      "target": "http://semanticscience.org/resource/SIO_000417",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#TemporalDuration",
+      "target": "https://w3id.org/dpv/owl#TemporalDuration",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#TemporalEntity",
+      "target": "http://www.cidoc-crm.org/cidoc-crm/E2_Temporal_Entity",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.cidoc-crm.org/cidoc-crm/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#TimeZone",
+      "target": "http://dbpedia.org/ontology/timeZone",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Year",
+      "target": "http://dbpedia.org/ontology/Year",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Year",
+      "target": "http://dbpedia.org/ontology/year",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Year",
+      "target": "https://openminds.om-i.org/props/year",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://openminds.om-i.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Year",
+      "target": "http://semanticscience.org/resource/SIO_000428",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Year",
+      "target": "http://purl.obolibrary.org/obo/UO_0000036",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#before",
+      "target": "http://purl.obolibrary.org/obo/RO_0002083",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/ro.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#day",
+      "target": "http://dbpedia.org/ontology/day",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#day",
+      "target": "http://semanticscience.org/resource/SIO_000430",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#day",
+      "target": "http://purl.obolibrary.org/obo/UO_0000033",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#dayOfWeek",
+      "target": "http://purl.org/goodrelations/v1#DayOfWeek",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.org/goodrelations/v1",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#hasDuration",
+      "target": "https://w3id.org/dpv/owl#hasDuration",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#hasDuration",
+      "target": "http://purl.obolibrary.org/obo/ICO_0000183",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/ico.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#hour",
+      "target": "http://semanticscience.org/resource/SIO_000433",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#hour",
+      "target": "http://purl.obolibrary.org/obo/UO_0000032",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#minute",
+      "target": "http://semanticscience.org/resource/SIO_000434",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#minute",
+      "target": "http://purl.obolibrary.org/obo/UO_0000031",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#month",
+      "target": "http://dbpedia.org/ontology/month",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#month",
+      "target": "http://semanticscience.org/resource/SIO_000429",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#month",
+      "target": "http://purl.obolibrary.org/obo/UO_0000035",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#second",
+      "target": "http://dbpedia.org/ontology/second",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#second",
+      "target": "http://semanticscience.org/resource/SIO_000435",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#second",
+      "target": "http://purl.obolibrary.org/obo/UO_0000010",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#week",
+      "target": "http://semanticscience.org/resource/SIO_001354",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#week",
+      "target": "http://purl.obolibrary.org/obo/UO_0000034",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#year",
+      "target": "http://dbpedia.org/ontology/Year",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#year",
+      "target": "http://dbpedia.org/ontology/year",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#year",
+      "target": "https://openminds.om-i.org/props/year",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://openminds.om-i.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#year",
+      "target": "http://semanticscience.org/resource/SIO_000428",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#year",
+      "target": "http://purl.obolibrary.org/obo/UO_0000036",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/uo.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/2006/time#DateTimeInterval",
+      "target": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 2,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.ontologydesignpatterns.org/ont/dul/DUL.owl",
+      "via": "http://www.w3.org/2006/time#Interval"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#DateTimeInterval",
+      "target": "http://semanticscience.org/resource/SIO_000417",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 2,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": "http://www.w3.org/2006/time#Interval"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#DateTimeInterval",
+      "target": "http://www.cidoc-crm.org/cidoc-crm/E2_Temporal_Entity",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 3,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.cidoc-crm.org/cidoc-crm/",
+      "via": "http://www.w3.org/2006/time#TemporalEntity"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Duration",
+      "target": "https://w3id.org/dpv/owl#TemporalDuration",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/owl",
+      "via": "http://www.w3.org/2006/time#TemporalDuration"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#DurationDescription",
+      "target": "https://w3id.org/dpv/owl#TemporalDuration",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 2,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/owl",
+      "via": "http://www.w3.org/2006/time#TemporalDuration"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#GeneralDurationDescription",
+      "target": "https://w3id.org/dpv/owl#TemporalDuration",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/owl",
+      "via": "http://www.w3.org/2006/time#TemporalDuration"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Instant",
+      "target": "http://www.cidoc-crm.org/cidoc-crm/E2_Temporal_Entity",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.cidoc-crm.org/cidoc-crm/",
+      "via": "http://www.w3.org/2006/time#TemporalEntity"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Interval",
+      "target": "http://www.cidoc-crm.org/cidoc-crm/E2_Temporal_Entity",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.cidoc-crm.org/cidoc-crm/",
+      "via": "http://www.w3.org/2006/time#TemporalEntity"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#ProperInterval",
+      "target": "http://www.ontologydesignpatterns.org/ont/dul/DUL.owl#TimeInterval",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.ontologydesignpatterns.org/ont/dul/DUL.owl",
+      "via": "http://www.w3.org/2006/time#Interval"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#ProperInterval",
+      "target": "http://semanticscience.org/resource/SIO_000417",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": "http://www.w3.org/2006/time#Interval"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#ProperInterval",
+      "target": "http://www.cidoc-crm.org/cidoc-crm/E2_Temporal_Entity",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 2,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.cidoc-crm.org/cidoc-crm/",
+      "via": "http://www.w3.org/2006/time#TemporalEntity"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#TemporalUnit",
+      "target": "https://w3id.org/dpv/owl#TemporalDuration",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/owl",
+      "via": "http://www.w3.org/2006/time#TemporalDuration"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#Year",
+      "target": "https://w3id.org/dpv/owl#TemporalDuration",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 3,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/owl",
+      "via": "http://www.w3.org/2006/time#TemporalDuration"
+    },
+    {
+      "source": "http://www.w3.org/2006/time#intervalBefore",
+      "target": "http://purl.obolibrary.org/obo/RO_0002083",
+      "relation": "⊑",
+      "confidence": 0.9,
+      "depth": 1,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/ro.owl",
+      "via": "http://www.w3.org/2006/time#before"
+    }
+  ]
+}

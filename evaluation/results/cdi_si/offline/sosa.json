@@ -1,0 +1,319 @@
+{
+  "ontology": "sosa",
+  "summary": {
+    "align": 0.175,
+    "gen": 0.3664859373622308,
+    "cdi": 0.23688533575152407,
+    "interoperable": false,
+    "definition_coverage": 1.0,
+    "mean_definition_generality": 0.3664859373622308,
+    "n_entities": 36,
+    "n_aligned_entities": 7,
+    "n_classes": 13,
+    "n_defined_classes": 13,
+    "reference_ontologies": [
+      "db:http://dbpedia.org/ontology/",
+      "db:http://purl.org/linked-data/cube",
+      "db:http://semanticscience.org/ontology/sio.owl",
+      "db:http://www.cidoc-crm.org/extensions/crmsci/",
+      "db:http://www.w3.org/ns/adms",
+      "db:https://schema.org/",
+      "db:https://w3id.org/biolink/biolink-model",
+      "db:https://w3id.org/dpv/tech/owl"
+    ],
+    "params": {
+      "tau": 0.5,
+      "c_lex": 0.9,
+      "rho_sub": 0.8,
+      "gamma": 0.8,
+      "k_max": 3,
+      "top_n": 10,
+      "beta": 1.0,
+      "theta": 0.5,
+      "domains": [],
+      "namespace": [
+        "http://www.w3.org/ns/sosa/"
+      ]
+    }
+  },
+  "per_ontology": [
+    {
+      "id": "db:http://semanticscience.org/ontology/sio.owl",
+      "source": "termdb",
+      "title": "Semanticscience Integrated Ontology (SIO)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.1111111111111111,
+      "n_correspondences": 4,
+      "status": "selected",
+      "align_d": 0.1
+    },
+    {
+      "id": "db:https://schema.org/",
+      "source": "termdb",
+      "title": "https://schema.org/",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.08333333333333333,
+      "n_correspondences": 3,
+      "status": "selected",
+      "align_d": 0.07500000000000001
+    },
+    {
+      "id": "db:https://w3id.org/biolink/biolink-model",
+      "source": "termdb",
+      "title": "Biolink-Model",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.08333333333333333,
+      "n_correspondences": 3,
+      "status": "selected",
+      "align_d": 0.07500000000000001
+    },
+    {
+      "id": "db:http://dbpedia.org/ontology/",
+      "source": "termdb",
+      "title": "The DBpedia Ontology",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.05555555555555555,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.05
+    },
+    {
+      "id": "db:http://www.cidoc-crm.org/extensions/crmsci/",
+      "source": "termdb",
+      "title": "http://www.cidoc-crm.org/extensions/crmsci/",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.05555555555555555,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.05
+    },
+    {
+      "id": "db:http://purl.org/linked-data/cube",
+      "source": "termdb",
+      "title": "Vocabulary for multi-dimensional (e.g. statistical) data publishing",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.027777777777777776,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.025
+    },
+    {
+      "id": "db:http://www.w3.org/ns/adms",
+      "source": "termdb",
+      "title": "adms",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.027777777777777776,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.025
+    },
+    {
+      "id": "db:https://w3id.org/dpv/tech/owl",
+      "source": "termdb",
+      "title": "Technology Concepts",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.027777777777777776,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.025
+    }
+  ],
+  "correspondences": [
+    {
+      "source": "http://www.w3.org/ns/sosa/Observation",
+      "target": "https://w3id.org/biolink/vocab/KnowledgeLevelEnum#observation",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/biolink/biolink-model",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Observation",
+      "target": "http://www.cidoc-crm.org/extensions/crmsci/S27_Observation",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.cidoc-crm.org/extensions/crmsci/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Observation",
+      "target": "http://purl.org/linked-data/cube#Observation",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.org/linked-data/cube",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Observation",
+      "target": "http://purl.org/linked-data/cube#observation",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.org/linked-data/cube",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Observation",
+      "target": "https://schema.org/Observation",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://schema.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Platform",
+      "target": "https://w3id.org/dpv/tech/owl#Platform",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/tech/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Procedure",
+      "target": "https://w3id.org/biolink/vocab/Procedure",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/biolink/biolink-model",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Procedure",
+      "target": "http://dbpedia.org/ontology/procedure",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Procedure",
+      "target": "https://schema.org/procedure",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://schema.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Procedure",
+      "target": "http://semanticscience.org/resource/SIO_000999",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Result",
+      "target": "http://dbpedia.org/ontology/result",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Result",
+      "target": "https://schema.org/result",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://schema.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Sample",
+      "target": "http://www.w3.org/ns/adms#sample",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.w3.org/ns/adms",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Sample",
+      "target": "https://w3id.org/biolink/vocab/ResponseTargetEnum#sample",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/biolink/biolink-model",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Sample",
+      "target": "http://www.cidoc-crm.org/extensions/crmsci/S13_Sample",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.cidoc-crm.org/extensions/crmsci/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Sample",
+      "target": "http://semanticscience.org/resource/SIO_001050",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/Sampling",
+      "target": "http://semanticscience.org/resource/SIO_001049",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/sosa/isResultOf",
+      "target": "http://semanticscience.org/resource/SIO_001157",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    }
+  ]
+}

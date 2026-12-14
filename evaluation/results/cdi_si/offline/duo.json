@@ -1,0 +1,1061 @@
+{
+  "ontology": "duo",
+  "summary": {
+    "align": 0.5704,
+    "gen": 0.3814276433310951,
+    "cdi": 0.4571548836187263,
+    "interoperable": false,
+    "definition_coverage": 1.0,
+    "mean_definition_generality": 0.3814276433310951,
+    "n_entities": 40,
+    "n_aligned_entities": 34,
+    "n_classes": 39,
+    "n_defined_classes": 39,
+    "reference_ontologies": [
+      "db:http://purl.obolibrary.org/obo/iao.owl",
+      "db:http://purl.obolibrary.org/obo/obi.owl"
+    ],
+    "params": {
+      "tau": 0.5,
+      "c_lex": 0.9,
+      "rho_sub": 0.8,
+      "gamma": 0.8,
+      "k_max": 3,
+      "top_n": 10,
+      "beta": 1.0,
+      "theta": 0.5,
+      "domains": [],
+      "namespace": [
+        "http://purl.obolibrary.org/obo/DUO_"
+      ]
+    }
+  },
+  "per_ontology": [
+    {
+      "id": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "source": "termdb",
+      "title": "Ontology for Biomedical Investigations",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.175,
+      "n_correspondences": 7,
+      "status": "selected",
+      "align_d": 0.188
+    },
+    {
+      "id": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "source": "termdb",
+      "title": "Information Artifact Ontology (IAO)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.05,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.3824000000000001
+    }
+  ],
+  "correspondences": [
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000001",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000017",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000031",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000032",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000033",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000034",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000035",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000036",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000037",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 0,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000001",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000001",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000004",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000001"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000004",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000004",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_00000044",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_00000044",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_00000044",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000006",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000001"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000006",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000007",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000001"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000011",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000001"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000011",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000011",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000012",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000012",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000012",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000015",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000015",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000015",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000016",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000016",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000016",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000017",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000017",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000018",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000018",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000018",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000019",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000019",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000019",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000020",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000020",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000020",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000021",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000021",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000021",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000022",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000022",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000022",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000024",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000024",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000024",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000025",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000025",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000025",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000026",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000026",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000026",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000027",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000027",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000027",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000028",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000028",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000028",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000029",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000029",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000029",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000031",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000031",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000032",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000032",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000033",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000033",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000034",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000034",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000035",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000035",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000036",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000036",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000037",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000037",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000038",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000037"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000038",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000038",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000039",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000037"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000039",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000039",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000040",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000037"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000040",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000066",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000066"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000040",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000011",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": "http://purl.obolibrary.org/obo/OBI_0000011"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000042",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000001"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000042",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000042",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000043",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 1,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000043",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000043",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000030",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000030"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000045",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000045",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000046",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 2,
+      "method": "asserted:subClassOf",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/DUO_0000017"
+    },
+    {
+      "source": "http://purl.obolibrary.org/obo/DUO_0000046",
+      "target": "http://purl.obolibrary.org/obo/IAO_0000027",
+      "relation": "⊑",
+      "confidence": 1.0,
+      "depth": 3,
+      "method": "shared-iri",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/iao.owl",
+      "via": "http://purl.obolibrary.org/obo/IAO_0000027"
+    }
+  ]
+}

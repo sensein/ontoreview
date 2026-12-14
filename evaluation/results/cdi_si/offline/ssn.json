@@ -1,0 +1,427 @@
+{
+  "ontology": "ssn",
+  "summary": {
+    "align": 0.4714285714285714,
+    "gen": 0.45438440662116486,
+    "cdi": 0.4627495979675652,
+    "interoperable": false,
+    "definition_coverage": 1.0,
+    "mean_definition_generality": 0.45438440662116486,
+    "n_entities": 21,
+    "n_aligned_entities": 11,
+    "n_classes": 6,
+    "n_defined_classes": 6,
+    "reference_ontologies": [
+      "db:http://dbpedia.org/ontology/",
+      "db:http://edamontology.org",
+      "db:http://purl.obolibrary.org/obo/obi.owl",
+      "db:http://purl.obolibrary.org/obo/ro.owl",
+      "db:http://rdfs.org/ns/void",
+      "db:http://semanticscience.org/ontology/sio.owl",
+      "db:http://www.w3.org/ns/odrl/2/",
+      "db:https://openminds.om-i.org/",
+      "db:https://w3id.org/biolink/biolink-model",
+      "db:https://w3id.org/dpv/tech/owl"
+    ],
+    "params": {
+      "tau": 0.5,
+      "c_lex": 0.9,
+      "rho_sub": 0.8,
+      "gamma": 0.8,
+      "k_max": 3,
+      "top_n": 10,
+      "beta": 1.0,
+      "theta": 0.5,
+      "domains": [],
+      "namespace": [
+        "http://www.w3.org/ns/ssn/"
+      ]
+    }
+  },
+  "per_ontology": [
+    {
+      "id": "db:https://w3id.org/dpv/tech/owl",
+      "source": "termdb",
+      "title": "Technology Concepts",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.23809523809523808,
+      "n_correspondences": 5,
+      "status": "selected",
+      "align_d": 0.21428571428571427
+    },
+    {
+      "id": "db:http://semanticscience.org/ontology/sio.owl",
+      "source": "termdb",
+      "title": "Semanticscience Integrated Ontology (SIO)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.19047619047619047,
+      "n_correspondences": 4,
+      "status": "selected",
+      "align_d": 0.17142857142857143
+    },
+    {
+      "id": "db:https://openminds.om-i.org/",
+      "source": "termdb",
+      "title": "openMINDS (types and properties)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.19047619047619047,
+      "n_correspondences": 4,
+      "status": "selected",
+      "align_d": 0.17142857142857143
+    },
+    {
+      "id": "db:http://purl.obolibrary.org/obo/ro.owl",
+      "source": "termdb",
+      "title": "OBO Relations Ontology",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.14285714285714285,
+      "n_correspondences": 3,
+      "status": "selected",
+      "align_d": 0.1285714285714286
+    },
+    {
+      "id": "db:http://dbpedia.org/ontology/",
+      "source": "termdb",
+      "title": "The DBpedia Ontology",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.09523809523809523,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.08571428571428572
+    },
+    {
+      "id": "db:http://edamontology.org",
+      "source": "termdb",
+      "title": "EDAM - The ontology of data analysis and management",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.09523809523809523,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.08571428571428572
+    },
+    {
+      "id": "db:https://w3id.org/biolink/biolink-model",
+      "source": "termdb",
+      "title": "Biolink-Model",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.09523809523809523,
+      "n_correspondences": 2,
+      "status": "selected",
+      "align_d": 0.08571428571428572
+    },
+    {
+      "id": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "source": "termdb",
+      "title": "Ontology for Biomedical Investigations",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.047619047619047616,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.04285714285714286
+    },
+    {
+      "id": "db:http://rdfs.org/ns/void",
+      "source": "termdb",
+      "title": "Vocabulary of Interlinked Datasets (VoID)",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.047619047619047616,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.04285714285714286
+    },
+    {
+      "id": "db:http://www.w3.org/ns/odrl/2/",
+      "source": "termdb",
+      "title": "ODRL Version 2.2",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.047619047619047616,
+      "n_correspondences": 1,
+      "status": "selected",
+      "align_d": 0.04285714285714286
+    },
+    {
+      "id": "db:https://schema.org/",
+      "source": "termdb",
+      "title": "https://schema.org/",
+      "domain": "",
+      "given": false,
+      "description": "",
+      "coverage": 0.047619047619047616,
+      "n_correspondences": 1,
+      "status": "below-top-N",
+      "align_d": 0.0
+    }
+  ],
+  "correspondences": [
+    {
+      "source": "http://www.w3.org/ns/ssn/Input",
+      "target": "https://w3id.org/dpv/tech/owl#Input",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/tech/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/Input",
+      "target": "https://openminds.om-i.org/props/input",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://openminds.om-i.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/Output",
+      "target": "http://dbpedia.org/ontology/output",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/Output",
+      "target": "https://w3id.org/dpv/tech/owl#Output",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/tech/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/Output",
+      "target": "http://www.w3.org/ns/odrl/2/output",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://www.w3.org/ns/odrl/2/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/Output",
+      "target": "https://openminds.om-i.org/props/output",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://openminds.om-i.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/Property",
+      "target": "http://rdfs.org/ns/void#property",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://rdfs.org/ns/void",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/Stimulus",
+      "target": "https://openminds.om-i.org/props/stimulus",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://openminds.om-i.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/System",
+      "target": "https://w3id.org/dpv/tech/owl#System",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/tech/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/System",
+      "target": "http://purl.obolibrary.org/obo/RO_0002577",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/ro.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasInput",
+      "target": "https://w3id.org/biolink/vocab/has_input",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/biolink/biolink-model",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasInput",
+      "target": "http://dbpedia.org/ontology/hasInput",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://dbpedia.org/ontology/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasInput",
+      "target": "https://w3id.org/dpv/tech/owl#hasInput",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/tech/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasInput",
+      "target": "http://edamontology.org/has_input",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://edamontology.org",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasInput",
+      "target": "http://purl.obolibrary.org/obo/RO_0002233",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/ro.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasInput",
+      "target": "http://semanticscience.org/resource/SIO_000230",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasOutput",
+      "target": "https://w3id.org/biolink/vocab/has_output",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/biolink/biolink-model",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasOutput",
+      "target": "https://w3id.org/dpv/tech/owl#hasOutput",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://w3id.org/dpv/tech/owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasOutput",
+      "target": "http://edamontology.org/has_output",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://edamontology.org",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasOutput",
+      "target": "http://purl.obolibrary.org/obo/RO_0002234",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/ro.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasOutput",
+      "target": "http://semanticscience.org/resource/SIO_000229",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/hasProperty",
+      "target": "http://semanticscience.org/resource/SIO_000223",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/implements",
+      "target": "https://openminds.om-i.org/props/implements",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:https://openminds.om-i.org/",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/isPropertyOf",
+      "target": "http://semanticscience.org/resource/SIO_000224",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://semanticscience.org/ontology/sio.owl",
+      "via": ""
+    },
+    {
+      "source": "http://www.w3.org/ns/ssn/isProxyFor",
+      "target": "http://purl.obolibrary.org/obo/OBI_0000314",
+      "relation": "≡",
+      "confidence": 0.9,
+      "depth": 0,
+      "method": "lexical:exact/exact",
+      "target_ontology": "db:http://purl.obolibrary.org/obo/obi.owl",
+      "via": ""
+    }
+  ]
+}

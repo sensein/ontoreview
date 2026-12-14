@@ -1,0 +1,15 @@
+ontology,group,home_domain,references,align,gen,cdi,cdi_no_upper,si,si_no_upper_filter,covered
+bfo,upper,6.3,10,0.4107,0.406,0.4083,0.3792,0,0,
+dul,upper,6.3,10,0.4272,0.4328,0.43,0.4277,0,0,
+gufo,upper,6.3,10,0.2179,0.4825,0.3002,0.2606,0,0,
+dcat,cross-domain,1.2,10,0.4908,0.3637,0.4178,0.4178,0,0,
+iao,cross-domain,1.2,10,0.4465,0.3661,0.4023,0.3908,0,0,
+prov,cross-domain,1.2,10,0.2979,0.2578,0.2764,0.2764,0,0,
+sosa,cross-domain,1.2,8,0.175,0.3665,0.2369,0.2369,0,0,
+ssn,cross-domain,1.2,10,0.4714,0.4544,0.4627,0.4627,0,0,
+time,cross-domain,1.2,10,0.2331,0.3319,0.2739,0.2603,0,0,
+duo,domain-specific,3.3,2,0.5704,0.3814,0.4572,0.4572,1,1,5.8 Media and communications
+mf,domain-specific,5.1,10,0.5901,0.3737,0.4576,0.4119,0,0,
+obcs,domain-specific,1.1,10,0.6099,0.4063,0.4877,0.4241,0,0,
+ogms,domain-specific,3.2,10,0.6841,0.3094,0.4261,0.344,0,0,
+saref,domain-specific,2.2,10,0.34,0.3699,0.3543,0.3543,0,0,
