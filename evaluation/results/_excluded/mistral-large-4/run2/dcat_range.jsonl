@@ -1,0 +1,3 @@
+{"iri": "http://www.w3.org/ns/dcat#accessService", "which": "range", "gold": ["http://www.w3.org/ns/dcat#DataService"], "answered": true, "chosen": ["http://www.w3.org/ns/dcat#DataService"], "prompt_sha256": "0900c6ba5892323a"}
+{"iri": "http://www.w3.org/ns/dcat#catalog", "which": "range", "gold": ["http://www.w3.org/ns/dcat#Catalog"], "answered": true, "chosen": ["http://www.w3.org/ns/dcat#Catalog"], "prompt_sha256": "64dafac7d49b7c0d"}
+{"iri": "http://www.w3.org/ns/dcat#dataset", "which": "range", "gold": ["http://www.w3.org/ns/dcat#Dataset"], "answered": true, "chosen": ["http://www.w3.org/ns/dcat#Dataset"], "prompt_sha256": "a3f868641d8a4432"}

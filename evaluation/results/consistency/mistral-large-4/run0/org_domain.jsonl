@@ -1,1 +1,0 @@
-{"iri": "http://www.w3.org/ns/org#changedBy", "which": "domain", "gold": ["http://www.w3.org/ns/org#Organization"], "answered": true, "chosen": ["http://www.w3.org/ns/org#Organization"], "prompt_sha256": "632561ec321636dd"}
